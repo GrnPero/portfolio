@@ -1,37 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portfolio
 
-## Getting Started
+Source for [rodrigoalvarezcobarruvias.com](https://rodrigoalvarezcobarruvias.com), the personal site of Rodrigo Alvarez Cobarruvias, full-stack engineer.
 
-First, run the development server:
+<!-- Add a screenshot once v1 ships: ![Site screenshot](docs/mockup/glass-beach.png) -->
+
+A monospace-minimalist, single-page site built with Next.js (static export), TypeScript and Tailwind CSS v4, hosted on Vercel.
+
+A few details worth a look:
+
+- **Seven-segment name.** The name in the hero is drawn from CSS segments, like an LCD clock.
+- **Album themes.** Eleven color themes, each taken from an album cover. Glass Beach is the default.
+- **An Easter egg.** There's a hidden way to switch themes. You'll know it when you crack it.
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build` produces the static site in `out/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## License
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The **code** in this repository is released under the [MIT License](LICENSE).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# portfolio
+The **content** is not licensed for reuse. That includes the written copy, resume, name and likeness, the album-theme curation, and the design of the Easter egg. Please don't republish them or use them as your own site.

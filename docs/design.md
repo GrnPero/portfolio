@@ -1,0 +1,269 @@
+# Portfolio v1 — Design Doc
+
+Dec 5, 2026 · @Rodrigo Alvarez
+
+## Overview
+
+v1 is a single-page, monospace-minimalist portfolio at rodrigoalvarezcobarruvias.com: one font (JetBrains Mono), one accent per theme, and two signature details: a seven-segment clock name and a hidden egg theme picker.
+
+**Principles**
+
+- Monospace minimalism everywhere; the name is the only showpiece.
+- Content lives in one typed file (`content.ts`). Every section is built; a section with no data does not render.
+- Bots and recruiters' AI tools read a clean, static page. Personality (themes, eggs, sound) is client-only and hidden behind a click.
+- Glass Beach is the default theme. Ten more album themes are unlockable through the Easter egg.
+
+**v1 ships:** hero, Coming soon (Halibut), Archive (MyAdventureLog), now-playing terminal, footer. **Built but hidden in v1:** Featured projects with tabs (empty until Halibut ships). **Later:** markdown articles (v2).
+
+**Mockups:** [Portfolio v1 canvas](https://claude.ai/artifact/Qw4TRgFrfymH7o64rHHyfB). The Glass Beach board is the reference; its Featured projects use sample data. The board's source, `Main.dc.html`, goes in the repo at `docs/mockup/` and holds the exact values to port.
+
+## Stack & hosting
+
+Next.js (App Router) with `output: 'export'`, Tailwind CSS v4 and TypeScript, deployed to Vercel on the free Hobby plan. No UI library.
+
+| Piece     | Choice                                | Notes                                                                           |
+| --------- | ------------------------------------- | ------------------------------------------------------------------------------- |
+| Framework | Next.js, static export                | All content rendered at build time; `images: { unoptimized: true }`             |
+| Styling   | Tailwind v4                           | Theme tokens as CSS variables; keyframes and segment/egg rules in `globals.css` |
+| Font      | JetBrains Mono via `next/font/google` | Weights 400, 500, 700, 800; self-hosted by Next                                 |
+| Hosting   | Vercel Hobby                          | Personal, non-commercial use; push to `main` auto-deploys                       |
+| Domain    | rodrigoalvarezcobarruvias.com         | Point DNS at Vercel                                                             |
+
+**Repo layout**
+
+```
+app/
+  layout.tsx          # font, metadata, JSON-LD, no-flash theme script
+  page.tsx            # renders sections from lib/content.ts
+  globals.css         # tokens, keyframes, segment + egg styles
+components/           # flat: one file per section
+  Header.tsx  Hero.tsx  SegmentName.tsx
+  FeaturedProjects.tsx  ProjectList.tsx
+  NowPlaying.tsx  Footer.tsx
+  easter-egg/         # the one self-contained feature
+    EggPicker.tsx     # 'use client'
+    EggIcon.tsx       # whole + cracked SVG
+    sound.ts          # eggSound()
+    storage.ts        # theme + mute in localStorage
+lib/
+  content.ts          # copy, projects, links (typed)
+  themes.ts           # 11 palettes
+  now-playing.json    # fallback album (live one is in a gist)
+public/
+  resume.pdf  llms.txt
+docs/
+  design.md  mockup/Main.dc.html  mockup/glass-beach.png
+LICENSE               # MIT, code only
+```
+
+Layout rule: flat components; a folder only for a self-contained feature with its own client logic, sound and storage. Feature folders like `features/(auth)/` are for apps such as Halibut, not a one-page static site.
+
+**Open source & license.** The repo is public from the first commit; the site is built in the open. Repo name: portfolio; the old site's repo is renamed (for example portfolio-2021) and archived first. Code is under the MIT license (`LICENSE`). The README states that the content is not licensed for reuse: copy, resume, name and likeness, the album-theme curation and the Easter egg's design. The README also carries a screenshot and a short note on the build. Add .env\* to .gitignore before the first commit and never commit a `.env` file or secret; write clear commit messages from day one, since the history is part of the portfolio.
+
+## Page structure
+
+One centered column, `max-width: 720px`, 24px side padding, 64px between sections, body text 15px / line-height 1.7. Sections in order:
+
+1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2). Nav: `projects / about / resume ↗`, slash-separated, muted.
+2. **Hero.** Seven-segment name (see Signature components), a plain-text `<h1>` behind it, then:
+   - Lead (17px): _Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and_ **I've been shipping ever since** _(glow highlight)._
+   - Muted line: _\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate._
+   - Meta row (13px, muted): `● status: open to full-time roles` · `stack: Laravel · React · TypeScript · PostgreSQL`.
+3. **Featured projects** (hidden when empty). Label, terminal-style tab row, one panel per project: title + solid `building` tag, one-line hook, 16:9 media slot, 3 `›` bullets, `stack:` line + `github ↗`, and a `next: <project> →` link at the panel's end.
+4. **Coming soon** (hidden when empty). Name, one-line description with stack, `[soon]` tag. No links.
+5. **Archive** (hidden when empty). Name, one line, `[archived]` tag.
+6. **Now playing.** macOS-style terminal window (`rodrigo — zsh`): 72px cover, `rodrigo@site ~ % now-playing --week`, `♪ Artist — Album  listen ↗`, `# site theme: glass-beach  [ change theme ▾ ]`.
+7. **Footer.** `github ↗ / linkedin ↗ / email / resume ↗`, then `© 2026 rodrigo · built with Next.js · source ↗` (source link only if the repo is public).
+
+Section labels: 12px, bold, 0.14em letter-spacing, uppercase, accent 2.
+
+## Content model
+
+All copy and data live in `content.ts`, typed so a missing field or a typo fails the build. It is read at build time and baked into static HTML; visitors never receive or change it. A section whose array is empty does not render, and its nav link is dropped.
+
+```ts
+export type Project = {
+  slug: string; // tab id + anchor
+  name: string;
+  category?: string; // tab subtitle, e.g. "job search · tooling"
+  hook: string;
+  bullets?: string[]; // featured only, max 3
+  stack: string[]; // official names: "Next.js", "PostgreSQL"
+  repo?: string; // featured only
+  media?: { kind: "image" | "video"; src: string; alt: string };
+  status: "building" | "shipped" | "soon" | "archived";
+};
+
+export const content = {
+  name: "Rodrigo Alvarez Cobarruvias",
+  segmentName: "rOdrIGO",
+  status: "open to full-time roles",
+  featured: [] as Project[],
+  comingSoon: [halibut] as Project[],
+  archive: [myAdventureLog] as Project[],
+  links: {
+    github: "<url>",
+    linkedin: "<url>",
+    email: "mailto:<address>",
+    resume: "/resume.pdf",
+  },
+};
+
+// lib/now-playing.json, validated against this type at build time
+export type NowPlaying = {
+  artist: string;
+  album: string;
+  mbid: string; // MusicBrainz release-group id
+  url: string; // album.link URL
+};
+```
+
+**v1 data**
+
+| Section     | Entries                                                                                                                               |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Featured    | none (section hidden)                                                                                                                 |
+| Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · TypeScript |
+| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired                                                               |
+
+Not on the site in v1: Warehouse Scheduler (back burner) and Breakdown (kept quiet). Shipping Halibut later means moving its entry from `comingSoon` to `featured` and adding bullets, repo and media.
+
+## Theme system
+
+Eleven palettes taken from album covers, Glass Beach by default. Each theme is a set of CSS variables on `<html data-theme="…">`; Tailwind v4 reads them through `@theme`, so `bg-bg`, `text-a1` and so on swap with the attribute.
+
+| Theme                 | bg      | fg      | muted   | line    | panel   | a1      | a2      | a3      |
+| --------------------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| glass-beach (default) | #0B0B10 | #F3EEE3 | #9AA3B5 | #272B38 | #12141C | #33D1C1 | #F25560 | #F07AB0 |
+| away-with-words       | #FBF6F4 | #141414 | #5E5757 | #E6D5D8 | #F6EAEC | #C2185B | #141414 | #A8465C |
+| spider-webs           | #F2DFDF | #1A1416 | #634F53 | #DDBEC1 | #EBD1D2 | #A3242F | #1A1416 | #7E3A44 |
+| collage               | #ECEBE3 | #1C1D1A | #5A5C55 | #D3D1C4 | #E2E0D5 | #A44E3D | #4C5848 | #7A6A5A |
+| casio-dad             | #3A2540 | #F2E9DA | #CDBBCB | #56395C | #442C4B | #F28C4E | #9DCBEB | #C7C291 |
+| angel                 | #100E1C | #ECE8F7 | #9C95BA | #2B2742 | #17142A | #B6A7F2 | #DE90CE | #D2D2E4 |
+| kse                   | #F3ECDD | #2B2218 | #685A48 | #D9CCB2 | #EBE0C9 | #A8361C | #5D5A2E | #8A6A12 |
+| converge              | #16110E | #EFE6D8 | #A69A8A | #30261F | #1E1712 | #E8592E | #D8B76E | #EFE6D8 |
+| times-of-grace        | #121413 | #E6E8E6 | #9DA2A0 | #2A2E2C | #1A1D1C | #D8DDDE | #A9B6B2 | #C5CBC9 |
+| blackening            | #070707 | #E9E7E2 | #9A9894 | #262626 | #101010 | #C9CBCD | #E9E7E2 | #9A9894 |
+| horse-the-band        | #0C0B0B | #EFE7DA | #A39C93 | #2A2624 | #151312 | #E0503F | #5B8BEA | #CDAE7E |
+
+Each theme also needs `onA1` (text on a solid a1 tag; copy it from `THEMES` in the mockup file) and an album label for now-playing.
+
+**Roles:** a1 = name segments, links, tags, glow; a2 = section labels, prompt `~ %`; a3 = `[soon]` tags.
+
+**Persistence without a flash.** A five-line inline script, first in `<head>`, reads `localStorage['theme']`, validates it against the 11 keys and sets `data-theme` before first paint. The server HTML always ships `data-theme="glass-beach"`, so bots see the default. Wrap storage reads and writes in `try/catch`.
+
+## Signature components
+
+**Seven-segment name (`SegmentName`).** `rOdrIGO` drawn from CSS segments, like an LCD clock. Port the geometry and letter map from `Main.dc.html`.
+
+- Each glyph is a 56 × 100px cell; segments are 9px thick, 3px radius, gap 14px between cells.
+- Segment map: `r = eg`, `O = abcdef`, `d = bcdeg`, `I = ef`, `G = acdef` (a top, b top-right, c bottom-right, d bottom, e bottom-left, f top-left, g middle).
+- Lit segments: a1 with `box-shadow: 0 0 10px` a1 at 55% (25% on light themes). Unlit segments stay visible at a1 9% (12% light), like LCD ghosting.
+- Row: `skewX(-7deg)`, a slow flicker every 6s, then a two-dot colon that blinks once per second.
+- The row is `aria-hidden`; a visually hidden `<h1>Rodrigo Alvarez Cobarruvias</h1>` carries the name for screen readers and parsers.
+- Phones: size the cell with `clamp()` (about 34px wide at 390px) so 7 glyphs + colon fit.
+
+**Glow highlight.** "I've been shipping ever since" in a1, weight 500, no background, `text-shadow: 0 0 6px` a1 65% `, 0 0 16px` a1 35% (30% / 18% on light themes).
+
+**Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation, 44px tall. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. The first tab is the strongest project. No counter; the `next: … →` / `← back` link closes each panel.
+
+**Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle. This box is server-rendered; only the toggle and egg list are client-side.
+
+## Easter egg: the egg theme picker
+
+Clicking `[ change theme ▾ ]` in the terminal "runs" `theme --list # pick an egg` and shows 11 egg pills; cracking an egg switches the theme, plays a whisper-quiet squeak and saves the choice.
+
+**Client-only.** `EggPicker` is a `'use client'` component that renders nothing until mounted and shows the list only after the click. Static HTML never contains the album names, so scrapers and headless browsers that don't click never see them.
+
+**Egg pills.** Pill button (32px tall, 999px radius), 20 × 25px egg icon + album label. Unselected: egg outline in that theme's a1, 2px stroke, a1 fill at 18%. Selected: cracked along a zigzag, lid tilted off, a 3px yolk dot in that theme's a2; pill gets the current a1 border and bold label. Hover: the egg wobbles. SVG paths are in `Main.dc.html`.
+
+**Crack animation.** Lid: `lift` keyframes, 0.55s, `cubic-bezier(.3,1.4,.5,1)`, ending at `translate(-1.5px,-5px) rotate(-18deg)` around (12, 14). Yolk: scale-in pop, 0.4s, 0.2s delay.
+
+**Squeak.** Web Audio, no audio file, plays only when a new egg cracks: a 25ms high-passed tick at gain 0.03, then a sine chirp 1700 → 2600 → 2250Hz over 0.16s with an 18Hz flutter, peak gain 0.018. The `eggSound()` function in the mockup file is the reference. On by default.
+
+**Mute.** A `--mute` toggle next to the list, saved in `localStorage['egg-sound']`.
+
+**Accessibility.** Each egg is a real `<button>` with `aria-pressed` and `aria-label="theme: casio dad"`. Under `prefers-reduced-motion`, the egg shows already open with no lid, yolk or wobble animation.
+
+## Now playing
+
+The album lives in a secret GitHub Gist and is fetched in the visitor's browser, so changing it needs no commit and no deploy. Edits show up within about 5 minutes (GitHub caches raw gist files); that delay is fine.
+
+**Setup (once)**
+
+1. On gist.github.com, create a **secret** gist with one file, `now-playing.json` (shape: `NowPlaying` in the content model).
+2. Copy its raw URL **without** the commit hash, `https://gist.githubusercontent.com/<user>/<gist-id>/raw/now-playing.json`, so it always serves the latest version. Store it as `NOW_PLAYING_URL` in `lib/content.ts` (it is public anyway).
+3. Keep `lib/now-playing.json` in the repo as the **fallback**: the same shape, rendered into the static HTML.
+
+**Changing the album:** open the gist on the GitHub website or app, tap Edit, change artist, album, `mbid` and `url`, then "Update secret gist". Or `gh gist edit <gist-id>` from a terminal.
+
+**On the site**
+
+- The terminal box renders the fallback album at build time, then a small client component fetches the gist URL on mount (`cache: 'no-store'`, 3s timeout) and swaps in the result if it is valid.
+- On any failure (offline, timeout, bad JSON), the fallback stays. The box is never empty.
+- The cover loads in the browser from `https://coverartarchive.org/release-group/<mbid>/front-250`, 72px, `loading="lazy"`; if it fails, an a1 block stands in.
+- `mbid` comes from the album's release-group page on musicbrainz.org. `url` is an album.link (Odesli) URL made from the YouTube Music link, so visitors pick their own service; `listen ↗` opens it in a new tab with `rel="noopener"`.
+
+No music plays on the site; the only sound is the egg squeak.
+
+## SEO, AI parsing, accessibility & responsive
+
+**For recruiters' AI tools and search**
+
+- Every word of content is in the static HTML; nothing important loads after mount.
+- Semantic markup: one `<h1>` (the full name), `<section>` per area, `<h2>` labels, `<article>` + `<h3>` per project, `<ul>` for bullets and stack.
+- Tech names in plain text, official spelling: Laravel, Next.js, TypeScript, PostgreSQL. No icon-only badges.
+- JSON-LD `Person` in `<head>`: name, jobTitle "Full-Stack Engineer", url, `sameAs` (GitHub, LinkedIn), `knowsAbout` (core stack).
+- Metadata: title "Rodrigo Alvarez Cobarruvias — Full-Stack Engineer", description from the hero lead, Open Graph image (a Glass Beach screenshot).
+- `public/llms.txt`: a plain-text summary of who you are, the stack and the projects.
+- Not in static HTML: the egg list and album theme names.
+
+**Accessibility**
+
+- Text contrast 4.5:1 or better in every theme (the palettes were picked to pass).
+- Real `<button>` and `<a href>` elements; touch targets 44px where tappable (tabs, links in the terminal).
+- `prefers-reduced-motion`: no colon blink, flicker, egg crack or wobble.
+- External links marked with ↗ and opened with `rel="noopener"`.
+
+**Responsive**
+
+- 720px column on desktop, full width with 24px padding on phones.
+- Segment name scales with `clamp()`; header and meta rows wrap; the egg pills wrap.
+- Check at 390px: the name, the tab row and the terminal must not overflow.
+
+## v2: Blog
+
+Markdown posts live in the same public repo; unfinished drafts never enter it.
+
+- Posts: `content/posts/<slug>.md` with frontmatter (title, date, tags, description), rendered with `gray-matter` + `remark` and one page per post via `generateStaticParams`. Same static export, same hosting.
+- Drafts: written outside the repo (a gitignored `drafts/` folder or a notes app). A post moves into `content/posts/` only when it is ready to publish, because anything committed to a public repo stays visible in its history.
+- License: posts are content, covered by the README's "content not licensed for reuse" line; code stays MIT.
+- Projects already follow the same data-file pattern, so adding posts needs no rework of the homepage.
+
+## Build checklist
+
+Build in this order; each step leaves a working, deployable site.
+
+- [ ] Scaffold Next.js + TypeScript + Tailwind v4; set `output: 'export'`; deploy the empty site to Vercel and connect the domain
+- [ ] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
+- [ ] `content.ts` with types and v1 data; sections hidden when empty
+- [ ] Header, Hero (copy, glow highlight, meta row), Footer
+- [ ] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
+- [ ] Coming soon + Archive lists
+- [ ] Featured projects tabs (test with sample data, then empty it)
+- [ ] Now-playing terminal + gist fetch with repo fallback (replaces `fetch-cover.ts`; not needed)
+- [ ] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
+- [ ] JSON-LD, metadata, OG image, `llms.txt`
+- [ ] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
+- [ ] Lighthouse run, then ship
+
+**Placeholders to fill**
+
+| Value                                                                                  | Where                              |
+| -------------------------------------------------------------------------------------- | ---------------------------------- |
+| GitHub and LinkedIn URLs                                                               | `content.links`                    |
+| Email address                                                                          | `content.links.email` (mailto)     |
+| Resume PDF                                                                             | `public/resume.pdf`                |
+| Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`             |
+| Halibut's third bullet, repo and media                                                 | when it moves to Featured          |
+| Public repo URL                                                                        | decides the footer `source ↗` link |

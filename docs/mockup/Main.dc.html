@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rodrigo — portfolio home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:0.75}95%{opacity:1}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes lift{0%{transform:none}40%{transform:translate(0,-1px) rotate(5deg)}100%{transform:translate(-1.5px,-5px) rotate(-18deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(0.4)}100%{opacity:1;transform:scale(1)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.egg-top{transform-box:view-box;transform-origin:12px 14px;animation:lift 0.55s cubic-bezier(.3,1.4,.5,1) forwards}
+.egg-yolk{transform-box:fill-box;transform-origin:center;animation:pop 0.4s 0.2s ease-out both}
+.egg-btn:hover .egg-svg{animation:wobble 0.45s ease-in-out;transform-origin:50% 80%}
+@media (prefers-reduced-motion: reduce){.anim,.egg-top,.egg-yolk,.egg-svg{animation:none!important}.egg-top{transform:translate(-1.5px,-5px) rotate(-18deg)}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: {{t.bg}}; color: {{t.fg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; line-height: 1.7; padding: 56px 24px 72px; box-sizing: border-box">
+<div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px">
+<a href="#top" style="font-weight: 700"><span style="color: {{t.a1}}">~/</span>rodrigo<span style="color: {{t.a2}}">_</span></a>
+<nav aria-label="Main" style="display: flex; gap: 10px; color: {{t.muted}}">
+<a href="#projects">projects</a><span aria-hidden="true">/</span>
+<a href="#about">about</a><span aria-hidden="true">/</span>
+<a href="#">resume ↗</a>
+</nav>
+</header>
+
+<section id="about" style="display: flex; flex-direction: column; gap: 18px">
+<h1 class="sr" style="margin: 0">Rodrigo</h1>
+<div aria-hidden="true" class="anim" style="display: flex; align-items: flex-end; gap: 14px; transform: skewX(-7deg); transform-origin: bottom left; padding: 6px 0 4px; animation: flick 6s infinite">
+<sc-for list="{{clockLetters}}" as="L" hint-placeholder-count="7">
+<span style="position: relative; display: inline-block; width: 56px; height: 100px"><span style="position: absolute; left: 8px; top: 0; width: 40px; height: 9px; border-radius: 3px; background: {{L.a}}; box-shadow: {{L.ag}}"></span><span style="position: absolute; right: 0; top: 7px; width: 9px; height: 40px; border-radius: 3px; background: {{L.b}}; box-shadow: {{L.bg}}"></span><span style="position: absolute; right: 0; top: 53px; width: 9px; height: 40px; border-radius: 3px; background: {{L.c}}; box-shadow: {{L.cg}}"></span><span style="position: absolute; left: 8px; bottom: 0; width: 40px; height: 9px; border-radius: 3px; background: {{L.d}}; box-shadow: {{L.dg}}"></span><span style="position: absolute; left: 0; top: 53px; width: 9px; height: 40px; border-radius: 3px; background: {{L.e}}; box-shadow: {{L.eg}}"></span><span style="position: absolute; left: 0; top: 7px; width: 9px; height: 40px; border-radius: 3px; background: {{L.f}}; box-shadow: {{L.fg}}"></span><span style="position: absolute; left: 8px; top: 46px; width: 40px; height: 9px; border-radius: 3px; background: {{L.g}}; box-shadow: {{L.gg}}"></span></span>
+</sc-for>
+<span class="anim" style="display: flex; flex-direction: column; gap: 22px; margin: 0 2px 26px 6px; animation: blink 1s steps(1) infinite"><span style="width: 9px; height: 9px; border-radius: 2px; background: {{t.a1}}; box-shadow: {{clockGlow}}"></span><span style="width: 9px; height: 9px; border-radius: 2px; background: {{t.a1}}; box-shadow: {{clockGlow}}"></span></span>
+</div>
+<p style="margin: 0; font-size: 17px">Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and <mark style="background: none; color: {{t.a1}}; font-weight: 500; padding: 0 2px; text-shadow: {{glowText}}">I've been shipping ever since</mark>.</p>
+<p style="margin: 0; color: {{t.muted}}">~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: {{t.muted}}">
+<span><span style="color: {{t.a1}}">●</span> status: open to full-time roles</span>
+<span>stack: Laravel · React · TypeScript · PostgreSQL</span>
+</div>
+</section>
+
+
+
+<section id="projects" style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{t.a2}}">Featured projects</h2>
+<div role="tablist" aria-label="Featured projects" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; border-bottom: 1px solid {{t.line}}; margin-top: -12px">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{tb.selected}}" onClick="{{tb.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 8px 14px; cursor: pointer; text-align: left; font-size: 13px; line-height: 1.4; color: {{tb.col}}; background: {{tb.bgc}}; border: 1px solid {{tb.bc}}; border-bottom: none; border-radius: 8px 8px 0 0"><span style="font-weight: 700">{{tb.name}}</span><span style="font-size: 11px; color: {{t.a1}}">{{tb.cat}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{isWS}}" hint-placeholder-val="{{ true }}">
+<article id="warehouse-scheduler" style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Warehouse Scheduler</h3>
+<span style="font-size: 12px; padding: 2px 8px; background: {{t.a1}}; color: {{t.onA1}}; font-weight: 700">building</span>
+</div>
+<p style="margin: 0">Build, publish and text out weekly shift schedules. Made for warehouses still scheduling on paper, like the one I used to work at.</p>
+<div role="img" aria-label="Screenshot placeholder" style="aspect-ratio: 16 / 9; border: 1px dashed {{t.line}}; background: {{t.panel}}; display: flex; align-items: center; justify-content: center; font-size: 13px; color: {{t.muted}}">[ screenshot / demo video ]</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{t.a1}}">›</span><span>Managers build and publish weekly shift schedules from a Filament admin panel</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{t.a1}}">›</span><span>Staff get their shifts by SMS as soon as a schedule is published</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{t.a1}}">›</span><span>Moving the scheduler UI from embedded React to Syncfusion + Livewire</span></li>
+</ul>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: {{t.muted}}">
+<span>stack: Laravel 12 · Filament · Livewire · SMS</span>
+<a href="#" style="color: {{t.a1}}">github ↗</a>
+</div>
+<button type="button" onClick="{{goHal}}" style="align-self: flex-end; min-height: 44px; padding: 0 4px; cursor: pointer; background: none; border: none; font-size: 13px; color: {{t.a1}}">next: halibut →</button>
+</article>
+</sc-if>
+<sc-if value="{{isHal}}" hint-placeholder-val="{{ false }}">
+<article id="halibut" style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Halibut</h3>
+<span style="font-size: 12px; padding: 2px 8px; background: {{t.a1}}; color: {{t.onA1}}; font-weight: 700">building</span>
+</div>
+<p style="margin: 0">A personal job search helper. Pulls listings from JSearch, Larajobs and Gmail alerts into one place and matches them against my resume.</p>
+<div role="img" aria-label="Screenshot placeholder" style="aspect-ratio: 16 / 9; border: 1px dashed {{t.line}}; background: {{t.panel}}; display: flex; align-items: center; justify-content: center; font-size: 13px; color: {{t.muted}}">[ screenshot / demo video ]</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{t.a1}}">›</span><span>Pulls listings from JSearch, Larajobs and Gmail job alerts into one feed</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{t.a1}}">›</span><span>Matches each listing against my resume and preferred frameworks</span></li>
+<li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{t.a1}}">›</span><span>[ one more feature or a technical decision worth bragging about ]</span></li>
+</ul>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: {{t.muted}}">
+<span>stack: Next.js · TypeScript · Gmail API · JSearch API</span>
+<a href="#" style="color: {{t.a1}}">github ↗</a>
+</div>
+<button type="button" onClick="{{goWS}}" style="align-self: flex-end; min-height: 44px; padding: 0 4px; cursor: pointer; background: none; border: none; font-size: 13px; color: {{t.a1}}">← back: warehouse-scheduler</button>
+</article>
+</sc-if>
+</section>
+
+<section id="coming-soon" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{t.a2}}">Coming soon</h2>
+<div style="display: flex; justify-content: space-between; gap: 16px">
+<div><strong>Halibut</strong><div style="color: {{t.muted}}; font-size: 14px">A personal job search helper. Pulls listings from JSearch, Larajobs and Gmail alerts into one place and matches them against my resume. Next.js · TypeScript.</div></div>
+<span style="font-size: 12px; color: {{t.a3}}; white-space: nowrap">[soon]</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{t.a2}}">Archive</h2>
+<div style="display: flex; justify-content: space-between; gap: 16px">
+<div><strong>MyAdventureLog</strong><div style="color: {{t.muted}}; font-size: 14px">My first mobile app. Shipped to Google Play, since retired.</div></div>
+<span style="font-size: 12px; color: {{t.muted}}; white-space: nowrap">[archived]</span>
+</div>
+</section>
+
+<section aria-label="On repeat this week" style="border: 1px solid {{t.line}}; background: {{t.panel}}; font-size: 13px; border-radius: 10px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid {{t.line}}">
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span>
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span>
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span>
+<span style="flex: 1; text-align: center; color: {{t.muted}}; margin-right: 52px">rodrigo — zsh</span>
+</div>
+<div style="padding: 14px 16px; display: flex; align-items: center; gap: 16px">
+<div role="img" aria-label="Album cover placeholder" style="flex: none; width: 72px; height: 72px; border: 1px solid {{t.line}}; background: {{t.a1}}; display: flex; align-items: center; justify-content: center; font-size: 10px; line-height: 1.3; text-align: center; color: {{t.onA1}}">cover<br>art</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<div><span style="color: {{t.a1}}">rodrigo@site</span> <span style="color: {{t.a2}}">~ %</span> now-playing --week</div>
+<div>♪ {{t.album}} <a href="#" style="color: {{t.a1}}">listen ↗</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px"><span style="color: {{t.muted}}"># site theme: {{t.name}}</span><button type="button" onClick="{{toggle}}" aria-expanded="{{openStr}}" style="min-height: 32px; padding: 0; cursor: pointer; background: none; border: none; font-size: 13px; color: {{t.a1}}">{{toggleLabel}}</button></div>
+</div>
+</div>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 2px; border-top: 1px dashed {{t.line}}; padding-top: 12px">
+<div><span style="color: {{t.a1}}">rodrigo@site</span> <span style="color: {{t.a2}}">~ %</span> theme --list <span style="color: {{t.muted}}"># pick an egg</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="11">
+<button type="button" class="egg-btn" onClick="{{th.pick}}" aria-pressed="{{th.selected}}" aria-label="theme: {{th.label}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px 3px 8px; cursor: pointer; border-radius: 999px; background: {{th.bgc}}; color: {{th.col}}; border: 1px solid {{th.bc}}; font-size: 12px; font-weight: {{th.weight}}">
+<sc-if value="{{th.whole}}" hint-placeholder-val="{{ true }}"><svg width="20" height="25" viewBox="-3 -7 30 37" aria-hidden="true" class="egg-svg"><path d="M12 2 C18 2 22 13 22 19 C22 25 17.5 28 12 28 C6.5 28 2 25 2 19 C2 13 6 2 12 2 Z" fill="{{th.swatch}}" fill-opacity="0.18" stroke="{{th.swatch}}" stroke-width="2"></path></svg></sc-if>
+<sc-if value="{{th.cracked}}" hint-placeholder-val="{{ false }}"><svg width="20" height="25" viewBox="-3 -7 30 37" aria-hidden="true" class="egg-svg"><path d="M2.4 15 L6 12.5 L9 15.5 L12 12.5 L15 15.5 L18 12.5 L21.6 15 C21.9 16.4 22 17.8 22 19 C22 25 17.5 28 12 28 C6.5 28 2 25 2 19 C2 17.8 2.1 16.4 2.4 15 Z" fill="{{th.swatch}}" fill-opacity="0.18" stroke="{{th.swatch}}" stroke-width="2" stroke-linejoin="round"></path><circle cx="12" cy="17.5" r="3" fill="{{th.yolk}}" class="egg-yolk"></circle><path d="M2.4 15 C3.4 9 7 2 12 2 C17 2 20.6 9 21.6 15 L18 12.5 L15 15.5 L12 12.5 L9 15.5 L6 12.5 Z" fill="{{th.swatch}}" fill-opacity="0.18" stroke="{{th.swatch}}" stroke-width="2" stroke-linejoin="round" class="egg-top"></path></svg></sc-if>
+<span>{{th.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</section>
+
+<footer style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid {{t.line}}; font-size: 13px; color: {{t.muted}}">
+<nav aria-label="Social" style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#">github ↗</a><span aria-hidden="true">/</span>
+<a href="#">linkedin ↗</a><span aria-hidden="true">/</span>
+<a href="#">email</a><span aria-hidden="true">/</span>
+<a href="#">resume ↗</a>
+</nav>
+<span>© 2026 rodrigo · built with Next.js</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["glass-beach","away-with-words","spider-webs","collage","casio-dad","angel","kse","converge","times-of-grace","blackening","horse-the-band"],"default":"glass-beach"},"$preview":{"width":1280,"height":2420}}'>
+const THEMES = {
+  'glass-beach': { label: 'glass beach', album: 'Glass Beach — the first glass beach album', bg: '#0B0B10', fg: '#F3EEE3', muted: '#9AA3B5', line: '#272B38', panel: '#12141C', a1: '#33D1C1', onA1: '#0B0B10', a2: '#F25560', a3: '#F07AB0', mark: 'rgba(242,85,96,0.30)' },
+  'away-with-words': { label: 'away with words', album: 'Away With Words — taste blood', bg: '#FBF6F4', fg: '#141414', muted: '#5E5757', line: '#E6D5D8', panel: '#F6EAEC', a1: '#C2185B', onA1: '#FFFFFF', a2: '#141414', a3: '#A8465C', mark: '#F8C3D6' },
+  'spider-webs': { label: 'spider webs', album: 'Away With Words — spider webs', bg: '#F2DFDF', fg: '#1A1416', muted: '#634F53', line: '#DDBEC1', panel: '#EBD1D2', a1: '#A3242F', onA1: '#FFF6F6', a2: '#1A1416', a3: '#7E3A44', mark: '#E5AEB4' },
+  'collage': { label: 'collage', album: 'Away With Words — collage era', bg: '#ECEBE3', fg: '#1C1D1A', muted: '#5A5C55', line: '#D3D1C4', panel: '#E2E0D5', a1: '#A44E3D', onA1: '#FFF8F2', a2: '#4C5848', a3: '#7A6A5A', mark: '#EDBBAE' },
+  'casio-dad': { label: 'casio dad', album: 'Casio Dad — He’s not with us anymore', bg: '#3A2540', fg: '#F2E9DA', muted: '#CDBBCB', line: '#56395C', panel: '#442C4B', a1: '#F28C4E', onA1: '#2A1A2E', a2: '#9DCBEB', a3: '#C7C291', mark: 'rgba(242,140,78,0.32)' },
+  'angel': { label: 'angel', album: 'Angel You Are an Angel — it’s fine to dream', bg: '#100E1C', fg: '#ECE8F7', muted: '#9C95BA', line: '#2B2742', panel: '#17142A', a1: '#B6A7F2', onA1: '#100E1C', a2: '#DE90CE', a3: '#D2D2E4', mark: 'rgba(182,167,242,0.26)' },
+  'kse': { label: 'kse', album: 'Killswitch Engage — Alive or Just Breathing', bg: '#F3ECDD', fg: '#2B2218', muted: '#685A48', line: '#D9CCB2', panel: '#EBE0C9', a1: '#A8361C', onA1: '#FBF5EA', a2: '#5D5A2E', a3: '#8A6A12', mark: '#EDC7A2' },
+  'converge': { label: 'converge', album: 'Converge — Jane Doe', bg: '#16110E', fg: '#EFE6D8', muted: '#A69A8A', line: '#30261F', panel: '#1E1712', a1: '#E8592E', onA1: '#16110E', a2: '#D8B76E', a3: '#EFE6D8', mark: 'rgba(232,89,46,0.30)' },
+  'times-of-grace': { label: 'times of grace', album: 'Times of Grace — The Hymn of a Broken Man', bg: '#121413', fg: '#E6E8E6', muted: '#9DA2A0', line: '#2A2E2C', panel: '#1A1D1C', a1: '#D8DDDE', onA1: '#121413', a2: '#A9B6B2', a3: '#C5CBC9', mark: 'rgba(216,221,222,0.20)' },
+  'blackening': { label: 'the blackening', album: 'Machine Head — The Blackening', bg: '#070707', fg: '#E9E7E2', muted: '#9A9894', line: '#262626', panel: '#101010', a1: '#C9CBCD', onA1: '#070707', a2: '#E9E7E2', a3: '#9A9894', mark: 'rgba(201,203,205,0.22)' },
+  'horse-the-band': { label: 'horse the band', album: 'HORSE the Band — Desperate Living', bg: '#0C0B0B', fg: '#EFE7DA', muted: '#A39C93', line: '#2A2624', panel: '#151312', a1: '#E0503F', onA1: '#0C0B0B', a2: '#5B8BEA', a3: '#CDAE7E', mark: 'rgba(91,139,234,0.30)' }
+};
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; };
+const SEGS = { r: 'eg', O: 'abcdef', d: 'bcdeg', I: 'ef', G: 'acdef' };
+function eggSound() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = eggSound.ctx || (eggSound.ctx = new AC());
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+    const len = Math.floor(ctx.sampleRate * 0.025);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const tick = ctx.createBufferSource(); tick.buffer = buf;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000;
+    const tg = ctx.createGain(); tg.gain.value = 0.03;
+    tick.connect(hp); hp.connect(tg); tg.connect(ctx.destination); tick.start(now);
+    const o = ctx.createOscillator(); o.type = 'sine';
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 18;
+    const lg = ctx.createGain(); lg.gain.value = 30; lfo.connect(lg); lg.connect(o.frequency);
+    const t0 = now + 0.04;
+    o.frequency.setValueAtTime(1700, t0);
+    o.frequency.exponentialRampToValueAtTime(2600, t0 + 0.06);
+    o.frequency.exponentialRampToValueAtTime(2250, t0 + 0.16);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.018, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); lfo.start(t0); o.stop(t0 + 0.2); lfo.stop(t0 + 0.2);
+  } catch (e) {}
+}
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: null, tab: 'ws', open: false }; }
+  renderVals() {
+    const key = this.state.picked || this.props.theme || 'glass-beach';
+    const base = THEMES[key] || THEMES['glass-beach'];
+    const t = Object.assign({ name: key }, base);
+    const themes = Object.keys(THEMES).map((k) => {
+      const th = THEMES[k];
+      const sel = k === key;
+      return {
+        label: th.label,
+        selected: sel ? 'true' : 'false',
+        pick: () => { if (!sel) eggSound(); this.setState({ picked: k }); },
+        bgc: sel ? t.panel : 'transparent', col: sel ? t.fg : t.muted, bc: sel ? t.a1 : t.line, weight: sel ? '700' : '400', swatch: th.a1, yolk: th.a2, whole: !sel, cracked: sel
+      };
+    });
+    const tab = this.state.tab;
+    const mk = (id, name, cat) => {
+      const sel = tab === id;
+      return { name, cat, selected: sel ? 'true' : 'false', pick: () => this.setState({ tab: id }),
+        col: sel ? t.fg : t.muted, bgc: sel ? t.panel : 'transparent', bc: sel ? t.line : 'transparent' };
+    };
+    const tabs = [mk('ws', 'warehouse-scheduler', 'scheduling · saas'), mk('hal', 'halibut', 'job search · tooling')];
+    const open = this.state.open;
+    const dark = lum(t.bg) < 0.5;
+    const ghost = rgba(t.a1, dark ? 0.09 : 0.12), clockGlow = '0 0 10px ' + rgba(t.a1, dark ? 0.55 : 0.25);
+    const clockLetters = ['r','O','d','r','I','G','O'].map((ch) => { const o = {}; 'abcdefg'.split('').forEach((k) => { const on = SEGS[ch].indexOf(k) >= 0; o[k] = on ? t.a1 : ghost; o[k + 'g'] = on ? clockGlow : 'none'; }); return o; });
+    const glowText = dark ? '0 0 6px ' + rgba(t.a1, 0.65) + ', 0 0 16px ' + rgba(t.a1, 0.35) : '0 0 6px ' + rgba(t.a1, 0.30) + ', 0 0 14px ' + rgba(t.a1, 0.18);
+    return { clockLetters, clockGlow, glowText, open, openStr: open ? 'true' : 'false', toggleLabel: open ? '[ close ▴ ]' : '[ change theme ▾ ]', toggle: () => this.setState({ open: !open }), t, themes, tabs, isWS: tab === 'ws', isHal: tab === 'hal',
+      goHal: () => this.setState({ tab: 'hal' }), goWS: () => this.setState({ tab: 'ws' }) };
+  }
+}
+</script>
+</body>
+</html>
