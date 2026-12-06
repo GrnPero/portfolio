@@ -52,7 +52,7 @@ lib/
 public/
   resume.pdf  llms.txt
 docs/
-  DESIGN.md  mockup/Main.dc.html  mockup/glass-beach.png
+  design.md  mockup/Main.dc.html  mockup/glass-beach.png
 LICENSE               # MIT, code only
 ```
 
