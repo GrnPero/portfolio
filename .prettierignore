@@ -1,0 +1,7 @@
+.next/
+out/
+coverage/
+package-lock.json
+
+# the mockup's source is the design tool's format, kept as exported
+docs/mockup/
