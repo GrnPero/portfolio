@@ -21,13 +21,13 @@ v1 is a single-page, monospace-minimalist portfolio at rodrigoalvarezcobarruvias
 
 Next.js (App Router) with `output: 'export'`, Tailwind CSS v4 and TypeScript, deployed to Vercel on the free Hobby plan. No UI library.
 
-| Piece | Choice | Notes |
-| --- | --- | --- |
-| Framework | Next.js, static export | All content rendered at build time; `images: { unoptimized: true }` |
-| Styling | Tailwind v4 | Theme tokens as CSS variables; keyframes and segment/egg rules in `globals.css` |
-| Font | JetBrains Mono via `next/font/google` | Weights 400, 500, 700, 800; self-hosted by Next |
-| Hosting | Vercel Hobby | Personal, non-commercial use; push to `main` auto-deploys |
-| Domain | rodrigoalvarezcobarruvias.com | Point DNS at Vercel |
+| Piece     | Choice                                | Notes                                                                           |
+| --------- | ------------------------------------- | ------------------------------------------------------------------------------- |
+| Framework | Next.js, static export                | All content rendered at build time; `images: { unoptimized: true }`             |
+| Styling   | Tailwind v4                           | Theme tokens as CSS variables; keyframes and segment/egg rules in `globals.css` |
+| Font      | JetBrains Mono via `next/font/google` | Weights 400, 500, 700, 800; self-hosted by Next                                 |
+| Hosting   | Vercel Hobby                          | Personal, non-commercial use; push to `main` auto-deploys                       |
+| Domain    | rodrigoalvarezcobarruvias.com         | Point DNS at Vercel                                                             |
 
 **Repo layout**
 
@@ -66,8 +66,8 @@ One centered column, `max-width: 720px`, 24px side padding, 64px between section
 
 1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2). Nav: `projects / about / resume ↗`, slash-separated, muted.
 2. **Hero.** Seven-segment name (see Signature components), a plain-text `<h1>` behind it, then:
-   - Lead (17px): *Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and* **I've been shipping ever since** *(glow highlight).*
-   - Muted line: *\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate.*
+   - Lead (17px): _Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and_ **I've been shipping ever since** _(glow highlight)._
+   - Muted line: _\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate._
    - Meta row (13px, muted): `● status: open to full-time roles` · `stack: Laravel · React · TypeScript · PostgreSQL`.
 3. **Featured projects** (hidden when empty). Label, terminal-style tab row, one panel per project: title + solid `building` tag, one-line hook, 16:9 media slot, 3 `›` bullets, `stack:` line + `github ↗`, and a `next: <project> →` link at the panel's end.
 4. **Coming soon** (hidden when empty). Name, one-line description with stack, `[soon]` tag. No links.
@@ -83,43 +83,48 @@ All copy and data live in `content.ts`, typed so a missing field or a typo fails
 
 ```ts
 export type Project = {
-  slug: string;            // tab id + anchor
+  slug: string; // tab id + anchor
   name: string;
-  category?: string;       // tab subtitle, e.g. "job search · tooling"
+  category?: string; // tab subtitle, e.g. "job search · tooling"
   hook: string;
-  bullets?: string[];      // featured only, max 3
-  stack: string[];         // official names: "Next.js", "PostgreSQL"
-  repo?: string;           // featured only
-  media?: { kind: 'image' | 'video'; src: string; alt: string };
-  status: 'building' | 'shipped' | 'soon' | 'archived';
+  bullets?: string[]; // featured only, max 3
+  stack: string[]; // official names: "Next.js", "PostgreSQL"
+  repo?: string; // featured only
+  media?: { kind: "image" | "video"; src: string; alt: string };
+  status: "building" | "shipped" | "soon" | "archived";
 };
 
 export const content = {
-  name: 'Rodrigo Alvarez Cobarruvias',
-  segmentName: 'rOdrIGO',
-  status: 'open to full-time roles',
+  name: "Rodrigo Alvarez Cobarruvias",
+  segmentName: "rOdrIGO",
+  status: "open to full-time roles",
   featured: [] as Project[],
   comingSoon: [halibut] as Project[],
   archive: [myAdventureLog] as Project[],
-  links: { github: '<url>', linkedin: '<url>', email: 'mailto:<address>', resume: '/resume.pdf' },
+  links: {
+    github: "<url>",
+    linkedin: "<url>",
+    email: "mailto:<address>",
+    resume: "/resume.pdf",
+  },
 };
 
 // lib/now-playing.json, validated against this type at build time
 export type NowPlaying = {
   artist: string;
   album: string;
-  mbid: string;   // MusicBrainz release-group id
-  url: string;    // album.link URL
+  mbid: string; // MusicBrainz release-group id
+  url: string; // album.link URL
 };
 ```
 
 **v1 data**
 
-| Section | Entries |
-| --- | --- |
-| Featured | none (section hidden) |
+| Section     | Entries                                                                                                                               |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Featured    | none (section hidden)                                                                                                                 |
 | Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · TypeScript |
-| Archive | MyAdventureLog: first mobile app, shipped to Google Play, since retired |
+| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired                                                               |
 
 Not on the site in v1: Warehouse Scheduler (back burner) and Breakdown (kept quiet). Shipping Halibut later means moving its entry from `comingSoon` to `featured` and adding bullets, repo and media.
 
@@ -127,19 +132,19 @@ Not on the site in v1: Warehouse Scheduler (back burner) and Breakdown (kept qui
 
 Eleven palettes taken from album covers, Glass Beach by default. Each theme is a set of CSS variables on `<html data-theme="…">`; Tailwind v4 reads them through `@theme`, so `bg-bg`, `text-a1` and so on swap with the attribute.
 
-| Theme | bg | fg | muted | line | panel | a1 | a2 | a3 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Theme                 | bg      | fg      | muted   | line    | panel   | a1      | a2      | a3      |
+| --------------------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
 | glass-beach (default) | #0B0B10 | #F3EEE3 | #9AA3B5 | #272B38 | #12141C | #33D1C1 | #F25560 | #F07AB0 |
-| away-with-words | #FBF6F4 | #141414 | #5E5757 | #E6D5D8 | #F6EAEC | #C2185B | #141414 | #A8465C |
-| spider-webs | #F2DFDF | #1A1416 | #634F53 | #DDBEC1 | #EBD1D2 | #A3242F | #1A1416 | #7E3A44 |
-| collage | #ECEBE3 | #1C1D1A | #5A5C55 | #D3D1C4 | #E2E0D5 | #A44E3D | #4C5848 | #7A6A5A |
-| casio-dad | #3A2540 | #F2E9DA | #CDBBCB | #56395C | #442C4B | #F28C4E | #9DCBEB | #C7C291 |
-| angel | #100E1C | #ECE8F7 | #9C95BA | #2B2742 | #17142A | #B6A7F2 | #DE90CE | #D2D2E4 |
-| kse | #F3ECDD | #2B2218 | #685A48 | #D9CCB2 | #EBE0C9 | #A8361C | #5D5A2E | #8A6A12 |
-| converge | #16110E | #EFE6D8 | #A69A8A | #30261F | #1E1712 | #E8592E | #D8B76E | #EFE6D8 |
-| times-of-grace | #121413 | #E6E8E6 | #9DA2A0 | #2A2E2C | #1A1D1C | #D8DDDE | #A9B6B2 | #C5CBC9 |
-| blackening | #070707 | #E9E7E2 | #9A9894 | #262626 | #101010 | #C9CBCD | #E9E7E2 | #9A9894 |
-| horse-the-band | #0C0B0B | #EFE7DA | #A39C93 | #2A2624 | #151312 | #E0503F | #5B8BEA | #CDAE7E |
+| away-with-words       | #FBF6F4 | #141414 | #5E5757 | #E6D5D8 | #F6EAEC | #C2185B | #141414 | #A8465C |
+| spider-webs           | #F2DFDF | #1A1416 | #634F53 | #DDBEC1 | #EBD1D2 | #A3242F | #1A1416 | #7E3A44 |
+| collage               | #ECEBE3 | #1C1D1A | #5A5C55 | #D3D1C4 | #E2E0D5 | #A44E3D | #4C5848 | #7A6A5A |
+| casio-dad             | #3A2540 | #F2E9DA | #CDBBCB | #56395C | #442C4B | #F28C4E | #9DCBEB | #C7C291 |
+| angel                 | #100E1C | #ECE8F7 | #9C95BA | #2B2742 | #17142A | #B6A7F2 | #DE90CE | #D2D2E4 |
+| kse                   | #F3ECDD | #2B2218 | #685A48 | #D9CCB2 | #EBE0C9 | #A8361C | #5D5A2E | #8A6A12 |
+| converge              | #16110E | #EFE6D8 | #A69A8A | #30261F | #1E1712 | #E8592E | #D8B76E | #EFE6D8 |
+| times-of-grace        | #121413 | #E6E8E6 | #9DA2A0 | #2A2E2C | #1A1D1C | #D8DDDE | #A9B6B2 | #C5CBC9 |
+| blackening            | #070707 | #E9E7E2 | #9A9894 | #262626 | #101010 | #C9CBCD | #E9E7E2 | #9A9894 |
+| horse-the-band        | #0C0B0B | #EFE7DA | #A39C93 | #2A2624 | #151312 | #E0503F | #5B8BEA | #CDAE7E |
 
 Each theme also needs `onA1` (text on a solid a1 tag; copy it from `THEMES` in the mockup file) and an album label for now-playing.
 
@@ -254,11 +259,11 @@ Build in this order; each step leaves a working, deployable site.
 
 **Placeholders to fill**
 
-| Value | Where |
-| --- | --- |
-| GitHub and LinkedIn URLs | `content.links` |
-| Email address | `content.links.email` (mailto) |
-| Resume PDF | `public/resume.pdf` |
-| Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json` |
-| Halibut's third bullet, repo and media | when it moves to Featured |
-| Public repo URL | decides the footer `source ↗` link |
+| Value                                                                                  | Where                              |
+| -------------------------------------------------------------------------------------- | ---------------------------------- |
+| GitHub and LinkedIn URLs                                                               | `content.links`                    |
+| Email address                                                                          | `content.links.email` (mailto)     |
+| Resume PDF                                                                             | `public/resume.pdf`                |
+| Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`             |
+| Halibut's third bullet, repo and media                                                 | when it moves to Featured          |
+| Public repo URL                                                                        | decides the footer `source ↗` link |
