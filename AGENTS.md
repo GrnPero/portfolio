@@ -39,7 +39,7 @@ Tailwind loads through the `@tailwindcss/turbopack` loader in `next.config.ts`; 
 npm run dev                   # http://localhost:3000
 npm run build                 # static export to out/; must succeed before a story is done
 npm run lint
-npx tsc --noEmit
+npm run typecheck             # next typegen && tsc --noEmit (typegen writes LayoutProps and other route types)
 npm run format                # Prettier; format:check only lists unformatted files
 npm test                      # Vitest (sc-230)
 ```
@@ -79,7 +79,8 @@ npm test                      # Vitest (sc-230)
 - **Build each story in phases. After each phase, stop and let Rodrigo review. Start the next phase only after he says so.** The phases are listed as the story's checklist in Shortcut; tick each one as it's approved.
 - **Write tests first where there's logic.** Pure modules (theme key validation, storage, now-playing parsing and fallback, the segment letter map, the hide-when-empty helper, contrast checks) get failing Vitest tests first, then the code. Visual markup is checked with `npm run build` and a visual pass instead.
 - **Small PRs and clear commit messages.** The history is public.
-- **PR descriptions follow `.github/pull_request_template.md`.** `gh pr create --body` skips the template, so write the body to a file in the scratchpad from the template and pass it with `--body-file`. Keep every heading, and write "None." under any that don't apply. **Leave every QA checkbox unticked:** they're for the reviewer's manual testing. Report checks Claude ran in "Additional Notes" as plain text. End with the Claude Code attribution line.
+- **PR descriptions follow `.github/pull_request_template.md`.** `gh pr create --body` skips the template, so write the body to a file in the scratchpad from the template and pass it with `--body-file`. Keep every heading, and write "None." under any that don't apply. **Leave every QA checkbox unticked:** they're for the reviewer's manual testing. When QA doesn't apply to the PR (tooling or docs only), remove all the checkboxes: write one line under "QA" saying why, and "N/A." under each subheading. Never mix "N/A" lines in with checkboxes. Report checks Claude ran in "Additional Notes" as plain text. End with the Claude Code attribution line.
+- **Assign every PR to Rodrigo and label it** when it's opened (`gh pr create --assignee @me --label <label>`): `enhancement` for features, setup and tooling, `documentation` for docs-only PRs, `bug` for fixes.
 - **Stories live in Shortcut**, workspace "Personal Projects" (Standard workflow), epic [221](https://app.shortcut.com/personal-projects-15/epic/221) "Portfolio - v1".
   - Put the bracketed tag, e.g. `[sc-230]`, in commit messages and PR bodies. Shortcut only links a PR to a story when it sees the bracketed form. Link stories the PR only partly fixes, or just mentions, by URL without the tag, so the merge doesn't close them.
   - When the PR opens, move the story to In Review. After the merge, move it to Done.
