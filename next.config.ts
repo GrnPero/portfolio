@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents and partialPrefetching aren't supported with output: 'export'
   turbopack: {
     rules: {
       "*.css": {
