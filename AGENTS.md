@@ -41,7 +41,7 @@ npm run build                 # static export to out/; must succeed before a sto
 npm run lint
 npm run typecheck             # next typegen && tsc --noEmit (typegen writes LayoutProps and other route types)
 npm run format                # Prettier; format:check only lists unformatted files
-npm test                      # Vitest (sc-230)
+npm test                      # Vitest
 ```
 
 ## Rules
