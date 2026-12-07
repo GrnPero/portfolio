@@ -18,6 +18,11 @@ export type Project = {
   status: "building" | "shipped" | "soon" | "archived";
 };
 
+/** A project in the Featured tabs: it needs a screenshot or demo video, so its panel never shows an empty slot. */
+export type FeaturedProject = Project & {
+  media: NonNullable<Project["media"]>;
+};
+
 /** The album shown in the now-playing terminal; `lib/now-playing.json` and the gist follow this shape. */
 export type NowPlaying = {
   artist: string;
@@ -79,7 +84,8 @@ export type Content = {
   featuredTags: Partial<Record<Project["status"], string>>;
   /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
   tabNav: { next: string; back: string; arrow: string };
-} & Record<ProjectListKey, Project[]>;
+  featured: FeaturedProject[];
+} & Record<ListSectionKey, Project[]>;
 
 /** Halibut, the job search helper being built now. */
 const halibut: Project = {

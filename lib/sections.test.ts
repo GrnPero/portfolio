@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type Content, type Project, content } from "@/lib/content";
+import {
+  type Content,
+  type FeaturedProject,
+  type Project,
+  content,
+} from "@/lib/content";
 import {
   ABOUT_SECTION,
   PROJECT_SECTIONS,
@@ -18,10 +23,16 @@ const sample: Project = {
   status: "building",
 };
 
+/** The stand-in as a featured project, which needs media. */
+const featuredSample: FeaturedProject = {
+  ...sample,
+  media: { kind: "image", src: "/sample.png", alt: "Sample screenshot" },
+};
+
 /** Test content with every project section filled, independent of the real data. */
 const full: Content = {
   ...content,
-  featured: [sample],
+  featured: [featuredSample],
   comingSoon: [sample],
   archive: [sample],
 };

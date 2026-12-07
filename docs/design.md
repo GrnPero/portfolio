@@ -39,7 +39,8 @@ app/
   globals.css         # tokens, keyframes, segment + egg styles
 components/           # flat: one file per section
   Header.tsx  Hero.tsx  SegmentName.tsx
-  FeaturedProjects.tsx  ProjectList.tsx
+  FeaturedProjects.tsx  ProjectTabs.tsx  # tabs: 'use client'
+  ProjectList.tsx
   NowPlaying.tsx  Footer.tsx
   easter-egg/         # the one self-contained feature
     EggPicker.tsx     # 'use client'
@@ -49,6 +50,7 @@ components/           # flat: one file per section
 lib/
   content.ts          # copy, projects, links (typed)
   sections.ts         # section order, hide-when-empty, nav links
+  tabs.ts             # arrow-key / Home / End focus helper for the project tabs
   themes.ts           # 11 palettes
   theme-script.ts     # no-flash inline <head> script
   now-playing.json    # fallback album (live one is in a gist)
@@ -93,8 +95,13 @@ export type Project = {
   bullets?: string[]; // featured only, max 3
   stack: string[]; // official names: "Next.js", "PostgreSQL"
   repo?: string; // featured only
-  media?: { kind: "image" | "video"; src: string; alt: string };
+  media?: { kind: "image" | "youtube"; src: string; alt: string }; // youtube: src is the video id
   status: "building" | "shipped" | "soon" | "archived";
+};
+
+// Featured entries must have media, so the 16:9 slot is never empty
+export type FeaturedProject = Project & {
+  media: NonNullable<Project["media"]>;
 };
 
 export const content: Content = {
@@ -199,7 +206,7 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 
 **Glow highlight.** "I've been shipping ever since" in a1, weight 500, no background, `text-shadow: 0 0 6px` a1 65% `, 0 0 16px` a1 35% (30% / 18% and a 14px outer blur on light themes). The `.glow` rule in `globals.css` mixes a1 with `color-mix()` and reads its strength from `--glow-near`, `--glow-far` and `--glow-far-blur`. The dark values sit in `@theme`, and the four light themes override them. `GLOW`, `glowVars()` and `isLightTheme()` in `lib/themes.ts` hold the values, and `lib/themes.test.ts` checks the CSS against them. The seven-segment glow and ghost can reuse `isLightTheme()`.
 
-**Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation, 44px tall. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. The first tab is the strongest project. No counter; the `next: … →` / `← back` link closes each panel.
+**Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation (wraps around; Home/End jump to the ends; `nextTabIndex()` in `lib/tabs.ts`), 44px tall. Tabs and the closing link show the project's slug, terminal-style. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. `FeaturedProjects` renders the panels on the server and passes them to the small `'use client'` `ProjectTabs`, which only tracks the selected tab. The first tab is the strongest project. No counter; the `next: … →` / `← back` button closes each panel and moves focus to the new tab. Media is required on a featured project: an image, or a demo video on YouTube embedded through `youtube-nocookie.com`, lazy-loaded so a hidden panel's player doesn't load.
 
 **Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle. This box is server-rendered; only the toggle and egg list are client-side.
 
@@ -284,7 +291,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] Header, Hero (copy, glow highlight, meta row), Footer
 - [x] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
 - [x] Coming soon + Archive lists
-- [ ] Featured projects tabs (test with sample data, then empty it)
+- [x] Featured projects tabs (test with sample data, then empty it)
 - [ ] Now-playing terminal + gist fetch with repo fallback (replaces `fetch-cover.ts`; not needed)
 - [ ] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
 - [ ] JSON-LD, metadata, OG image, `llms.txt`

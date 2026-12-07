@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ProjectTabs from "@/components/ProjectTabs";
-import { LIST_SEPARATOR, type Project, content } from "@/lib/content";
+import { type FeaturedProject, LIST_SEPARATOR, content } from "@/lib/content";
 import type { SectionId } from "@/lib/sections";
 
 /** Embeds demo videos without YouTube's tracking cookies until the visitor presses play. */
@@ -19,7 +19,7 @@ const BULLET = "›";
  * @param props - The project's media.
  * @returns The framed image or video.
  */
-function Media({ media }: { media: NonNullable<Project["media"]> }) {
+function Media({ media }: { media: FeaturedProject["media"] }) {
   return (
     <div className="relative aspect-video overflow-hidden border border-line bg-panel">
       {media.kind === "image" ? (
@@ -46,7 +46,7 @@ function Media({ media }: { media: NonNullable<Project["media"]> }) {
  * @param props - The project to show.
  * @returns The article; the tab row and `next` link come from `ProjectTabs`.
  */
-function FeaturedPanel({ project: p }: { project: Project }) {
+function FeaturedPanel({ project: p }: { project: FeaturedProject }) {
   const tag = content.featuredTags[p.status];
 
   return (
@@ -60,7 +60,7 @@ function FeaturedPanel({ project: p }: { project: Project }) {
         )}
       </div>
       <p>{p.hook}</p>
-      {p.media && <Media media={p.media} />}
+      <Media media={p.media} />
       {p.bullets && p.bullets.length > 0 && (
         <ul className="flex flex-col gap-1 text-detail">
           {p.bullets.map((b) => (
@@ -98,7 +98,7 @@ export default function FeaturedProjects({
   projects,
 }: {
   id: SectionId;
-  projects: Project[];
+  projects: FeaturedProject[];
 }) {
   const labelId = `${id}-label`;
 
