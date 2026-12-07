@@ -48,6 +48,7 @@ components/           # flat: one file per section
     storage.ts        # theme + mute in localStorage
 lib/
   content.ts          # copy, projects, links (typed)
+  sections.ts         # section order, hide-when-empty, nav links
   themes.ts           # 11 palettes
   theme-script.ts     # no-flash inline <head> script
   now-playing.json    # fallback album (live one is in a gist)
@@ -81,7 +82,7 @@ Section labels: 12px, bold, 0.14em letter-spacing, uppercase, accent 2.
 
 ## Content model
 
-All copy and data live in `content.ts`, typed so a missing field or a typo fails the build. It is read at build time and baked into static HTML; visitors never receive or change it. A section whose array is empty does not render, and its nav link is dropped.
+All copy and data live in `content.ts`, typed so a missing field or a typo fails the build. It is read at build time and baked into static HTML; visitors never receive or change it. A project section whose array is empty does not render. `lib/sections.ts` decides this: `visibleSections()` lists the sections to render in page order, and `navLinks()` builds the nav. The single `projects` link points at the first visible project section (Featured, then Coming soon, then Archive) and is dropped only when all three are empty.
 
 ```ts
 export type Project = {
@@ -96,21 +97,27 @@ export type Project = {
   status: "building" | "shipped" | "soon" | "archived";
 };
 
-export const content = {
+export const content: Content = {
   name: "Rodrigo Alvarez Cobarruvias",
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
-  featured: [] as Project[],
-  comingSoon: [halibut] as Project[],
-  archive: [myAdventureLog] as Project[],
+  featured: [],
+  comingSoon: [halibut],
+  archive: [myAdventureLog],
   links: {
-    github: "<url>",
-    linkedin: "<url>",
-    email: "mailto:<address>",
+    github: "https://github.com/GrnPero",
+    linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
+    email: "mailto:r.alvarezcobarruvias@gmail.com",
+  },
+  nav: { projects: "projects", about: "about" },
+  sectionLabels: {
+    featured: "Featured projects",
+    comingSoon: "Coming soon",
+    archive: "Archive",
   },
 };
 
-// lib/now-playing.json, validated against this type at build time
+// The shape of lib/now-playing.json and the gist (now-playing story)
 export type NowPlaying = {
   artist: string;
   album: string;
@@ -121,11 +128,11 @@ export type NowPlaying = {
 
 **v1 data**
 
-| Section     | Entries                                                                                                                               |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Featured    | none (section hidden)                                                                                                                 |
-| Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · TypeScript |
-| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired                                                               |
+| Section     | Entries                                                                                                                                  |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Featured    | none (section hidden)                                                                                                                    |
+| Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · TypeScript    |
+| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos |
 
 Not on the site in v1: Warehouse Scheduler (back burner) and Breakdown (kept quiet). Shipping Halibut later means moving its entry from `comingSoon` to `featured` and adding bullets, repo and media.
 
@@ -249,7 +256,7 @@ Build in this order; each step leaves a working, deployable site.
 
 - [x] Scaffold Next.js + TypeScript + Tailwind v4; set `output: 'export'`; deploy the empty site to Vercel and connect the domain
 - [x] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
-- [ ] `content.ts` with types and v1 data; sections hidden when empty
+- [x] `content.ts` with types and v1 data; sections hidden when empty
 - [ ] Header, Hero (copy, glow highlight, meta row), Footer
 - [ ] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
 - [ ] Coming soon + Archive lists
@@ -264,8 +271,6 @@ Build in this order; each step leaves a working, deployable site.
 
 | Value                                                                                  | Where                              |
 | -------------------------------------------------------------------------------------- | ---------------------------------- |
-| GitHub and LinkedIn URLs                                                               | `content.links`                    |
-| Email address                                                                          | `content.links.email` (mailto)     |
 | Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`             |
 | Halibut's third bullet, repo and media                                                 | when it moves to Featured          |
 | Public repo URL                                                                        | decides the footer `source ↗` link |
