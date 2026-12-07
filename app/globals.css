@@ -4,6 +4,7 @@
  * Theme tokens. The values mirror lib/themes.ts; lib/themes.test.ts fails if they drift.
  * @theme holds the default (Glass Beach) on :root, so an unknown data-theme renders it.
  * --glow-* set the hero highlight's strength; light themes override them (GLOW in lib/themes.ts).
+ * --seg-* set the seven-segment name's glow and ghost; light themes override them (SEGMENT_LIGHT in lib/segments.ts).
  * `static` keeps every token in the output even before a utility uses it.
  */
 @theme static {
@@ -20,6 +21,8 @@
   --glow-near: 65%;
   --glow-far: 35%;
   --glow-far-blur: 16px;
+  --seg-glow: 55%;
+  --seg-ghost: 9%;
 }
 
 /*
@@ -76,6 +79,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="spider-webs"] {
@@ -91,6 +96,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="collage"] {
@@ -106,6 +113,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="casio-dad"] {
@@ -145,6 +154,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="converge"] {
