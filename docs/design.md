@@ -244,7 +244,7 @@ Markdown posts live in the same public repo; unfinished drafts never enter it.
 
 Build in this order; each step leaves a working, deployable site.
 
-- [ ] Scaffold Next.js + TypeScript + Tailwind v4; set `output: 'export'`; deploy the empty site to Vercel and connect the domain
+- [x] Scaffold Next.js + TypeScript + Tailwind v4; set `output: 'export'`; deploy the empty site to Vercel and connect the domain
 - [ ] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
 - [ ] `content.ts` with types and v1 data; sections hidden when empty
 - [ ] Header, Hero (copy, glow highlight, meta row), Footer
