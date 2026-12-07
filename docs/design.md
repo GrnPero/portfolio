@@ -73,12 +73,12 @@ One centered column, `max-width: 720px`, 24px side padding (56px top, 72px botto
    - Muted line: _\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate._
    - Meta row (13px, muted): `● status: open to full-time roles` · `stack: Laravel · React · TypeScript · PostgreSQL`.
 3. **Featured projects** (hidden when empty). Label, terminal-style tab row, one panel per project: title + solid `building` tag, one-line hook, 16:9 media slot, 3 `›` bullets, `stack:` line + `github ↗`, and a `next: <project> →` link at the panel's end.
-4. **Coming soon** (hidden when empty). Name, one-line description with stack, `[soon]` tag. No links.
-5. **Archive** (hidden when empty). Name, one line, `[archived]` tag.
+4. **Coming soon** (hidden when empty). One row per project (`components/ProjectList.tsx`): bold name, one-line hook (14px, muted) and, 8px below it, a `stack:` line (13px, muted, as in Featured), with a `[soon]` tag (12px, a3) on the right. No links.
+5. **Archive** (hidden when empty). Same row as Coming soon, with an `[archived]` tag in muted.
 6. **Now playing.** macOS-style terminal window (`rodrigo — zsh`): 72px cover, `rodrigo@site ~ % now-playing --week`, `♪ Artist — Album  listen ↗`, `# site theme: glass-beach  [ change theme ▾ ]`.
 7. **Footer.** `github ↗ / linkedin ↗ / email`, then `© <year> rodrigo · built with Next.js · source ↗`. The year is the build year (`new Date().getFullYear()` runs at build time in the static export), so it updates on the first deploy after Jan 1. No resume link here either.
 
-Section labels: 12px, bold, 0.14em letter-spacing, uppercase, accent 2.
+Section labels: 12px, bold, 0.14em letter-spacing, uppercase, accent 2 (the `.section-label` class in `globals.css`).
 
 ## Content model
 
@@ -283,7 +283,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] `content.ts` with types and v1 data; sections hidden when empty
 - [x] Header, Hero (copy, glow highlight, meta row), Footer
 - [x] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
-- [ ] Coming soon + Archive lists
+- [x] Coming soon + Archive lists
 - [ ] Featured projects tabs (test with sample data, then empty it)
 - [ ] Now-playing terminal + gist fetch with repo fallback (replaces `fetch-cover.ts`; not needed)
 - [ ] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`

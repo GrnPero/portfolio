@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer";
 import Header, { TOP_ID } from "@/components/Header";
 import Hero from "@/components/Hero";
+import ProjectList from "@/components/ProjectList";
 import { LIST_SEPARATOR, type Project, content } from "@/lib/content";
 import {
   ABOUT_SECTION,
@@ -12,7 +13,7 @@ import {
 } from "@/lib/sections";
 
 /**
- * Placeholder list of one project section; the real Featured, Coming soon and Archive markup lands in later stories.
+ * Placeholder for Featured projects, empty (so hidden) in v1; the Featured tabs story replaces it.
  *
  * @param props - The section's anchor id, its label and its projects.
  * @returns The section with a label and one article per project.
@@ -58,6 +59,16 @@ export default function Home() {
           {visibleSections(content).map((id) => {
             if (isProjectSection(id)) {
               const key = PROJECT_SECTIONS[id];
+
+              if (key !== "featured")
+                return (
+                  <ProjectList
+                    key={id}
+                    id={id}
+                    listKey={key}
+                    projects={content[key]}
+                  />
+                );
 
               return (
                 <ProjectSection
