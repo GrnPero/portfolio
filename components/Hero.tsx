@@ -1,10 +1,11 @@
+import SegmentName from "@/components/SegmentName";
 import { LIST_SEPARATOR, content } from "@/lib/content";
 import { ABOUT_SECTION } from "@/lib/sections";
 
 /**
- * Hero: the hidden `<h1>` name, the lead with its glow highlight, the muted summary and the meta row.
+ * Hero: the hidden `<h1>` name, the seven-segment name, the lead with its glow highlight, the muted summary and the meta row.
  *
- * @returns The about section; the seven-segment name goes above the lead in a later story.
+ * @returns The about section.
  */
 export default function Hero() {
   const { lead, summary, stack, labels } = content.hero;
@@ -12,6 +13,7 @@ export default function Hero() {
   return (
     <section id={ABOUT_SECTION} className="flex flex-col gap-4.5">
       <h1 className="sr-only">{content.name}</h1>
+      <SegmentName />
       <p className="text-lead">
         {lead.before}
         <mark className="glow">{lead.highlight}</mark>

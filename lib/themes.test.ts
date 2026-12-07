@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MIN_TEXT_CONTRAST, contrastRatio } from "@/lib/contrast";
+import { SEGMENT_LIGHT, segmentVars } from "@/lib/segments";
 import {
   DEFAULT_THEME,
   GLOW,
@@ -51,7 +52,12 @@ function upper(vars: Record<string, string>) {
 function expectedVars(key: (typeof THEME_KEYS)[number]) {
   return {
     ...Object.fromEntries(TOKENS.map((t) => [tokenVar(t), THEMES[key][t]])),
-    ...(isLightTheme(key) ? upper(glowVars(GLOW.light)) : {}),
+    ...(isLightTheme(key)
+      ? {
+          ...upper(glowVars(GLOW.light)),
+          ...upper(segmentVars(SEGMENT_LIGHT.light)),
+        }
+      : {}),
   };
 }
 
@@ -150,10 +156,11 @@ describe("tokenVar", () => {
 describe("globals.css", () => {
   const css = readCssThemes();
 
-  it("sets the default theme's tokens and the dark glow in @theme, so :root falls back to them", () => {
+  it("sets the default theme's tokens and the dark glows in @theme, so :root falls back to them", () => {
     expect(css["@theme static"]).toEqual({
       ...expectedVars(DEFAULT_THEME),
       ...upper(glowVars(GLOW.dark)),
+      ...upper(segmentVars(SEGMENT_LIGHT.dark)),
     });
   });
 

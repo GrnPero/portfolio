@@ -4,6 +4,7 @@
  * Theme tokens. The values mirror lib/themes.ts; lib/themes.test.ts fails if they drift.
  * @theme holds the default (Glass Beach) on :root, so an unknown data-theme renders it.
  * --glow-* set the hero highlight's strength; light themes override them (GLOW in lib/themes.ts).
+ * --seg-* set the seven-segment name's glow and ghost; light themes override them (SEGMENT_LIGHT in lib/segments.ts).
  * `static` keeps every token in the output even before a utility uses it.
  */
 @theme static {
@@ -20,6 +21,8 @@
   --glow-near: 65%;
   --glow-far: 35%;
   --glow-far-blur: 16px;
+  --seg-glow: 55%;
+  --seg-ghost: 9%;
 }
 
 /*
@@ -35,6 +38,40 @@
   --text-nav: 0.875rem; /* 14px */
   --text-meta: 0.8125rem; /* 13px */
   --container-page: 45rem; /* 720px */
+}
+
+/*
+ * Seven-segment name motion: a slow LCD flicker on the row and a once-a-second colon blink.
+ * Used only through motion-safe:, so prefers-reduced-motion gets neither.
+ */
+@theme {
+  --animate-flick: flick 6s infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes flick {
+    0%,
+    92%,
+    95%,
+    100% {
+      opacity: 1;
+    }
+
+    93% {
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
@@ -60,6 +97,24 @@
       0 0 var(--glow-far-blur)
         color-mix(in srgb, var(--color-a1) var(--glow-far), transparent);
   }
+
+  /* Seven-segment name: lit bars glow in a1; unlit bars stay faintly visible, like LCD ghosting. */
+  .seg-on {
+    /* 10px at full size; scales with the cell like every other segment length. */
+    --seg-glow-blur: calc(var(--seg-u) * 10);
+
+    background: var(--color-a1);
+    box-shadow: 0 0 var(--seg-glow-blur)
+      color-mix(in srgb, var(--color-a1) var(--seg-glow), transparent);
+  }
+
+  .seg-off {
+    background: color-mix(
+      in srgb,
+      var(--color-a1) var(--seg-ghost),
+      transparent
+    );
+  }
 }
 
 /* The other 10 album themes. Unlayered, so they beat the @theme defaults on <html>. */
@@ -76,6 +131,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="spider-webs"] {
@@ -91,6 +148,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="collage"] {
@@ -106,6 +165,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="casio-dad"] {
@@ -145,6 +206,8 @@
   --glow-near: 30%;
   --glow-far: 18%;
   --glow-far-blur: 14px;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }
 
 [data-theme="converge"] {
