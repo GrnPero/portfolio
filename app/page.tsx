@@ -55,13 +55,7 @@ export default function Home() {
           <ul>
             {navLinks(content).map((link) => (
               <li key={link.label}>
-                {link.external ? (
-                  <a href={link.href} target="_blank" rel="noopener">
-                    {link.label} ↗
-                  </a>
-                ) : (
-                  <a href={link.href}>{link.label}</a>
-                )}
+                <a href={link.href}>{link.label}</a>
               </li>
             ))}
           </ul>

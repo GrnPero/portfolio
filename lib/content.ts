@@ -36,8 +36,8 @@ export type Content = {
   /** Letters drawn by the seven-segment name. */
   segmentName: string;
   status: string;
-  links: { github: string; linkedin: string; email: string; resume: string };
-  nav: { projects: string; about: string; resume: string };
+  links: { github: string; linkedin: string; email: string };
+  nav: { projects: string; about: string };
   sectionLabels: Record<ProjectListKey, string>;
 } & Record<ProjectListKey, Project[]>;
 
@@ -88,9 +88,8 @@ export const content: Content = {
     github: "https://github.com/GrnPero",
     linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
     email: "mailto:r.alvarezcobarruvias@gmail.com",
-    resume: "/resume.pdf",
   },
-  nav: { projects: "projects", about: "about", resume: "resume" },
+  nav: { projects: "projects", about: "about" },
   sectionLabels: {
     featured: "Featured projects",
     comingSoon: "Coming soon",

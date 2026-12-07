@@ -52,7 +52,7 @@ lib/
   theme-script.ts     # no-flash inline <head> script
   now-playing.json    # fallback album (live one is in a gist)
 public/
-  resume.pdf  llms.txt
+  llms.txt
 docs/
   design.md  mockup/Main.dc.html  mockup/glass-beach.png
 LICENSE               # MIT, code only
@@ -66,7 +66,7 @@ Layout rule: flat components; a folder only for a self-contained feature with it
 
 One centered column, `max-width: 720px`, 24px side padding, 64px between sections, body text 15px / line-height 1.7. Sections in order:
 
-1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2). Nav: `projects / about / resume ↗`, slash-separated, muted.
+1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2). Nav: `projects / about`, slash-separated, muted. No resume link: visitors have usually seen the resume already, and the site is the supplement.
 2. **Hero.** Seven-segment name (see Signature components), a plain-text `<h1>` behind it, then:
    - Lead (17px): _Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and_ **I've been shipping ever since** _(glow highlight)._
    - Muted line: _\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate._
@@ -75,7 +75,7 @@ One centered column, `max-width: 720px`, 24px side padding, 64px between section
 4. **Coming soon** (hidden when empty). Name, one-line description with stack, `[soon]` tag. No links.
 5. **Archive** (hidden when empty). Name, one line, `[archived]` tag.
 6. **Now playing.** macOS-style terminal window (`rodrigo — zsh`): 72px cover, `rodrigo@site ~ % now-playing --week`, `♪ Artist — Album  listen ↗`, `# site theme: glass-beach  [ change theme ▾ ]`.
-7. **Footer.** `github ↗ / linkedin ↗ / email / resume ↗`, then `© 2026 rodrigo · built with Next.js · source ↗` (source link only if the repo is public).
+7. **Footer.** `github ↗ / linkedin ↗ / email`, then `© 2026 rodrigo · built with Next.js · source ↗` (source link only if the repo is public).
 
 Section labels: 12px, bold, 0.14em letter-spacing, uppercase, accent 2.
 
@@ -107,7 +107,6 @@ export const content = {
     github: "<url>",
     linkedin: "<url>",
     email: "mailto:<address>",
-    resume: "/resume.pdf",
   },
 };
 
@@ -267,7 +266,6 @@ Build in this order; each step leaves a working, deployable site.
 | -------------------------------------------------------------------------------------- | ---------------------------------- |
 | GitHub and LinkedIn URLs                                                               | `content.links`                    |
 | Email address                                                                          | `content.links.email` (mailto)     |
-| Resume PDF                                                                             | `public/resume.pdf`                |
 | Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`             |
 | Halibut's third bullet, repo and media                                                 | when it moves to Featured          |
 | Public repo URL                                                                        | decides the footer `source ↗` link |

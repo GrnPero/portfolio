@@ -29,7 +29,7 @@ export const SECTION_IDS = [
 export type SectionId = (typeof SECTION_IDS)[number];
 
 /** One header nav link. */
-export type NavLink = { label: string; href: string; external?: true };
+export type NavLink = { label: string; href: string };
 
 /**
  * Tells project sections apart from the always-shown ones.
@@ -66,10 +66,7 @@ export function navLinks(c: Content): NavLink[] {
   if (firstProjects)
     links.push({ label: c.nav.projects, href: `#${firstProjects}` });
 
-  links.push(
-    { label: c.nav.about, href: `#${ABOUT_SECTION}` },
-    { label: c.nav.resume, href: c.links.resume, external: true },
-  );
+  links.push({ label: c.nav.about, href: `#${ABOUT_SECTION}` });
 
   return links;
 }

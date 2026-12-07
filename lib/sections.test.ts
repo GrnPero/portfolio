@@ -93,10 +93,9 @@ describe("navLinks", () => {
     expect(projectsLink(emptied(...projectIds))).toBeUndefined();
   });
 
-  it("always links about to its section and resume to the PDF in a new tab", () => {
+  it("always links about to its section", () => {
     expect(navLinks(emptied(...projectIds))).toEqual([
       { label: content.nav.about, href: `#${ABOUT_SECTION}` },
-      { label: content.nav.resume, href: content.links.resume, external: true },
     ]);
   });
 });
