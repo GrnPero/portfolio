@@ -41,7 +41,8 @@ components/           # flat: one file per section
   Header.tsx  Hero.tsx  SegmentName.tsx
   FeaturedProjects.tsx  ProjectTabs.tsx  # tabs: 'use client'
   ProjectList.tsx
-  NowPlaying.tsx  Footer.tsx
+  NowPlaying.tsx  NowPlayingAlbum.tsx  # album swap-in: 'use client'
+  Footer.tsx
   easter-egg/         # the one self-contained feature
     EggPicker.tsx     # 'use client'
     EggIcon.tsx       # whole + cracked SVG
@@ -53,6 +54,7 @@ lib/
   tabs.ts             # arrow-key / Home / End focus helper for the project tabs
   themes.ts           # 11 palettes
   theme-script.ts     # no-flash inline <head> script
+  now-playing.ts      # parse + fetch the gist album, fallback on failure, cover URL
   now-playing.json    # fallback album (live one is in a gist)
 public/
   llms.txt
@@ -208,7 +210,7 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 
 **Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation (wraps around; Home/End jump to the ends; `nextTabIndex()` in `lib/tabs.ts`), 44px tall. Tabs and the closing link show the project's slug, terminal-style. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. `FeaturedProjects` renders the panels on the server and passes them to the small `'use client'` `ProjectTabs`, which only tracks the selected tab. The first tab is the strongest project. No counter; the `next: … →` / `← back` button closes each panel and moves focus to the new tab. Media is required on a featured project: an image, or a demo video on YouTube embedded through `youtube-nocookie.com`, lazy-loaded so a hidden panel's player doesn't load.
 
-**Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle. This box is server-rendered; only the toggle and egg list are client-side.
+**Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle (added with `EggPicker`). The box is server-rendered with the fallback album (`NowPlaying`); the small `'use client'` `NowPlayingAlbum` swaps in the gist album on mount. Only the toggle and egg list are client-only.
 
 ## Easter egg: the egg theme picker
 
@@ -243,7 +245,7 @@ The album lives in a secret GitHub Gist and is fetched in the visitor's browser,
 - The terminal box renders the fallback album at build time, then a small client component fetches the gist URL on mount (`cache: 'no-store'`, 3s timeout) and swaps in the result if it is valid.
 - On any failure (offline, timeout, bad JSON), the fallback stays. The box is never empty.
 - The cover loads in the browser from `https://coverartarchive.org/release-group/<mbid>/front-250`, 72px, `loading="lazy"`; if it fails, an a1 block stands in.
-- `mbid` comes from the album's release-group page on musicbrainz.org. `url` is an album.link (Odesli) URL made from the YouTube Music link, so visitors pick their own service; `listen ↗` opens it in a new tab with `rel="noopener"`.
+- `mbid` comes from the album's release-group page on musicbrainz.org. `url` is an album.link (Odesli) URL, so visitors pick their own service. Make it from whichever streaming link resolves cleanly: open `https://album.link/<streaming URL>` and check that the page title names the right artist (a YouTube Music link can come back as "by YouTube"; Spotify usually works). Odesli's public API is closed, so this is done by hand; `listen ↗` opens it in a new tab with `rel="noopener"`.
 
 No music plays on the site; the only sound is the egg squeak.
 
@@ -257,7 +259,7 @@ No music plays on the site; the only sound is the egg squeak.
 - JSON-LD `Person` in `<head>`: name, jobTitle "Full-Stack Engineer", url, `sameAs` (GitHub, LinkedIn), `knowsAbout` (core stack).
 - Metadata: title "Rodrigo Alvarez Cobarruvias — Full-Stack Engineer", description from the hero lead, Open Graph image (a Glass Beach screenshot).
 - `public/llms.txt`: a plain-text summary of who you are, the stack and the projects.
-- Not in static HTML: the egg list and album theme names.
+- Not in static HTML: the egg list, its theme labels and its albums. The now-playing album is content, not part of the picker, so it ships in the HTML even when it matches a theme's album (Glass Beach does).
 
 **Accessibility**
 
@@ -292,7 +294,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
 - [x] Coming soon + Archive lists
 - [x] Featured projects tabs (test with sample data, then empty it)
-- [ ] Now-playing terminal + gist fetch with repo fallback (replaces `fetch-cover.ts`; not needed)
+- [x] Now-playing terminal + gist fetch with repo fallback
 - [ ] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
 - [ ] JSON-LD, metadata, OG image, `llms.txt`
 - [ ] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
@@ -300,7 +302,6 @@ Build in this order; each step leaves a working, deployable site.
 
 **Placeholders to fill**
 
-| Value                                                                                  | Where                     |
-| -------------------------------------------------------------------------------------- | ------------------------- |
-| Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`    |
-| Halibut's third bullet, repo and media                                                 | when it moves to Featured |
+| Value                                  | Where                     |
+| -------------------------------------- | ------------------------- |
+| Halibut's third bullet, repo and media | when it moves to Featured |

@@ -37,7 +37,8 @@ export type Palette = Record<Token, string> & {
  *
  * Roles: a1 = name segments, links, tags, glow; onA1 = text on solid a1;
  * a2 = section labels and the prompt; a3 = `[soon]` tags.
- * Client-only: never render a label or album into the static HTML.
+ * Client-only: never render these labels or albums into the static HTML.
+ * The now-playing album comes from `lib/now-playing.json`, not from here.
  */
 export const THEMES = {
   "glass-beach": {

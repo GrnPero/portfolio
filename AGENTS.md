@@ -49,7 +49,7 @@ npm test                      # Vitest
 - **Monospace minimalism.** JetBrains Mono everywhere. The seven-segment name is the only showpiece.
 - **Components stay flat in `components/`**, one file per section. The only feature folder is `components/easter-egg/`, because it has its own client logic, sound and storage. Feature folders like Halibut's `src/features/` are for apps, not a one-page site.
 - **All copy and data live in `lib/content.ts`.** A section with no data doesn't render, and its nav link is dropped.
-- **Everything recruiters need is in the static HTML.** Nothing important loads after mount. Personality (egg theme picker, squeak, theme persistence) is client-only and appears only after a click. Album and theme names never appear in the static HTML.
+- **Everything recruiters need is in the static HTML.** Nothing important loads after mount. Personality (egg theme picker, squeak, theme persistence) is client-only and appears only after a click. The egg picker's theme labels and album list never appear in the static HTML; the now-playing album is content and is exempt.
 - **Theme tokens are CSS variables on `<html data-theme="…">`.** Glass Beach is the default and is what the server HTML ships. The saved theme is applied before first paint.
 - **No magic numbers or strings.** Palettes go in `lib/themes.ts`, copy in `lib/content.ts`, and sizes and timings in named constants or CSS variables. Tests import the same constants instead of repeating literals.
 - **Accessibility:** real `<button>` and `<a href>` elements, 44px touch targets, `prefers-reduced-motion` turns off all animation, and 4.5:1 text contrast in every theme.
@@ -107,7 +107,7 @@ Every finding's title starts with one circle:
 
 Weigh how likely it is. Exception: these are **always 🔴**, however unlikely the trigger:
 
-- album or theme names in the static HTML
+- the egg picker's theme labels or album list in the static HTML (the now-playing album is exempt)
 - a secret, `.env*` file or private data committed
 - `npm run build` failing
 - a theme flash on load (`data-theme` not set before first paint)

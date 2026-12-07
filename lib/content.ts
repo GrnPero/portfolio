@@ -42,6 +42,14 @@ export type ListSectionKey = Exclude<ProjectListKey, "featured">;
 /** Joins stack names and other short inline lists, as in "Laravel · React". */
 export const LIST_SEPARATOR = " · ";
 
+/**
+ * The secret gist's raw file, fetched in the browser to swap in this week's album.
+ * No commit hash, so it always serves the latest edit (GitHub caches it for about 5 minutes).
+ * Public by design: anyone can read it from the site anyway.
+ */
+export const NOW_PLAYING_URL =
+  "https://gist.githubusercontent.com/GrnPero/a0125e7a690e2b631730a7fb98592bd6/raw/now-playing.json";
+
 /** The outbound links: profiles, email and the site's source. */
 export type LinkKey = "github" | "linkedin" | "email" | "source";
 
@@ -84,6 +92,20 @@ export type Content = {
   featuredTags: Partial<Record<Project["status"], string>>;
   /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
   tabNav: { next: string; back: string; arrow: string };
+  /** The now-playing terminal's chrome; the album itself comes from `lib/now-playing.json` or the gist. */
+  nowPlaying: {
+    /** The section's accessible name. */
+    label: string;
+    /** Centered in the title bar. */
+    windowTitle: string;
+    /** The prompt: user in a1, path and `%` in a2, then the command. */
+    prompt: { user: string; path: string; command: string };
+    /** Starts the album line. */
+    note: string;
+    /** Between artist and album. */
+    separator: string;
+    listen: string;
+  };
   featured: FeaturedProject[];
 } & Record<ListSectionKey, Project[]>;
 
@@ -184,4 +206,16 @@ export const content: Content = {
   stackLabel: "stack:",
   featuredTags: { building: "building", shipped: "shipped" },
   tabNav: { next: "next:", back: "← back:", arrow: "→" },
+  nowPlaying: {
+    label: "On repeat this week",
+    windowTitle: "rodrigo — zsh",
+    prompt: {
+      user: "rodrigo@site",
+      path: "~ %",
+      command: "now-playing --week",
+    },
+    note: "♪",
+    separator: " — ",
+    listen: "listen ↗",
+  },
 };
