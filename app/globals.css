@@ -37,6 +37,9 @@
   --text-lead: 1.0625rem; /* 17px */
   --text-nav: 0.875rem; /* 14px */
   --text-meta: 0.8125rem; /* 13px */
+  --text-detail: 0.875rem; /* 14px: a project row's hook */
+  --text-label: 0.75rem; /* 12px: section labels and status tags */
+  --tracking-label: 0.14em;
   --container-page: 45rem; /* 720px */
 }
 
@@ -85,6 +88,11 @@
 }
 
 @layer components {
+  /* A section's <h2>: small, bold, spaced-out caps in a2. */
+  .section-label {
+    @apply text-label font-bold tracking-label text-a2 uppercase;
+  }
+
   /* The hero's "I've been shipping ever since": a1 text with a two-layer glow, softer on light themes. */
   .glow {
     --glow-near-blur: 6px;

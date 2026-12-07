@@ -30,6 +30,9 @@ export type NowPlaying = {
 /** The content keys that hold a project list; an empty list hides its section. */
 export type ProjectListKey = "featured" | "comingSoon" | "archive";
 
+/** The plain project lists: one row per project with a status tag, no tabs. */
+export type ListSectionKey = Exclude<ProjectListKey, "featured">;
+
 /** Joins stack names and other short inline lists, as in "Laravel · React". */
 export const LIST_SEPARATOR = " · ";
 
@@ -67,6 +70,10 @@ export type Content = {
   };
   nav: { projects: string; about: string };
   sectionLabels: Record<ProjectListKey, string>;
+  /** The tag at the end of each row in a plain project list. */
+  listTags: Record<ListSectionKey, string>;
+  /** Prefix for a project's stack line. */
+  stackLabel: string;
 } & Record<ProjectListKey, Project[]>;
 
 /** Halibut, the job search helper being built now. */
@@ -162,4 +169,6 @@ export const content: Content = {
     comingSoon: "Coming soon",
     archive: "Archive",
   },
+  listTags: { comingSoon: "[soon]", archive: "[archived]" },
+  stackLabel: "stack:",
 };
