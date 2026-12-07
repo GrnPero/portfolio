@@ -7,7 +7,9 @@ import {
   coverUrl,
   fetchNowPlaying,
   parseNowPlaying,
+  requireNowPlaying,
 } from "@/lib/now-playing";
+import fallbackJson from "@/lib/now-playing.json";
 
 /** A well-formed album, as the gist would serve it. */
 const VALID: NowPlaying = {
@@ -83,6 +85,20 @@ describe("parseNowPlaying", () => {
       expect(parseNowPlaying({ ...VALID, url })).toBeNull();
     },
   );
+});
+
+describe("requireNowPlaying", () => {
+  it("returns a valid album", () => {
+    expect(requireNowPlaying(VALID)).toEqual(VALID);
+  });
+
+  it("throws on a malformed album, so a bad fallback fails the build", () => {
+    expect(() => requireNowPlaying({ ...VALID, mbid: "nope" })).toThrow();
+  });
+
+  it("accepts the repo's fallback album", () => {
+    expect(() => requireNowPlaying(fallbackJson)).not.toThrow();
+  });
 });
 
 describe("coverUrl", () => {

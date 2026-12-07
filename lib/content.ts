@@ -84,6 +84,20 @@ export type Content = {
   featuredTags: Partial<Record<Project["status"], string>>;
   /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
   tabNav: { next: string; back: string; arrow: string };
+  /** The now-playing terminal's chrome; the album itself comes from `lib/now-playing.json` or the gist. */
+  nowPlaying: {
+    /** The section's accessible name. */
+    label: string;
+    /** Centered in the title bar. */
+    windowTitle: string;
+    /** The prompt: user in a1, path and `%` in a2, then the command. */
+    prompt: { user: string; path: string; command: string };
+    /** Starts the album line. */
+    note: string;
+    /** Between artist and album. */
+    separator: string;
+    listen: string;
+  };
   featured: FeaturedProject[];
 } & Record<ListSectionKey, Project[]>;
 
@@ -184,4 +198,16 @@ export const content: Content = {
   stackLabel: "stack:",
   featuredTags: { building: "building", shipped: "shipped" },
   tabNav: { next: "next:", back: "← back:", arrow: "→" },
+  nowPlaying: {
+    label: "On repeat this week",
+    windowTitle: "rodrigo — zsh",
+    prompt: {
+      user: "rodrigo@site",
+      path: "~ %",
+      command: "now-playing --week",
+    },
+    note: "♪",
+    separator: " — ",
+    listen: "listen ↗",
+  },
 };

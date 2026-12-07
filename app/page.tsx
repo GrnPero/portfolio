@@ -2,11 +2,11 @@ import FeaturedProjects from "@/components/FeaturedProjects";
 import Footer from "@/components/Footer";
 import Header, { TOP_ID } from "@/components/Header";
 import Hero from "@/components/Hero";
+import NowPlaying from "@/components/NowPlaying";
 import ProjectList from "@/components/ProjectList";
 import { content } from "@/lib/content";
 import {
   ABOUT_SECTION,
-  NOW_PLAYING_SECTION,
   PROJECT_SECTIONS,
   isProjectSection,
   visibleSections,
@@ -44,8 +44,7 @@ export default function Home() {
 
             if (id === ABOUT_SECTION) return <Hero key={id} />;
 
-            // The now-playing story fills this in.
-            return <section key={id} id={NOW_PLAYING_SECTION} />;
+            return <NowPlaying key={id} />;
           })}
         </main>
         <Footer />

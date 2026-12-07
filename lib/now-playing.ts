@@ -50,6 +50,22 @@ export function parseNowPlaying(raw: unknown): NowPlaying | null {
 }
 
 /**
+ * Validates an album that must be well-formed, such as the repo's fallback.
+ *
+ * @param raw - The parsed JSON.
+ * @returns The album.
+ * @throws Error if the album is malformed, so a bad `lib/now-playing.json` fails the build.
+ */
+export function requireNowPlaying(raw: unknown): NowPlaying {
+  const album = parseNowPlaying(raw);
+
+  if (!album)
+    throw new Error(`Malformed now-playing album: ${JSON.stringify(raw)}`);
+
+  return album;
+}
+
+/**
  * Builds the cover image URL for an album.
  *
  * @param mbid - The MusicBrainz release-group id.

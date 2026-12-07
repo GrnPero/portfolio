@@ -43,6 +43,7 @@
   --text-tab-meta: 0.6875rem; /* 11px: a project tab's category */
   --tracking-label: 0.14em;
   --container-page: 45rem; /* 720px */
+  --radius-window: 0.625rem; /* 10px: the now-playing terminal's corners */
 }
 
 /*
