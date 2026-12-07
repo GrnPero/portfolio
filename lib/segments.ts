@@ -24,6 +24,34 @@ export type Glyph = Record<SegmentId, boolean>;
 /** The glyph cell. */
 export const CELL = { width: 56, height: 100 } as const;
 
+/** Smallest cell width in px, so the row still fits on a 320px phone. */
+export const CELL_MIN_WIDTH = 24;
+
+/** Fluid cell width in vw: about 34px at 390px, full size from about 644px up. */
+export const CELL_FLUID_VW = 8.7;
+
+/** The CSS variable holding one mockup px at the current cell size. */
+export const SEG_UNIT_VAR = "--seg-u";
+
+/**
+ * Builds the CSS value for `--seg-u`: the clamped cell width divided by the mockup cell width.
+ *
+ * @returns A `calc()` length; the cell is `CELL.width` of these.
+ */
+export function segUnit(): string {
+  return `calc(clamp(${CELL_MIN_WIDTH}px, ${CELL_FLUID_VW}vw, ${CELL.width}px) / ${CELL.width})`;
+}
+
+/**
+ * Scales a mockup length by `--seg-u`.
+ *
+ * @param px - A length in mockup px.
+ * @returns A `calc()` length that shrinks with the cell.
+ */
+export function segLength(px: number): string {
+  return `calc(var(${SEG_UNIT_VAR}) * ${px})`;
+}
+
 /** Space between glyph cells. */
 export const CELL_GAP = 14;
 

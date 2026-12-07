@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { content } from "@/lib/content";
 import {
   CELL,
+  CELL_FLUID_VW,
+  CELL_GAP,
+  CELL_MIN_WIDTH,
+  COLON,
+  SEG_UNIT_VAR,
+  SKEW_DEG,
   SEGMENT_BOXES,
   SEGMENT_IDS,
   SEGMENT_LENGTH,
@@ -10,6 +16,8 @@ import {
   SEGMENT_THICKNESS,
   glyphs,
   litSegments,
+  segLength,
+  segUnit,
   segmentVars,
 } from "@/lib/segments";
 
@@ -116,6 +124,36 @@ describe("SEGMENT_BOXES", () => {
     const d = SEGMENT_BOXES.d;
 
     expect(d.top + d.height).toBe(CELL.height);
+  });
+});
+
+describe("sizing", () => {
+  it("clamps the cell between the phone minimum and the mockup width", () => {
+    expect(segUnit()).toBe(
+      `calc(clamp(${CELL_MIN_WIDTH}px, ${CELL_FLUID_VW}vw, ${CELL.width}px) / ${CELL.width})`,
+    );
+  });
+
+  it("fits 7 glyphs + colon in a 390px phone's 342px column", () => {
+    const phone = 390;
+    const pagePadding = 24; // px-6 on the page wrapper in app/page.tsx
+    const column = phone - 2 * pagePadding;
+
+    const cell = Math.min(
+      CELL.width,
+      Math.max(CELL_MIN_WIDTH, (CELL_FLUID_VW / 100) * phone),
+    );
+
+    const u = cell / CELL.width;
+    const colon = COLON.dot + COLON.margin[1] + COLON.margin[3];
+    const skew = CELL.height * Math.tan((Math.abs(SKEW_DEG) * Math.PI) / 180);
+    const row = u * (7 * CELL.width + 7 * CELL_GAP + colon + skew);
+
+    expect(row).toBeLessThanOrEqual(column);
+  });
+
+  it("scales lengths by --seg-u", () => {
+    expect(segLength(9)).toBe(`calc(var(${SEG_UNIT_VAR}) * 9)`);
   });
 });
 
