@@ -3,10 +3,13 @@ import { describe, expect, it } from "vitest";
 import { MIN_TEXT_CONTRAST, contrastRatio } from "@/lib/contrast";
 import {
   DEFAULT_THEME,
+  GLOW,
   THEME_KEY_PATTERN,
   THEME_KEYS,
   THEMES,
   TOKENS,
+  glowVars,
+  isLightTheme,
   isThemeKey,
   tokenVar,
 } from "@/lib/themes";
@@ -37,9 +40,19 @@ function readCssThemes() {
   return blocks;
 }
 
-/** Turns a palette into the CSS variables `globals.css` should set for it. */
+/** Uppercases values the way `readCssThemes` does. */
+function upper(vars: Record<string, string>) {
+  return Object.fromEntries(
+    Object.entries(vars).map(([k, v]) => [k, v.toUpperCase()]),
+  );
+}
+
+/** The CSS variables a `[data-theme]` block should set: its colours, plus the light glow on light themes. */
 function expectedVars(key: (typeof THEME_KEYS)[number]) {
-  return Object.fromEntries(TOKENS.map((t) => [tokenVar(t), THEMES[key][t]]));
+  return {
+    ...Object.fromEntries(TOKENS.map((t) => [tokenVar(t), THEMES[key][t]])),
+    ...(isLightTheme(key) ? upper(glowVars(GLOW.light)) : {}),
+  };
 }
 
 describe("THEMES", () => {
@@ -97,6 +110,36 @@ describe("contrast", () => {
   });
 });
 
+describe("isLightTheme", () => {
+  it("marks the four pale-background themes as light", () => {
+    expect(THEME_KEYS.filter(isLightTheme)).toEqual([
+      "away-with-words",
+      "spider-webs",
+      "collage",
+      "kse",
+    ]);
+  });
+
+  it("treats the default as dark, so the @theme glow is the dark one", () => {
+    expect(isLightTheme(DEFAULT_THEME)).toBe(false);
+  });
+});
+
+describe("glowVars", () => {
+  it("turns glow settings into the CSS variables .glow reads", () => {
+    expect(glowVars(GLOW.dark)).toEqual({
+      "--glow-near": `${GLOW.dark.near}%`,
+      "--glow-far": `${GLOW.dark.far}%`,
+      "--glow-far-blur": `${GLOW.dark.farBlur}px`,
+    });
+  });
+
+  it("is softer on light themes", () => {
+    expect(GLOW.light.near).toBeLessThan(GLOW.dark.near);
+    expect(GLOW.light.far).toBeLessThan(GLOW.dark.far);
+  });
+});
+
 describe("tokenVar", () => {
   it("maps a token to its Tailwind colour variable", () => {
     expect(tokenVar("bg")).toBe("--color-bg");
@@ -107,8 +150,11 @@ describe("tokenVar", () => {
 describe("globals.css", () => {
   const css = readCssThemes();
 
-  it("sets the default theme's tokens in @theme, so :root falls back to it", () => {
-    expect(css["@theme static"]).toEqual(expectedVars(DEFAULT_THEME));
+  it("sets the default theme's tokens and the dark glow in @theme, so :root falls back to them", () => {
+    expect(css["@theme static"]).toEqual({
+      ...expectedVars(DEFAULT_THEME),
+      ...upper(glowVars(GLOW.dark)),
+    });
   });
 
   it.each(THEME_KEYS.filter((k) => k !== DEFAULT_THEME))(

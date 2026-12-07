@@ -30,13 +30,41 @@ export type NowPlaying = {
 /** The content keys that hold a project list; an empty list hides its section. */
 export type ProjectListKey = "featured" | "comingSoon" | "archive";
 
+/** Joins stack names and other short inline lists, as in "Laravel · React". */
+export const LIST_SEPARATOR = " · ";
+
+/** The outbound links: profiles, email and the site's source. */
+export type LinkKey = "github" | "linkedin" | "email" | "source";
+
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
   name: string;
+  /** The header's `~/rodrigo_` link: prefix in a1, cursor in a2. */
+  wordmark: { prefix: string; name: string; cursor: string };
   /** Letters drawn by the seven-segment name. */
   segmentName: string;
   status: string;
-  links: { github: string; linkedin: string; email: string };
+  /** The hero copy under the name. */
+  hero: {
+    /** The intro paragraph; `highlight` gets the a1 glow. */
+    lead: { before: string; highlight: string; after: string };
+    /** The muted line under the lead. */
+    summary: string;
+    /** Core stack shown in the meta row. */
+    stack: string[];
+    /** Prefixes for the meta row's status and stack. */
+    labels: { status: string; stack: string };
+  };
+  links: Record<LinkKey, string>;
+  /** Link text; external links end in ↗. */
+  linkLabels: Record<LinkKey, string>;
+  footer: {
+    /** The social links, in nav order. */
+    social: LinkKey[];
+    /** Name after the © and the build year. */
+    owner: string;
+    builtWith: string;
+  };
   nav: { projects: string; about: string };
   sectionLabels: Record<ProjectListKey, string>;
 } & Record<ProjectListKey, Project[]>;
@@ -79,8 +107,21 @@ const myAdventureLog: Project = {
 /** All copy and data for the site, read at build time and baked into the static HTML. */
 export const content: Content = {
   name: "Rodrigo Alvarez Cobarruvias",
+  wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
+  hero: {
+    lead: {
+      before:
+        "Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and ",
+      highlight: "I've been shipping ever since",
+      after: ".",
+    },
+    summary:
+      "~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate.",
+    stack: ["Laravel", "React", "TypeScript", "PostgreSQL"],
+    labels: { status: "status:", stack: "stack:" },
+  },
   featured: [],
   comingSoon: [halibut],
   archive: [myAdventureLog],
@@ -88,6 +129,18 @@ export const content: Content = {
     github: "https://github.com/GrnPero",
     linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
     email: "mailto:r.alvarezcobarruvias@gmail.com",
+    source: "https://github.com/GrnPero/portfolio",
+  },
+  linkLabels: {
+    github: "github ↗",
+    linkedin: "linkedin ↗",
+    email: "email",
+    source: "source ↗",
+  },
+  footer: {
+    social: ["github", "linkedin", "email"],
+    owner: "rodrigo",
+    builtWith: "built with Next.js",
   },
   nav: { projects: "projects", about: "about" },
   sectionLabels: {

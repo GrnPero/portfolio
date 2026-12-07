@@ -65,7 +65,7 @@ Layout rule: flat components; a folder only for a self-contained feature with it
 
 ## Page structure
 
-One centered column, `max-width: 720px`, 24px side padding, 64px between sections, body text 15px / line-height 1.7. Sections in order:
+One centered column, `max-width: 720px`, 24px side padding (56px top, 72px bottom), 64px between sections, body text 15px / line-height 1.7. Font sizes and the column width are rem tokens in `globals.css` (`--text-body`, `--text-lead`, `--text-nav`, `--text-meta`, `--container-page`), so text follows the browser's font-size setting; the px values here are at the 16px default. Sections in order:
 
 1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2). Nav: `projects / about`, slash-separated, muted. No resume link: visitors have usually seen the resume already, and the site is the supplement.
 2. **Hero.** Seven-segment name (see Signature components), a plain-text `<h1>` behind it, then:
@@ -76,7 +76,7 @@ One centered column, `max-width: 720px`, 24px side padding, 64px between section
 4. **Coming soon** (hidden when empty). Name, one-line description with stack, `[soon]` tag. No links.
 5. **Archive** (hidden when empty). Name, one line, `[archived]` tag.
 6. **Now playing.** macOS-style terminal window (`rodrigo — zsh`): 72px cover, `rodrigo@site ~ % now-playing --week`, `♪ Artist — Album  listen ↗`, `# site theme: glass-beach  [ change theme ▾ ]`.
-7. **Footer.** `github ↗ / linkedin ↗ / email`, then `© 2026 rodrigo · built with Next.js · source ↗` (source link only if the repo is public).
+7. **Footer.** `github ↗ / linkedin ↗ / email`, then `© <year> rodrigo · built with Next.js · source ↗`. The year is the build year (`new Date().getFullYear()` runs at build time in the static export), so it updates on the first deploy after Jan 1. No resume link here either.
 
 Section labels: 12px, bold, 0.14em letter-spacing, uppercase, accent 2.
 
@@ -99,15 +99,39 @@ export type Project = {
 
 export const content: Content = {
   name: "Rodrigo Alvarez Cobarruvias",
+  wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
+  hero: {
+    lead: {
+      before: "Hi, I'm Rodrigo … and ",
+      highlight: "I've been shipping ever since",
+      after: ".",
+    },
+    summary: "~3 years building APIs, …",
+    stack: ["Laravel", "React", "TypeScript", "PostgreSQL"],
+    labels: { status: "status:", stack: "stack:" },
+  },
   featured: [],
   comingSoon: [halibut],
   archive: [myAdventureLog],
   links: {
+    // Record<LinkKey, string>; https:// links open in a new tab
     github: "https://github.com/GrnPero",
     linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
     email: "mailto:r.alvarezcobarruvias@gmail.com",
+    source: "https://github.com/GrnPero/portfolio",
+  },
+  linkLabels: {
+    github: "github ↗",
+    linkedin: "linkedin ↗",
+    email: "email",
+    source: "source ↗",
+  },
+  footer: {
+    social: ["github", "linkedin", "email"],
+    owner: "rodrigo",
+    builtWith: "built with Next.js",
   },
   nav: { projects: "projects", about: "about" },
   sectionLabels: {
@@ -173,7 +197,7 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 - The row is `aria-hidden`; a visually hidden `<h1>Rodrigo Alvarez Cobarruvias</h1>` carries the name for screen readers and parsers.
 - Phones: size the cell with `clamp()` (about 34px wide at 390px) so 7 glyphs + colon fit.
 
-**Glow highlight.** "I've been shipping ever since" in a1, weight 500, no background, `text-shadow: 0 0 6px` a1 65% `, 0 0 16px` a1 35% (30% / 18% on light themes).
+**Glow highlight.** "I've been shipping ever since" in a1, weight 500, no background, `text-shadow: 0 0 6px` a1 65% `, 0 0 16px` a1 35% (30% / 18% and a 14px outer blur on light themes). The `.glow` rule in `globals.css` mixes a1 with `color-mix()` and reads its strength from `--glow-near`, `--glow-far` and `--glow-far-blur`. The dark values sit in `@theme`, and the four light themes override them. `GLOW`, `glowVars()` and `isLightTheme()` in `lib/themes.ts` hold the values, and `lib/themes.test.ts` checks the CSS against them. The seven-segment glow and ghost can reuse `isLightTheme()`.
 
 **Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation, 44px tall. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. The first tab is the strongest project. No counter; the `next: … →` / `← back` link closes each panel.
 
@@ -257,7 +281,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] Scaffold Next.js + TypeScript + Tailwind v4; set `output: 'export'`; deploy the empty site to Vercel and connect the domain
 - [x] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
 - [x] `content.ts` with types and v1 data; sections hidden when empty
-- [ ] Header, Hero (copy, glow highlight, meta row), Footer
+- [x] Header, Hero (copy, glow highlight, meta row), Footer
 - [ ] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
 - [ ] Coming soon + Archive lists
 - [ ] Featured projects tabs (test with sample data, then empty it)
@@ -269,8 +293,7 @@ Build in this order; each step leaves a working, deployable site.
 
 **Placeholders to fill**
 
-| Value                                                                                  | Where                              |
-| -------------------------------------------------------------------------------------- | ---------------------------------- |
-| Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`             |
-| Halibut's third bullet, repo and media                                                 | when it moves to Featured          |
-| Public repo URL                                                                        | decides the footer `source ↗` link |
+| Value                                                                                  | Where                     |
+| -------------------------------------------------------------------------------------- | ------------------------- |
+| Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`    |
+| Halibut's third bullet, repo and media                                                 | when it moves to Featured |
