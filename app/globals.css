@@ -18,17 +18,26 @@
   --color-a3: #f07ab0;
 }
 
-/* JetBrains Mono everywhere; --font-jetbrains-mono comes from next/font in app/layout.tsx. */
+/*
+ * JetBrains Mono everywhere; --font-jetbrains-mono comes from next/font in app/layout.tsx.
+ * Sizes are rem so text follows the browser's font-size setting; px values are at the 16px default.
+ */
 @theme inline {
   --font-sans: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --text-body: 15px;
+  --text-body: 0.9375rem; /* 15px */
   --text-body--line-height: 1.7;
+  --text-nav: 0.875rem; /* 14px */
+  --container-page: 45rem; /* 720px */
 }
 
 @layer base {
   body {
     @apply bg-bg text-fg text-body;
+  }
+
+  a:hover {
+    @apply underline underline-offset-3;
   }
 }
 

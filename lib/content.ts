@@ -33,6 +33,8 @@ export type ProjectListKey = "featured" | "comingSoon" | "archive";
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
   name: string;
+  /** The header's `~/rodrigo_` link: prefix in a1, cursor in a2. */
+  wordmark: { prefix: string; name: string; cursor: string };
   /** Letters drawn by the seven-segment name. */
   segmentName: string;
   status: string;
@@ -79,6 +81,7 @@ const myAdventureLog: Project = {
 /** All copy and data for the site, read at build time and baked into the static HTML. */
 export const content: Content = {
   name: "Rodrigo Alvarez Cobarruvias",
+  wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
   featured: [],

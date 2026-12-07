@@ -1,3 +1,4 @@
+import Header, { TOP_ID } from "@/components/Header";
 import { type Project, content } from "@/lib/content";
 import {
   ABOUT_SECTION,
@@ -5,7 +6,6 @@ import {
   PROJECT_SECTIONS,
   type SectionId,
   isProjectSection,
-  navLinks,
   visibleSections,
 } from "@/lib/sections";
 
@@ -49,45 +49,37 @@ function ProjectSection({
  */
 export default function Home() {
   return (
-    <>
-      <header>
-        <nav>
-          <ul>
-            {navLinks(content).map((link) => (
-              <li key={link.label}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
-      <main>
-        {visibleSections(content).map((id) => {
-          if (isProjectSection(id)) {
-            const key = PROJECT_SECTIONS[id];
+    <div id={TOP_ID} className="px-6 pt-14 pb-18">
+      <div className="mx-auto flex max-w-page flex-col gap-16">
+        <Header />
+        <main className="flex flex-col gap-16">
+          {visibleSections(content).map((id) => {
+            if (isProjectSection(id)) {
+              const key = PROJECT_SECTIONS[id];
 
-            return (
-              <ProjectSection
-                key={id}
-                id={id}
-                label={content.sectionLabels[key]}
-                projects={content[key]}
-              />
-            );
-          }
+              return (
+                <ProjectSection
+                  key={id}
+                  id={id}
+                  label={content.sectionLabels[key]}
+                  projects={content[key]}
+                />
+              );
+            }
 
-          if (id === ABOUT_SECTION) {
-            return (
-              <section key={id} id={id}>
-                <h1>{content.name}</h1>
-              </section>
-            );
-          }
+            if (id === ABOUT_SECTION) {
+              return (
+                <section key={id} id={id}>
+                  <h1>{content.name}</h1>
+                </section>
+              );
+            }
 
-          // The now-playing story fills this in.
-          return <section key={id} id={NOW_PLAYING_SECTION} />;
-        })}
-      </main>
-    </>
+            // The now-playing story fills this in.
+            return <section key={id} id={NOW_PLAYING_SECTION} />;
+          })}
+        </main>
+      </div>
+    </div>
   );
 }
