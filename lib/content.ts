@@ -33,6 +33,9 @@ export type ProjectListKey = "featured" | "comingSoon" | "archive";
 /** Joins stack names and other short inline lists, as in "Laravel · React". */
 export const LIST_SEPARATOR = " · ";
 
+/** The outbound links: profiles, email and the site's source. */
+export type LinkKey = "github" | "linkedin" | "email" | "source";
+
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
   name: string;
@@ -52,7 +55,16 @@ export type Content = {
     /** Prefixes for the meta row's status and stack. */
     labels: { status: string; stack: string };
   };
-  links: { github: string; linkedin: string; email: string };
+  links: Record<LinkKey, string>;
+  /** Link text; external links end in ↗. */
+  linkLabels: Record<LinkKey, string>;
+  footer: {
+    /** The social links, in nav order. */
+    social: LinkKey[];
+    /** Name after the © and the build year. */
+    owner: string;
+    builtWith: string;
+  };
   nav: { projects: string; about: string };
   sectionLabels: Record<ProjectListKey, string>;
 } & Record<ProjectListKey, Project[]>;
@@ -117,6 +129,18 @@ export const content: Content = {
     github: "https://github.com/GrnPero",
     linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
     email: "mailto:r.alvarezcobarruvias@gmail.com",
+    source: "https://github.com/GrnPero/portfolio",
+  },
+  linkLabels: {
+    github: "github ↗",
+    linkedin: "linkedin ↗",
+    email: "email",
+    source: "source ↗",
+  },
+  footer: {
+    social: ["github", "linkedin", "email"],
+    owner: "rodrigo",
+    builtWith: "built with Next.js",
   },
   nav: { projects: "projects", about: "about" },
   sectionLabels: {

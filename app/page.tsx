@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Header, { TOP_ID } from "@/components/Header";
 import Hero from "@/components/Hero";
 import { LIST_SEPARATOR, type Project, content } from "@/lib/content";
@@ -44,7 +45,7 @@ function ProjectSection({
 }
 
 /**
- * Home page: the nav and every visible section from `lib/content.ts`, all in the static HTML.
+ * Home page: header, every visible section from `lib/content.ts` and footer, all in the static HTML.
  *
  * @returns The page; project sections with no entries and their nav link are left out.
  */
@@ -74,6 +75,7 @@ export default function Home() {
             return <section key={id} id={NOW_PLAYING_SECTION} />;
           })}
         </main>
+        <Footer />
       </div>
     </div>
   );
