@@ -85,10 +85,10 @@ export const THEMES = {
     muted: "#5A5C55",
     line: "#D3D1C4",
     panel: "#E2E0D5",
-    a1: "#A44E3D",
+    a1: "#9D4A3A",
     onA1: "#FFF8F2",
     a2: "#4C5848",
-    a3: "#7A6A5A",
+    a3: "#706152",
   },
   "casio-dad": {
     label: "casio dad",
@@ -127,7 +127,7 @@ export const THEMES = {
     a1: "#A8361C",
     onA1: "#FBF5EA",
     a2: "#5D5A2E",
-    a3: "#8A6A12",
+    a3: "#7D6010",
   },
   converge: {
     label: "converge",

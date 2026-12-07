@@ -63,10 +63,10 @@
   --color-muted: #5a5c55;
   --color-line: #d3d1c4;
   --color-panel: #e2e0d5;
-  --color-a1: #a44e3d;
+  --color-a1: #9d4a3a;
   --color-on-a1: #fff8f2;
   --color-a2: #4c5848;
-  --color-a3: #7a6a5a;
+  --color-a3: #706152;
 }
 
 [data-theme="casio-dad"] {
@@ -102,7 +102,7 @@
   --color-a1: #a8361c;
   --color-on-a1: #fbf5ea;
   --color-a2: #5d5a2e;
-  --color-a3: #8a6a12;
+  --color-a3: #7d6010;
 }
 
 [data-theme="converge"] {

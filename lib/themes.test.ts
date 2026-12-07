@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { MIN_TEXT_CONTRAST, contrastRatio } from "@/lib/contrast";
 import {
   DEFAULT_THEME,
   THEME_KEY_PATTERN,
@@ -66,6 +67,33 @@ describe("THEMES", () => {
 
   it.each(THEME_KEYS)("%s passes the head script's shape check", (key) => {
     expect(key).toMatch(THEME_KEY_PATTERN);
+  });
+});
+
+describe("contrast", () => {
+  // Text can sit on the page or on a panel (the now-playing terminal).
+  const TEXT = ["fg", "muted", "a1", "a2", "a3"] as const;
+  const SURFACES = ["bg", "panel"] as const;
+
+  it.each(THEME_KEYS)("%s text tokens reach 4.5:1 on bg and panel", (key) => {
+    const p = THEMES[key];
+
+    for (const text of TEXT) {
+      for (const surface of SURFACES) {
+        expect(
+          contrastRatio(p[text], p[surface]),
+          `${key} ${text} on ${surface}`,
+        ).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+      }
+    }
+  });
+
+  it.each(THEME_KEYS)("%s onA1 reaches 4.5:1 on a1", (key) => {
+    const p = THEMES[key];
+
+    expect(contrastRatio(p.onA1, p.a1)).toBeGreaterThanOrEqual(
+      MIN_TEXT_CONTRAST,
+    );
   });
 });
 
