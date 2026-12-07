@@ -40,6 +40,40 @@
   --container-page: 45rem; /* 720px */
 }
 
+/*
+ * Seven-segment name motion: a slow LCD flicker on the row and a once-a-second colon blink.
+ * Used only through motion-safe:, so prefers-reduced-motion gets neither.
+ */
+@theme {
+  --animate-flick: flick 6s infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes flick {
+    0%,
+    92%,
+    95%,
+    100% {
+      opacity: 1;
+    }
+
+    93% {
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
 @layer base {
   body {
     @apply bg-bg text-fg text-body;

@@ -188,14 +188,14 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 
 ## Signature components
 
-**Seven-segment name (`SegmentName`).** `rOdrIGO` drawn from CSS segments, like an LCD clock. Port the geometry and letter map from `Main.dc.html`.
+**Seven-segment name (`SegmentName`).** `rOdrIGO` drawn from CSS segments, like an LCD clock. The letter map and geometry live in `lib/segments.ts` (ported from `Main.dc.html`); an unmapped letter in `content.segmentName` fails the build.
 
 - Each glyph is a 56 × 100px cell; segments are 9px thick, 3px radius, gap 14px between cells.
 - Segment map: `r = eg`, `O = abcdef`, `d = bcdeg`, `I = ef`, `G = acdef` (a top, b top-right, c bottom-right, d bottom, e bottom-left, f top-left, g middle).
-- Lit segments: a1 with `box-shadow: 0 0 10px` a1 at 55% (25% on light themes). Unlit segments stay visible at a1 9% (12% light), like LCD ghosting.
-- Row: `skewX(-7deg)`, a slow flicker every 6s, then a two-dot colon that blinks once per second.
+- Lit segments: a1 with `box-shadow: 0 0 10px` a1 at 55% (25% on light themes). Unlit segments stay visible at a1 9% (12% light), like LCD ghosting. `.seg-on` / `.seg-off` in `globals.css` read `--seg-glow` and `--seg-ghost`; the light themes override them, and `SEGMENT_LIGHT` holds the values.
+- Row: `skewX(-7deg)`, a slow flicker every 6s, then a two-dot colon that blinks once per second (`animate-flick` / `animate-blink`, applied with `motion-safe:`).
 - The row is `aria-hidden`; a visually hidden `<h1>Rodrigo Alvarez Cobarruvias</h1>` carries the name for screen readers and parsers.
-- Phones: size the cell with `clamp()` (about 34px wide at 390px) so 7 glyphs + colon fit.
+- Phones: every length is a multiple of `--seg-u`, one mockup px at `clamp(24px, 8.7vw, 56px) / 56`, so the cell is about 34px wide at 390px and 7 glyphs + colon fit.
 
 **Glow highlight.** "I've been shipping ever since" in a1, weight 500, no background, `text-shadow: 0 0 6px` a1 65% `, 0 0 16px` a1 35% (30% / 18% and a 14px outer blur on light themes). The `.glow` rule in `globals.css` mixes a1 with `color-mix()` and reads its strength from `--glow-near`, `--glow-far` and `--glow-far-blur`. The dark values sit in `@theme`, and the four light themes override them. `GLOW`, `glowVars()` and `isLightTheme()` in `lib/themes.ts` hold the values, and `lib/themes.test.ts` checks the CSS against them. The seven-segment glow and ghost can reuse `isLightTheme()`.
 
@@ -282,7 +282,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
 - [x] `content.ts` with types and v1 data; sections hidden when empty
 - [x] Header, Hero (copy, glow highlight, meta row), Footer
-- [ ] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
+- [x] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
 - [ ] Coming soon + Archive lists
 - [ ] Featured projects tabs (test with sample data, then empty it)
 - [ ] Now-playing terminal + gist fetch with repo fallback (replaces `fetch-cover.ts`; not needed)

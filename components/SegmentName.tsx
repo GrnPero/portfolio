@@ -20,6 +20,7 @@ const COLON_DOTS = 2;
 /**
  * The seven-segment name: `content.segmentName` drawn as LCD glyphs, then a colon.
  * Decorative only: the row is `aria-hidden`; the hero's hidden `<h1>` carries the name.
+ * The row flickers and the colon blinks, both off under `prefers-reduced-motion`.
  *
  * @returns The glyph row, sized with `clamp()` so it fits a 390px phone.
  */
@@ -39,7 +40,7 @@ export default function SegmentName() {
   return (
     <div
       aria-hidden="true"
-      className="flex origin-bottom-left items-end pt-1.5 pb-1"
+      className="flex origin-bottom-left items-end pt-1.5 pb-1 motion-safe:animate-flick"
       style={rowStyle}
     >
       {glyphs(content.segmentName).map((glyph, i) => (
@@ -72,7 +73,7 @@ export default function SegmentName() {
         </span>
       ))}
       <span
-        className="flex shrink-0 flex-col"
+        className="flex shrink-0 flex-col motion-safe:animate-blink"
         style={{
           gap: segLength(COLON.gap),
           margin: COLON.margin.map(segLength).join(" "),
