@@ -26,6 +26,7 @@ Next.js (App Router) with `output: 'export'`, Tailwind CSS v4 and TypeScript, de
 | Framework | Next.js, static export                | All content rendered at build time; `images: { unoptimized: true }`             |
 | Styling   | Tailwind v4                           | Theme tokens as CSS variables; keyframes and segment/egg rules in `globals.css` |
 | Font      | JetBrains Mono via `next/font/google` | Weights 400, 500, 700, 800; self-hosted by Next                                 |
+| Tests     | Vitest                                | Pure modules in `lib/`, `*.test.ts` next to the file they test                  |
 | Hosting   | Vercel Hobby                          | Personal, non-commercial use; push to `main` auto-deploys                       |
 | Domain    | rodrigoalvarezcobarruvias.com         | Point DNS at Vercel                                                             |
 
@@ -48,6 +49,7 @@ components/           # flat: one file per section
 lib/
   content.ts          # copy, projects, links (typed)
   themes.ts           # 11 palettes
+  theme-script.ts     # no-flash inline <head> script
   now-playing.json    # fallback album (live one is in a gist)
 public/
   resume.pdf  llms.txt
@@ -137,10 +139,10 @@ Eleven palettes taken from album covers, Glass Beach by default. Each theme is a
 | glass-beach (default) | #0B0B10 | #F3EEE3 | #9AA3B5 | #272B38 | #12141C | #33D1C1 | #F25560 | #F07AB0 |
 | away-with-words       | #FBF6F4 | #141414 | #5E5757 | #E6D5D8 | #F6EAEC | #C2185B | #141414 | #A8465C |
 | spider-webs           | #F2DFDF | #1A1416 | #634F53 | #DDBEC1 | #EBD1D2 | #A3242F | #1A1416 | #7E3A44 |
-| collage               | #ECEBE3 | #1C1D1A | #5A5C55 | #D3D1C4 | #E2E0D5 | #A44E3D | #4C5848 | #7A6A5A |
+| collage               | #ECEBE3 | #1C1D1A | #5A5C55 | #D3D1C4 | #E2E0D5 | #9D4A3A | #4C5848 | #706152 |
 | casio-dad             | #3A2540 | #F2E9DA | #CDBBCB | #56395C | #442C4B | #F28C4E | #9DCBEB | #C7C291 |
 | angel                 | #100E1C | #ECE8F7 | #9C95BA | #2B2742 | #17142A | #B6A7F2 | #DE90CE | #D2D2E4 |
-| kse                   | #F3ECDD | #2B2218 | #685A48 | #D9CCB2 | #EBE0C9 | #A8361C | #5D5A2E | #8A6A12 |
+| kse                   | #F3ECDD | #2B2218 | #685A48 | #D9CCB2 | #EBE0C9 | #A8361C | #5D5A2E | #7D6010 |
 | converge              | #16110E | #EFE6D8 | #A69A8A | #30261F | #1E1712 | #E8592E | #D8B76E | #EFE6D8 |
 | times-of-grace        | #121413 | #E6E8E6 | #9DA2A0 | #2A2E2C | #1A1D1C | #D8DDDE | #A9B6B2 | #C5CBC9 |
 | blackening            | #070707 | #E9E7E2 | #9A9894 | #262626 | #101010 | #C9CBCD | #E9E7E2 | #9A9894 |
@@ -148,9 +150,11 @@ Eleven palettes taken from album covers, Glass Beach by default. Each theme is a
 
 Each theme also needs `onA1` (text on a solid a1 tag; copy it from `THEMES` in the mockup file) and an album label for now-playing.
 
+Three values differ from the mockup so every text token reaches 4.5:1 on both `bg` and `panel`: collage a1 `#A44E3D` → `#9D4A3A`, collage a3 `#7A6A5A` → `#706152`, kse a3 `#8A6A12` → `#7D6010`. The table above and `lib/themes.ts` hold the shipped values.
+
 **Roles:** a1 = name segments, links, tags, glow; a2 = section labels, prompt `~ %`; a3 = `[soon]` tags.
 
-**Persistence without a flash.** A five-line inline script, first in `<head>`, reads `localStorage['theme']`, validates it against the 11 keys and sets `data-theme` before first paint. The server HTML always ships `data-theme="glass-beach"`, so bots see the default. Wrap storage reads and writes in `try/catch`.
+**Persistence without a flash.** A one-line inline script in `<head>` (`lib/theme-script.ts`), before `<body>`, reads `localStorage['theme']` and sets `data-theme` before first paint. It checks only the value's shape (`THEME_KEY_PATTERN`: lowercase letters and hyphens), not the 11 keys, so no theme name ships in the static HTML. Glass Beach's tokens are the `:root` default, so an unknown key renders Glass Beach; the exact `isThemeKey()` check runs in client code. The server HTML always ships `data-theme="glass-beach"`, so bots see the default. Wrap storage reads and writes in `try/catch`.
 
 ## Signature components
 
@@ -220,7 +224,7 @@ No music plays on the site; the only sound is the egg squeak.
 
 **Accessibility**
 
-- Text contrast 4.5:1 or better in every theme (the palettes were picked to pass).
+- Text contrast 4.5:1 or better in every theme: fg, muted, a1, a2 and a3 on bg and panel, and onA1 on a1. `lib/themes.test.ts` enforces it.
 - Real `<button>` and `<a href>` elements; touch targets 44px where tappable (tabs, links in the terminal).
 - `prefers-reduced-motion`: no colon blink, flicker, egg crack or wobble.
 - External links marked with ↗ and opened with `rel="noopener"`.
@@ -245,7 +249,7 @@ Markdown posts live in the same public repo; unfinished drafts never enter it.
 Build in this order; each step leaves a working, deployable site.
 
 - [x] Scaffold Next.js + TypeScript + Tailwind v4; set `output: 'export'`; deploy the empty site to Vercel and connect the domain
-- [ ] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
+- [x] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
 - [ ] `content.ts` with types and v1 data; sections hidden when empty
 - [ ] Header, Hero (copy, glow highlight, meta row), Footer
 - [ ] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
