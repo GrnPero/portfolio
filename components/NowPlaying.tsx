@@ -1,5 +1,5 @@
 import NowPlayingAlbum from "@/components/NowPlayingAlbum";
-import { content } from "@/lib/content";
+import { NOW_PLAYING_URL, content } from "@/lib/content";
 import { requireNowPlaying } from "@/lib/now-playing";
 import fallbackJson from "@/lib/now-playing.json";
 import { NOW_PLAYING_SECTION } from "@/lib/sections";
@@ -11,7 +11,7 @@ export const WINDOW_DOTS = ["#FF5F57", "#FEBC2E", "#28C840"] as const;
 const fallback = requireNowPlaying(fallbackJson);
 
 /**
- * The now-playing terminal: a macOS-style window showing this week's album, server-rendered with the repo fallback.
+ * The now-playing terminal: a macOS-style window showing this week's album, server-rendered with the repo fallback; the gist album swaps in on mount.
  *
  * @returns The section; only the album part is a client component.
  */
@@ -40,6 +40,7 @@ export default function NowPlaying() {
       </div>
       <NowPlayingAlbum
         initial={fallback}
+        url={NOW_PLAYING_URL}
         prompt={
           <p>
             <span className="text-a1">{prompt.user}</span>{" "}
