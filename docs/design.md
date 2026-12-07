@@ -152,11 +152,11 @@ export type NowPlaying = {
 
 **v1 data**
 
-| Section     | Entries                                                                                                                                  |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Featured    | none (section hidden)                                                                                                                    |
-| Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · TypeScript    |
-| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos |
+| Section     | Entries                                                                                                                                                                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Featured    | none (section hidden)                                                                                                                                                                                                                                            |
+| Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · PostgreSQL · pgvector · Prisma · Better Auth · Zod · Claude API · OpenAI API · Vitest |
+| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos                                                                                                                         |
 
 Not on the site in v1: Warehouse Scheduler (back burner) and Breakdown (kept quiet). Shipping Halibut later means moving its entry from `comingSoon` to `featured` and adding bullets, repo and media.
 

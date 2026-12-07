@@ -74,7 +74,21 @@ const halibut: Project = {
   slug: "halibut",
   name: "Halibut",
   hook: "Personal job search helper: JSearch, Larajobs and Gmail alerts in one feed, matched against the resume.",
-  stack: ["Next.js", "TypeScript"],
+  stack: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "PostgreSQL",
+    "pgvector",
+    "Prisma",
+    "Better Auth",
+    "Zod",
+    "Claude API",
+    "OpenAI API",
+    "Vitest",
+  ],
   status: "soon",
 };
 
