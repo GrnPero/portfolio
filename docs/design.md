@@ -192,7 +192,7 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 
 - Each glyph is a 56 × 100px cell; segments are 9px thick, 3px radius, gap 14px between cells.
 - Segment map: `r = eg`, `O = abcdef`, `d = bcdeg`, `I = ef`, `G = acdef` (a top, b top-right, c bottom-right, d bottom, e bottom-left, f top-left, g middle).
-- Lit segments: a1 with `box-shadow: 0 0 10px` a1 at 55% (25% on light themes). Unlit segments stay visible at a1 9% (12% light), like LCD ghosting. `.seg-on` / `.seg-off` in `globals.css` read `--seg-glow` and `--seg-ghost`; the light themes override them, and `SEGMENT_LIGHT` holds the values.
+- Lit segments: a1 with `box-shadow: 0 0 10px` a1 at 55% (25% on light themes); the 10px blur is at full size and scales with `--seg-u`. Unlit segments stay visible at a1 9% (12% light), like LCD ghosting. `.seg-on` / `.seg-off` in `globals.css` read `--seg-glow` and `--seg-ghost`; the light themes override them, and `SEGMENT_LIGHT` holds the values.
 - Row: `skewX(-7deg)`, a slow flicker every 6s, then a two-dot colon that blinks once per second (`animate-flick` / `animate-blink`, applied with `motion-safe:`).
 - The row is `aria-hidden`; a visually hidden `<h1>Rodrigo Alvarez Cobarruvias</h1>` carries the name for screen readers and parsers.
 - Phones: every length is a multiple of `--seg-u`, one mockup px at `clamp(24px, 8.7vw, 56px) / 56`, so the cell is about 34px wide at 390px and 7 glyphs + colon fit.

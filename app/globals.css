@@ -100,7 +100,8 @@
 
   /* Seven-segment name: lit bars glow in a1; unlit bars stay faintly visible, like LCD ghosting. */
   .seg-on {
-    --seg-glow-blur: 10px;
+    /* 10px at full size; scales with the cell like every other segment length. */
+    --seg-glow-blur: calc(var(--seg-u) * 10);
 
     background: var(--color-a1);
     box-shadow: 0 0 var(--seg-glow-blur)
