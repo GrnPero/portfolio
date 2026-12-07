@@ -67,6 +67,7 @@ npm test                      # Vitest
    * @returns Whether the value is a theme key.
    */
   ```
+- **Blank lines between steps:** before every `return`, after declarations, and around blocks. ESLint enforces it (`@stylistic/padding-line-between-statements`); `npx eslint --fix` adds them, Prettier only keeps them.
 - **Comments are short and to the point.** One line where one line does it. Inline `//` comments explain why, not what.
 - **`'use client'` only where interaction needs it.** Server components by default; keep client components small and push them to the leaves.
 - **No barrel `index.ts` files.** Import from the file that defines the thing.

@@ -14,6 +14,16 @@ export const TOKENS = [
 /** One colour token name, such as `a1`. */
 export type Token = (typeof TOKENS)[number];
 
+/**
+ * Names the CSS variable `globals.css` sets for a token; Tailwind reads it as `bg-<token>`, `text-<token>`, ….
+ *
+ * @param token - The token, such as `onA1`.
+ * @returns The variable name, such as `--color-on-a1`.
+ */
+export function tokenVar(token: Token): string {
+  return `--color-${token.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
+}
+
 /** One album palette: the colour tokens plus its picker label and now-playing album line. */
 export type Palette = Record<Token, string> & {
   label: string;

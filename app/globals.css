@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Theme tokens. The values mirror lib/themes.ts; lib/themes.test.ts fails if they drift.
+ * @theme holds the default (Glass Beach) on :root, so an unknown data-theme renders it.
+ * `static` keeps every token in the output even before a utility uses it.
+ */
+@theme static {
+  --color-*: initial;
+  --color-bg: #0b0b10;
+  --color-fg: #f3eee3;
+  --color-muted: #9aa3b5;
+  --color-line: #272b38;
+  --color-panel: #12141c;
+  --color-a1: #33d1c1;
+  --color-on-a1: #0b0b10;
+  --color-a2: #f25560;
+  --color-a3: #f07ab0;
 }
 
+/* JetBrains Mono everywhere; --font-jetbrains-mono comes from next/font in app/layout.tsx. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --text-body: 15px;
+  --text-body--line-height: 1.7;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-bg text-fg text-body;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The other 10 album themes. Unlayered, so they beat the @theme defaults on <html>. */
+[data-theme="away-with-words"] {
+  --color-bg: #fbf6f4;
+  --color-fg: #141414;
+  --color-muted: #5e5757;
+  --color-line: #e6d5d8;
+  --color-panel: #f6eaec;
+  --color-a1: #c2185b;
+  --color-on-a1: #ffffff;
+  --color-a2: #141414;
+  --color-a3: #a8465c;
+}
+
+[data-theme="spider-webs"] {
+  --color-bg: #f2dfdf;
+  --color-fg: #1a1416;
+  --color-muted: #634f53;
+  --color-line: #ddbec1;
+  --color-panel: #ebd1d2;
+  --color-a1: #a3242f;
+  --color-on-a1: #fff6f6;
+  --color-a2: #1a1416;
+  --color-a3: #7e3a44;
+}
+
+[data-theme="collage"] {
+  --color-bg: #ecebe3;
+  --color-fg: #1c1d1a;
+  --color-muted: #5a5c55;
+  --color-line: #d3d1c4;
+  --color-panel: #e2e0d5;
+  --color-a1: #a44e3d;
+  --color-on-a1: #fff8f2;
+  --color-a2: #4c5848;
+  --color-a3: #7a6a5a;
+}
+
+[data-theme="casio-dad"] {
+  --color-bg: #3a2540;
+  --color-fg: #f2e9da;
+  --color-muted: #cdbbcb;
+  --color-line: #56395c;
+  --color-panel: #442c4b;
+  --color-a1: #f28c4e;
+  --color-on-a1: #2a1a2e;
+  --color-a2: #9dcbeb;
+  --color-a3: #c7c291;
+}
+
+[data-theme="angel"] {
+  --color-bg: #100e1c;
+  --color-fg: #ece8f7;
+  --color-muted: #9c95ba;
+  --color-line: #2b2742;
+  --color-panel: #17142a;
+  --color-a1: #b6a7f2;
+  --color-on-a1: #100e1c;
+  --color-a2: #de90ce;
+  --color-a3: #d2d2e4;
+}
+
+[data-theme="kse"] {
+  --color-bg: #f3ecdd;
+  --color-fg: #2b2218;
+  --color-muted: #685a48;
+  --color-line: #d9ccb2;
+  --color-panel: #ebe0c9;
+  --color-a1: #a8361c;
+  --color-on-a1: #fbf5ea;
+  --color-a2: #5d5a2e;
+  --color-a3: #8a6a12;
+}
+
+[data-theme="converge"] {
+  --color-bg: #16110e;
+  --color-fg: #efe6d8;
+  --color-muted: #a69a8a;
+  --color-line: #30261f;
+  --color-panel: #1e1712;
+  --color-a1: #e8592e;
+  --color-on-a1: #16110e;
+  --color-a2: #d8b76e;
+  --color-a3: #efe6d8;
+}
+
+[data-theme="times-of-grace"] {
+  --color-bg: #121413;
+  --color-fg: #e6e8e6;
+  --color-muted: #9da2a0;
+  --color-line: #2a2e2c;
+  --color-panel: #1a1d1c;
+  --color-a1: #d8ddde;
+  --color-on-a1: #121413;
+  --color-a2: #a9b6b2;
+  --color-a3: #c5cbc9;
+}
+
+[data-theme="blackening"] {
+  --color-bg: #070707;
+  --color-fg: #e9e7e2;
+  --color-muted: #9a9894;
+  --color-line: #262626;
+  --color-panel: #101010;
+  --color-a1: #c9cbcd;
+  --color-on-a1: #070707;
+  --color-a2: #e9e7e2;
+  --color-a3: #9a9894;
+}
+
+[data-theme="horse-the-band"] {
+  --color-bg: #0c0b0b;
+  --color-fg: #efe7da;
+  --color-muted: #a39c93;
+  --color-line: #2a2624;
+  --color-panel: #151312;
+  --color-a1: #e0503f;
+  --color-on-a1: #0c0b0b;
+  --color-a2: #5b8bea;
+  --color-a3: #cdae7e;
 }
