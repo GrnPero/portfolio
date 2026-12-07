@@ -26,6 +26,7 @@ Next.js (App Router) with `output: 'export'`, Tailwind CSS v4 and TypeScript, de
 | Framework | Next.js, static export                | All content rendered at build time; `images: { unoptimized: true }`             |
 | Styling   | Tailwind v4                           | Theme tokens as CSS variables; keyframes and segment/egg rules in `globals.css` |
 | Font      | JetBrains Mono via `next/font/google` | Weights 400, 500, 700, 800; self-hosted by Next                                 |
+| Tests     | Vitest                                | Pure modules in `lib/`, `*.test.ts` next to the file they test                  |
 | Hosting   | Vercel Hobby                          | Personal, non-commercial use; push to `main` auto-deploys                       |
 | Domain    | rodrigoalvarezcobarruvias.com         | Point DNS at Vercel                                                             |
 
@@ -48,6 +49,7 @@ components/           # flat: one file per section
 lib/
   content.ts          # copy, projects, links (typed)
   themes.ts           # 11 palettes
+  theme-script.ts     # no-flash inline <head> script
   now-playing.json    # fallback album (live one is in a gist)
 public/
   resume.pdf  llms.txt
@@ -150,7 +152,7 @@ Each theme also needs `onA1` (text on a solid a1 tag; copy it from `THEMES` in t
 
 **Roles:** a1 = name segments, links, tags, glow; a2 = section labels, prompt `~ %`; a3 = `[soon]` tags.
 
-**Persistence without a flash.** A five-line inline script, first in `<head>`, reads `localStorage['theme']`, validates it against the 11 keys and sets `data-theme` before first paint. The server HTML always ships `data-theme="glass-beach"`, so bots see the default. Wrap storage reads and writes in `try/catch`.
+**Persistence without a flash.** A one-line inline script in `<head>` (`lib/theme-script.ts`), before `<body>`, reads `localStorage['theme']` and sets `data-theme` before first paint. It checks only the value's shape (`THEME_KEY_PATTERN`: lowercase letters and hyphens), not the 11 keys, so no theme name ships in the static HTML. Glass Beach's tokens are the `:root` default, so an unknown key renders Glass Beach; the exact `isThemeKey()` check runs in client code. The server HTML always ships `data-theme="glass-beach"`, so bots see the default. Wrap storage reads and writes in `try/catch`.
 
 ## Signature components
 
@@ -245,7 +247,7 @@ Markdown posts live in the same public repo; unfinished drafts never enter it.
 Build in this order; each step leaves a working, deployable site.
 
 - [x] Scaffold Next.js + TypeScript + Tailwind v4; set `output: 'export'`; deploy the empty site to Vercel and connect the domain
-- [ ] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
+- [x] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
 - [ ] `content.ts` with types and v1 data; sections hidden when empty
 - [ ] Header, Hero (copy, glow highlight, meta row), Footer
 - [ ] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
