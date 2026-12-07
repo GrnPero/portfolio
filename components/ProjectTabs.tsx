@@ -1,6 +1,12 @@
 "use client";
 
-import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
+import {
+  Fragment,
+  type KeyboardEvent,
+  type ReactNode,
+  useRef,
+  useState,
+} from "react";
 import type { Content, Project } from "@/lib/content";
 import { nextTabIndex } from "@/lib/tabs";
 
@@ -93,6 +99,7 @@ export default function ProjectTabs({
       </div>
       {panels.map((panel, i) => {
         const { slug } = tabs[i];
+        const isActive = i === selected;
         const isLast = i === tabs.length - 1;
         const target = isLast ? 0 : i + 1;
         const targetSlug = tabs[target].slug;
@@ -104,10 +111,11 @@ export default function ProjectTabs({
             id={`${slug}-panel`}
             aria-labelledby={`${slug}-tab`}
             tabIndex={0}
-            hidden={i !== selected}
+            hidden={!isActive}
             className="flex flex-col gap-3 pb-2"
           >
-            {panel}
+            {/* Remount on hide so a playing YouTube iframe stops. */}
+            <Fragment key={isActive ? "active" : "idle"}>{panel}</Fragment>
             {tabs.length > 1 && (
               <button
                 type="button"
