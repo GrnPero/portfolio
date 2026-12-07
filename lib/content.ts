@@ -42,6 +42,14 @@ export type ListSectionKey = Exclude<ProjectListKey, "featured">;
 /** Joins stack names and other short inline lists, as in "Laravel · React". */
 export const LIST_SEPARATOR = " · ";
 
+/**
+ * The secret gist's raw file, fetched in the browser to swap in this week's album.
+ * No commit hash, so it always serves the latest edit (GitHub caches it for about 5 minutes).
+ * Public by design: anyone can read it from the site anyway.
+ */
+export const NOW_PLAYING_URL =
+  "https://gist.githubusercontent.com/GrnPero/a0125e7a690e2b631730a7fb98592bd6/raw/now-playing.json";
+
 /** The outbound links: profiles, email and the site's source. */
 export type LinkKey = "github" | "linkedin" | "email" | "source";
 

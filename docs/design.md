@@ -243,7 +243,7 @@ The album lives in a secret GitHub Gist and is fetched in the visitor's browser,
 - The terminal box renders the fallback album at build time, then a small client component fetches the gist URL on mount (`cache: 'no-store'`, 3s timeout) and swaps in the result if it is valid.
 - On any failure (offline, timeout, bad JSON), the fallback stays. The box is never empty.
 - The cover loads in the browser from `https://coverartarchive.org/release-group/<mbid>/front-250`, 72px, `loading="lazy"`; if it fails, an a1 block stands in.
-- `mbid` comes from the album's release-group page on musicbrainz.org. `url` is an album.link (Odesli) URL made from the YouTube Music link, so visitors pick their own service; `listen ↗` opens it in a new tab with `rel="noopener"`.
+- `mbid` comes from the album's release-group page on musicbrainz.org. `url` is an album.link (Odesli) URL, so visitors pick their own service. Make it from whichever streaming link resolves cleanly: open `https://album.link/<streaming URL>` and check that the page title names the right artist (a YouTube Music link can come back as "by YouTube"; Spotify usually works). Odesli's public API is closed, so this is done by hand; `listen ↗` opens it in a new tab with `rel="noopener"`.
 
 No music plays on the site; the only sound is the egg squeak.
 
@@ -300,7 +300,6 @@ Build in this order; each step leaves a working, deployable site.
 
 **Placeholders to fill**
 
-| Value                                                                                  | Where                     |
-| -------------------------------------------------------------------------------------- | ------------------------- |
-| Secret gist + its raw URL; first album's MusicBrainz release-group id + album.link URL | `lib/now-playing.json`    |
-| Halibut's third bullet, repo and media                                                 | when it moves to Featured |
+| Value                                  | Where                     |
+| -------------------------------------- | ------------------------- |
+| Halibut's third bullet, repo and media | when it moves to Featured |
