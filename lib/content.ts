@@ -13,8 +13,14 @@ export type Project = {
   stack: string[];
   /** Featured only. */
   repo?: string;
-  media?: { kind: "image" | "video"; src: string; alt: string };
+  /** Featured only: the 16:9 slot. `src` is an image path, or a YouTube video id for a demo. */
+  media?: { kind: "image" | "youtube"; src: string; alt: string };
   status: "building" | "shipped" | "soon" | "archived";
+};
+
+/** A project in the Featured tabs: it needs a screenshot or demo video, so its panel never shows an empty slot. */
+export type FeaturedProject = Project & {
+  media: NonNullable<Project["media"]>;
 };
 
 /** The album shown in the now-playing terminal; `lib/now-playing.json` and the gist follow this shape. */
@@ -74,7 +80,12 @@ export type Content = {
   listTags: Record<ListSectionKey, string>;
   /** Prefix for a project's stack line. */
   stackLabel: string;
-} & Record<ProjectListKey, Project[]>;
+  /** The solid tag beside a featured project's title; a status with no entry gets no tag. */
+  featuredTags: Partial<Record<Project["status"], string>>;
+  /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
+  tabNav: { next: string; back: string; arrow: string };
+  featured: FeaturedProject[];
+} & Record<ListSectionKey, Project[]>;
 
 /** Halibut, the job search helper being built now. */
 const halibut: Project = {
@@ -171,4 +182,6 @@ export const content: Content = {
   },
   listTags: { comingSoon: "[soon]", archive: "[archived]" },
   stackLabel: "stack:",
+  featuredTags: { building: "building", shipped: "shipped" },
+  tabNav: { next: "next:", back: "← back:", arrow: "→" },
 };
