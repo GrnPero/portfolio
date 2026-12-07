@@ -30,6 +30,9 @@ export type NowPlaying = {
 /** The content keys that hold a project list; an empty list hides its section. */
 export type ProjectListKey = "featured" | "comingSoon" | "archive";
 
+/** Joins stack names and other short inline lists, as in "Laravel · React". */
+export const LIST_SEPARATOR = " · ";
+
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
   name: string;
@@ -38,6 +41,17 @@ export type Content = {
   /** Letters drawn by the seven-segment name. */
   segmentName: string;
   status: string;
+  /** The hero copy under the name. */
+  hero: {
+    /** The intro paragraph; `highlight` gets the a1 glow. */
+    lead: { before: string; highlight: string; after: string };
+    /** The muted line under the lead. */
+    summary: string;
+    /** Core stack shown in the meta row. */
+    stack: string[];
+    /** Prefixes for the meta row's status and stack. */
+    labels: { status: string; stack: string };
+  };
   links: { github: string; linkedin: string; email: string };
   nav: { projects: string; about: string };
   sectionLabels: Record<ProjectListKey, string>;
@@ -84,6 +98,18 @@ export const content: Content = {
   wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
+  hero: {
+    lead: {
+      before:
+        "Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and ",
+      highlight: "I've been shipping ever since",
+      after: ".",
+    },
+    summary:
+      "~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate.",
+    stack: ["Laravel", "React", "TypeScript", "PostgreSQL"],
+    labels: { status: "status:", stack: "stack:" },
+  },
   featured: [],
   comingSoon: [halibut],
   archive: [myAdventureLog],

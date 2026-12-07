@@ -1,0 +1,34 @@
+import { LIST_SEPARATOR, content } from "@/lib/content";
+import { ABOUT_SECTION } from "@/lib/sections";
+
+/**
+ * Hero: the hidden `<h1>` name, the lead with its glow highlight, the muted summary and the meta row.
+ *
+ * @returns The about section; the seven-segment name goes above the lead in a later story.
+ */
+export default function Hero() {
+  const { lead, summary, stack, labels } = content.hero;
+
+  return (
+    <section id={ABOUT_SECTION} className="flex flex-col gap-4.5">
+      <h1 className="sr-only">{content.name}</h1>
+      <p className="text-lead">
+        {lead.before}
+        <mark className="glow">{lead.highlight}</mark>
+        {lead.after}
+      </p>
+      <p className="text-muted">{summary}</p>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 text-meta text-muted">
+        <span>
+          <span aria-hidden="true" className="text-a1">
+            ●
+          </span>{" "}
+          {labels.status} {content.status}
+        </span>
+        <span>
+          {labels.stack} {stack.join(LIST_SEPARATOR)}
+        </span>
+      </div>
+    </section>
+  );
+}

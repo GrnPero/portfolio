@@ -3,6 +3,7 @@
 /*
  * Theme tokens. The values mirror lib/themes.ts; lib/themes.test.ts fails if they drift.
  * @theme holds the default (Glass Beach) on :root, so an unknown data-theme renders it.
+ * --glow-* set the hero highlight's strength; light themes override them (GLOW in lib/themes.ts).
  * `static` keeps every token in the output even before a utility uses it.
  */
 @theme static {
@@ -16,6 +17,9 @@
   --color-on-a1: #0b0b10;
   --color-a2: #f25560;
   --color-a3: #f07ab0;
+  --glow-near: 65%;
+  --glow-far: 35%;
+  --glow-far-blur: 16px;
 }
 
 /*
@@ -27,7 +31,9 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --text-body: 0.9375rem; /* 15px */
   --text-body--line-height: 1.7;
+  --text-lead: 1.0625rem; /* 17px */
   --text-nav: 0.875rem; /* 14px */
+  --text-meta: 0.8125rem; /* 13px */
   --container-page: 45rem; /* 720px */
 }
 
@@ -38,6 +44,21 @@
 
   a:hover {
     @apply underline underline-offset-3;
+  }
+}
+
+@layer components {
+  /* The hero's "I've been shipping ever since": a1 text with a two-layer glow, softer on light themes. */
+  .glow {
+    --glow-near-blur: 6px;
+
+    @apply bg-transparent px-0.5 font-medium text-a1;
+
+    text-shadow:
+      0 0 var(--glow-near-blur)
+        color-mix(in srgb, var(--color-a1) var(--glow-near), transparent),
+      0 0 var(--glow-far-blur)
+        color-mix(in srgb, var(--color-a1) var(--glow-far), transparent);
   }
 }
 
@@ -52,6 +73,9 @@
   --color-on-a1: #ffffff;
   --color-a2: #141414;
   --color-a3: #a8465c;
+  --glow-near: 30%;
+  --glow-far: 18%;
+  --glow-far-blur: 14px;
 }
 
 [data-theme="spider-webs"] {
@@ -64,6 +88,9 @@
   --color-on-a1: #fff6f6;
   --color-a2: #1a1416;
   --color-a3: #7e3a44;
+  --glow-near: 30%;
+  --glow-far: 18%;
+  --glow-far-blur: 14px;
 }
 
 [data-theme="collage"] {
@@ -76,6 +103,9 @@
   --color-on-a1: #fff8f2;
   --color-a2: #4c5848;
   --color-a3: #706152;
+  --glow-near: 30%;
+  --glow-far: 18%;
+  --glow-far-blur: 14px;
 }
 
 [data-theme="casio-dad"] {
@@ -112,6 +142,9 @@
   --color-on-a1: #fbf5ea;
   --color-a2: #5d5a2e;
   --color-a3: #7d6010;
+  --glow-near: 30%;
+  --glow-far: 18%;
+  --glow-far-blur: 14px;
 }
 
 [data-theme="converge"] {

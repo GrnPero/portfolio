@@ -1,3 +1,5 @@
+import { luminance } from "@/lib/contrast";
+
 /** The colour tokens every theme sets, in the order `globals.css` lists them. */
 export const TOKENS = [
   "bg",
@@ -191,6 +193,42 @@ export const THEME_KEYS = Object.keys(THEMES) as ThemeKey[];
 
 /** The theme the server HTML ships and the fallback for anything unknown. */
 export const DEFAULT_THEME = "glass-beach" satisfies ThemeKey;
+
+/** Backgrounds at or above this WCAG luminance count as light. */
+export const LIGHT_BG_LUMINANCE = 0.5;
+
+/**
+ * Tells light themes from dark ones by the luminance of their background.
+ *
+ * @param key - A theme key.
+ * @returns Whether the theme has a light background.
+ */
+export function isLightTheme(key: ThemeKey): boolean {
+  return luminance(THEMES[key].bg) >= LIGHT_BG_LUMINANCE;
+}
+
+/** One glow strength: near and far a1 opacity (percent) and the far blur radius (px). */
+export type Glow = { near: number; far: number; farBlur: number };
+
+/** The a1 text glow on the hero highlight; softer on light themes, where a strong glow smears. */
+export const GLOW = {
+  dark: { near: 65, far: 35, farBlur: 16 },
+  light: { near: 30, far: 18, farBlur: 14 },
+} as const satisfies Record<"dark" | "light", Glow>;
+
+/**
+ * Turns a glow strength into the CSS variables `.glow` in `globals.css` reads.
+ *
+ * @param glow - The glow strength.
+ * @returns The variables and their CSS values.
+ */
+export function glowVars(glow: Glow): Record<string, string> {
+  return {
+    "--glow-near": `${glow.near}%`,
+    "--glow-far": `${glow.far}%`,
+    "--glow-far-blur": `${glow.farBlur}px`,
+  };
+}
 
 /** The localStorage key that holds the saved theme. */
 export const THEME_STORAGE_KEY = "theme";

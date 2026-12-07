@@ -1,5 +1,6 @@
 import Header, { TOP_ID } from "@/components/Header";
-import { type Project, content } from "@/lib/content";
+import Hero from "@/components/Hero";
+import { LIST_SEPARATOR, type Project, content } from "@/lib/content";
 import {
   ABOUT_SECTION,
   NOW_PLAYING_SECTION,
@@ -33,7 +34,7 @@ function ProjectSection({
             <article>
               <h3>{p.name}</h3>
               <p>{p.hook}</p>
-              <p className="text-muted">{p.stack.join(" · ")}</p>
+              <p className="text-muted">{p.stack.join(LIST_SEPARATOR)}</p>
             </article>
           </li>
         ))}
@@ -67,13 +68,7 @@ export default function Home() {
               );
             }
 
-            if (id === ABOUT_SECTION) {
-              return (
-                <section key={id} id={id}>
-                  <h1>{content.name}</h1>
-                </section>
-              );
-            }
+            if (id === ABOUT_SECTION) return <Hero key={id} />;
 
             // The now-playing story fills this in.
             return <section key={id} id={NOW_PLAYING_SECTION} />;

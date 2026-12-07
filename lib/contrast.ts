@@ -19,7 +19,7 @@ function linear(channel: number): number {
  * @param hex - A `#RRGGBB` colour.
  * @returns The luminance, 0 (black) to 1 (white).
  */
-function luminance(hex: string): number {
+export function luminance(hex: string): number {
   const n = parseInt(hex.slice(1), 16);
 
   return (
