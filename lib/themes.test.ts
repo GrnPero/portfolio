@@ -114,8 +114,19 @@ describe("contrast", () => {
   // Marks the selected project tab (its top edge); the tab touches both bg and panel.
   const INDICATOR = "a1";
 
+  it(`gives the selected project tab its ${INDICATOR} top edge`, () => {
+    const source = readFileSync(
+      new URL("../components/ProjectTabs.tsx", import.meta.url),
+      "utf8",
+    );
+
+    const selected = source.match(/selected:\s*"([^"]+)"/)?.[1] ?? "";
+
+    expect(selected.split(/\s+/)).toContain(`border-t-${INDICATOR}`);
+  });
+
   it.each(THEME_KEYS)(
-    "%s tab indicator (a1) reaches 3:1 on bg and panel",
+    `%s tab indicator (${INDICATOR}) reaches ${MIN_UI_CONTRAST}:1 on bg and panel`,
     (key) => {
       const p = THEMES[key];
 
