@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { content } from "@/lib/content";
 import {
+  FAVICON_ICO,
   ICON_FILL,
   ICONS,
   ICON_GLYPH,
@@ -63,7 +64,7 @@ describe("rgba", () => {
 });
 
 describe("ICONS", () => {
-  it.each(Object.values(ICONS))(
+  it.each([...Object.values(ICONS), FAVICON_ICO])(
     "has a route folder in app/ for $path",
     ({ path }) => {
       expect(existsSync(join(process.cwd(), "app", path, "route.ts"))).toBe(

@@ -30,6 +30,15 @@ export const ICONS = {
 export const ICON_TYPE = "image/png";
 
 /**
+ * `/favicon.ico`: the favicon PNG wrapped in an ICO, for clients that request it by convention
+ * without reading the `<link>` tags. Not linked in `<head>`: browsers use the PNG.
+ */
+export const FAVICON_ICO = {
+  path: "/favicon.ico",
+  type: "image/x-icon",
+} as const;
+
+/**
  * Formats a square icon's size for a `<link sizes>` attribute.
  *
  * @param size - The icon's width and height.
