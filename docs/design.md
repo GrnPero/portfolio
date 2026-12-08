@@ -13,7 +13,7 @@ v1 is a single-page, monospace-minimalist portfolio at rodrigoalvarezcobarruvias
 - Bots and recruiters' AI tools read a clean, static page. Personality (themes, eggs, sound) is client-only and hidden behind a click.
 - Glass Beach is the default theme. Ten more album themes are unlockable through the Easter egg.
 
-**v1 ships:** hero, Coming soon (Halibut), Archive (MyAdventureLog), now-playing terminal, footer. **Built but hidden in v1:** Featured projects with tabs (empty until Halibut ships). **Later:** markdown articles (v2).
+**v1 ships:** hero, Coming soon (Halibut), Archive (VentSpace, MyAdventureLog), now-playing terminal, footer. **Built but hidden in v1:** Featured projects with tabs (empty until Halibut ships). **Later:** markdown articles (v2).
 
 **Mockups:** [Portfolio v1 canvas](https://claude.ai/artifact/Qw4TRgFrfymH7o64rHHyfB). The Glass Beach board is the reference; its Featured projects use sample data. The board's source, `Main.dc.html`, goes in the repo at `docs/mockup/` and holds the exact values to port.
 
@@ -81,7 +81,7 @@ Layout rule: flat components; a folder only for a self-contained feature with it
 
 One centered column, `max-width: 720px`, 24px side padding (56px top, 72px bottom), 64px between sections, body text 15px / line-height 1.7. Font sizes and the column width are rem tokens in `globals.css` (`--text-body`, `--text-lead`, `--text-nav`, `--text-meta`, `--container-page`), so text follows the browser's font-size setting; the px values here are at the 16px default. Sections in order:
 
-1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2). Nav: `projects / about`, slash-separated, muted. No resume link: visitors have usually seen the resume already, and the site is the supplement.
+1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2), a plain link to `/#top`: a fragment jump to the top on home (browsers scroll to the top for `#top` with no matching id), a normal navigation from other pages. Nav: `projects / about`, slash-separated, muted. No resume link: visitors have usually seen the resume already, and the site is the supplement.
 2. **Hero.** Seven-segment name (see Signature components), a plain-text `<h1>` behind it, then:
    - Lead (17px): _Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and_ **I've been shipping ever since** _(glow highlight)._
    - Muted line: _\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate._
@@ -133,7 +133,7 @@ export const content: Content = {
   },
   featured: [],
   comingSoon: [halibut],
-  archive: [myAdventureLog],
+  archive: [ventSpace, myAdventureLog],
   links: {
     // Record<LinkKey, string>; https:// links open in a new tab
     github: "https://github.com/GrnPero",
@@ -175,7 +175,8 @@ export type NowPlaying = {
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Featured    | none (section hidden)                                                                                                                                                                                                                                            |
 | Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · PostgreSQL · pgvector · Prisma · Better Auth · Zod · Claude API · OpenAI API · Vitest |
-| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos                                                                                                                         |
+| Archive     | VentSpace: write a vent, get one kind AI reply; nothing stored; since taken offline (private repo, no link). Stack as shipped: React · TypeScript · Vite · Material UI · Firebase Cloud Functions · Cloud Firestore · OpenAI API · Jest                          |
+|             | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos                                                                                                                         |
 
 Not on the site in v1: Warehouse Scheduler (back burner) and Breakdown (kept quiet). Shipping Halibut later means moving its entry from `comingSoon` to `featured` and adding bullets, repo and media.
 
@@ -311,7 +312,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
 - [x] JSON-LD, metadata, OG image, `llms.txt`, favicon
 - [x] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
-- [ ] Lighthouse run, then ship
+- [x] Lighthouse run, then ship
 
 **Placeholders to fill**
 

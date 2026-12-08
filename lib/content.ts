@@ -185,6 +185,24 @@ const myAdventureLog: Project = {
   status: "archived",
 };
 
+/** VentSpace, the AI venting app, now offline. */
+const ventSpace: Project = {
+  slug: "ventspace",
+  name: "VentSpace",
+  hook: "A place to vent: write what's on your mind and get one kind AI reply back. The vent is never stored. Since taken offline.",
+  stack: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Material UI",
+    "Firebase Cloud Functions",
+    "Cloud Firestore",
+    "OpenAI API",
+    "Jest",
+  ],
+  status: "archived",
+};
+
 /** The egg theme picker's terminal copy. */
 export type EggPickerCopy = {
   /** Starts the theme line, before the current theme key. */
@@ -251,7 +269,7 @@ export const content: Content = {
   },
   featured: [],
   comingSoon: [halibut],
-  archive: [myAdventureLog],
+  archive: [ventSpace, myAdventureLog],
   links: {
     github: "https://github.com/GrnPero",
     linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
