@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import { SITE_URL, content } from "@/lib/content";
 import { personJsonLd, serializeJsonLd } from "@/lib/json-ld";
+import { ICONS, ICON_TYPE, iconSizes } from "@/lib/segment-icon";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 import { DEFAULT_THEME } from "@/lib/themes";
 import "./globals.css";
@@ -28,6 +29,22 @@ export const metadata: Metadata = {
   title: content.meta.title,
   description: content.meta.description,
   alternates: { canonical: HOME_PATH },
+  icons: {
+    icon: [
+      {
+        url: ICONS.favicon.path,
+        type: ICON_TYPE,
+        sizes: iconSizes(ICONS.favicon.size),
+      },
+    ],
+    apple: [
+      {
+        url: ICONS.apple.path,
+        type: ICON_TYPE,
+        sizes: iconSizes(ICONS.apple.size),
+      },
+    ],
+  },
   openGraph: {
     type: "website",
     url: HOME_PATH,
