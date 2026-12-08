@@ -1,6 +1,9 @@
 /** The WCAG AA minimum contrast for body text. */
 export const MIN_TEXT_CONTRAST = 4.5;
 
+/** The WCAG AA minimum contrast for non-text UI, such as a selected tab's indicator. */
+export const MIN_UI_CONTRAST = 3;
+
 /**
  * Converts one 0–255 sRGB channel to linear light, per WCAG.
  *

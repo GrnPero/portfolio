@@ -13,9 +13,9 @@ import { nextTabIndex } from "@/lib/tabs";
 /** What a tab shows: the project's slug, terminal-style, and its category under it. */
 export type ProjectTab = Pick<Project, "slug" | "category">;
 
-/** The tab's look per state: the selected one sits on the panel colour, joined to the line below. */
+/** The tab's look per state: the selected one sits on the panel colour with an a1 top edge (3:1 for WCAG 1.4.11), joined to the line below. */
 const TAB_TONE = {
-  selected: "border-line bg-panel text-fg",
+  selected: "border-line border-t-a1 bg-panel text-fg",
   idle: "border-transparent text-muted",
 } as const;
 
@@ -87,7 +87,7 @@ export default function ProjectTabs({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setSelected(i)}
               onKeyDown={onKeyDown}
-              className={`flex min-h-11 cursor-pointer flex-col items-start rounded-t-lg border border-b-0 px-3.5 py-2 text-left text-meta leading-snug ${isSelected ? TAB_TONE.selected : TAB_TONE.idle}`}
+              className={`flex min-h-11 cursor-pointer flex-col items-start rounded-t-lg border border-t-2 border-b-0 px-3.5 py-2 text-left text-meta leading-snug ${isSelected ? TAB_TONE.selected : TAB_TONE.idle}`}
             >
               <span className="font-bold">{slug}</span>
               {category && (
