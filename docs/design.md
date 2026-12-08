@@ -310,7 +310,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] Now-playing terminal + gist fetch with repo fallback
 - [x] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
 - [x] JSON-LD, metadata, OG image, `llms.txt`, favicon
-- [ ] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
+- [x] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
 - [ ] Lighthouse run, then ship
 
 **Placeholders to fill**
