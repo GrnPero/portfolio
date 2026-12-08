@@ -140,26 +140,11 @@ function play(ctx: AudioContext) {
 }
 
 /**
- * Creates and starts the audio context ahead of the first squeak, without making a sound.
- *
- * Call it from a click, such as opening the egg list: Safari only allows starting audio inside one,
- * and starting early means the audio output is already open when the first egg cracks.
- * See docs/experiments/first-squeak.md for what this does and doesn't fix.
- */
-export function primeEggSound(): void {
-  try {
-    const ctx = getContext();
-
-    if (ctx?.state === "suspended") void ctx.resume();
-  } catch {
-    // Sound is decoration: a failure here only means no squeak.
-  }
-}
-
-/**
  * Plays the egg's whisper-quiet squeak: a tick, then a rising chirp. Synthesised, no audio file.
  *
- * Call it from a click, so the browser allows audio. Does nothing when Web Audio is missing or fails.
+ * Call it from a click, so the browser allows audio: the first call creates the audio context there.
+ * Does nothing when Web Audio is missing or fails. On Bluetooth output that has been silent a while,
+ * the headphones may swallow it while they wake; see docs/experiments/first-squeak.md.
  */
 export function eggSound(): void {
   try {

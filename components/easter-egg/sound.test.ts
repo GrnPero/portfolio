@@ -203,26 +203,6 @@ describe("eggSound", () => {
     expect(startAt).toBeGreaterThanOrEqual(RESUME_CLOCK);
   });
 
-  it("primeEggSound starts the context without making a sound", async () => {
-    const audio = fakeAudio("suspended");
-
-    vi.stubGlobal("AudioContext", audio.FakeAudioContext);
-    const { primeEggSound, eggSound } = await load();
-
-    primeEggSound();
-
-    expect(audio.instances).toHaveLength(1);
-    expect(audio.instances[0].resume).toHaveBeenCalledOnce();
-    expect(audio.edges).toHaveLength(0);
-
-    // The squeak that follows reuses the primed context.
-    await vi.waitFor(() => expect(audio.instances[0].state).toBe("running"));
-    eggSound();
-
-    expect(audio.instances).toHaveLength(1);
-    expect(audio.nodes.oscillators[0].start).toHaveBeenCalled();
-  });
-
   it("falls back to webkitAudioContext", async () => {
     const audio = fakeAudio();
 

@@ -3,7 +3,7 @@
 import { useId, useState, useSyncExternalStore } from "react";
 import { crackEgg } from "@/components/easter-egg/crack";
 import EggIcon from "@/components/easter-egg/EggIcon";
-import { eggSound, primeEggSound } from "@/components/easter-egg/sound";
+import { eggSound } from "@/components/easter-egg/sound";
 import {
   readMuted,
   writeMuted,
@@ -85,22 +85,15 @@ export default function EggPicker({
 
   const isMuted = muted ?? false;
 
-  /** Opens or closes the egg list; the first open reads the saved mute setting and warms up the audio. */
+  /** Opens or closes the egg list; the first open reads the saved mute setting. */
   function toggleOpen() {
-    const nextMuted = muted ?? readMuted();
-
-    if (muted === null) setMuted(nextMuted);
-
-    // Starts audio inside this click, as Safari requires, so it's ready before the first crack.
-    if (!open && !nextMuted) primeEggSound();
+    if (muted === null) setMuted(readMuted());
 
     setOpen(!open);
   }
 
   /** Flips the squeak on or off and saves it. */
   function toggleMute() {
-    if (isMuted) primeEggSound();
-
     setMuted(!isMuted);
     writeMuted(!isMuted);
   }

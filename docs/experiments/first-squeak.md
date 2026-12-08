@@ -20,17 +20,16 @@ A new `AudioContext` needs a moment to start. The idea was that the squeak got s
 **What we changed:**
 
 - `eggSound()` waits for `resume()` before scheduling when the context isn't running.
-- `primeEggSound()` starts the context inside the click that opens the egg list.
+- `primeEggSound()` started the context inside the click that opened the egg list, before the first crack.
 
 It seemed to work. In hindsight, the AirPods were probably just awake that time.
 
 **What the evidence later said:** the theory doesn't hold. The log below shows Chrome starting the context as `running` immediately. Per the Web Audio spec, the clock doesn't advance while a context is suspended, so a squeak can't be scheduled into the past that way.
 
-**Why the change stayed anyway:**
+**What happened to the change:**
 
-- Starting audio inside a click is what Safari requires.
-- Opening the audio output when the list opens, not on the first crack, costs nothing.
-- Waiting for `resume()` is the safe way to schedule regardless.
+- Waiting for `resume()` stayed. When the context is running, which is the normal case, it behaves as before; otherwise it schedules from the clock once audio really starts. It's the safe way to schedule regardless.
+- `primeEggSound()` was removed. Its benefit was exactly the theory the evidence disproved, and the Safari reason we gave it ("audio must start inside a click") didn't hold, because `eggSound()` already runs inside the egg's click. It also had costs: a running audio context, processing silence, for anyone who merely opened the picker, and possibly, untested, pausing an iPhone visitor's music at that point instead of at the first crack.
 
 ## The logger that cracked it
 
@@ -80,7 +79,7 @@ Pasted in the DevTools console before clicking anything, this snippet wraps `Aud
 })();
 ```
 
-The log from a silent first crack:
+The log from a silent first crack (taken while `primeEggSound()` was still in the code, which is why the context starts when the list opens, a second before the crack):
 
 ```
 [egg] new context: running clock 0
@@ -109,15 +108,16 @@ Both attempts were dropped. Every fix added a side effect for _every_ visitor, t
 
 ## What's in the code now
 
-- `primeEggSound()` starts audio inside the click that opens the list or unmutes.
-- `eggSound()` schedules from the clock once the context is running.
+- `eggSound()` creates the audio context on the first crack, inside that click, and schedules from the clock once the context is running.
+- Nothing touches audio until someone cracks an egg.
 - No keep-alive signal.
 
 On iPhone, iPad and Mac with AirPods, and on wired or built-in speakers, the first squeak plays. On Windows with AirPods, and on some other Bluetooth headsets, the first squeak after a few minutes of silence can still be lost, the same way the first second of a YouTube video is. The theme switch is never affected.
 
 ## Takeaways
 
-- **Measure before fixing.** The first theory was plausible, had a passing test, and was wrong. A four-line console logger found the real cause in one run.
+- **Measure before fixing.** The first theory was plausible, had a passing test, and was wrong. A small console logger found the real cause in one run.
 - **`outputLatency` is a great tell.** Anything near 150ms or more points to Bluetooth.
 - **A test only proves what it simulates.** The "clock jumps during resume" test passes, but real browsers don't do that. It now documents a contract, not a bug.
+- **Remove what the evidence doesn't support.** A change that "seemed to work" can keep costs after its reason is gone. Check each part of a fix against what you actually found.
 - **Don't fix the platform from a web page.** Some delays belong to the device, and every workaround here cost more than the bug.
