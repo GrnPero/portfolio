@@ -81,7 +81,7 @@ Layout rule: flat components; a folder only for a self-contained feature with it
 
 One centered column, `max-width: 720px`, 24px side padding (56px top, 72px bottom), 64px between sections, body text 15px / line-height 1.7. Font sizes and the column width are rem tokens in `globals.css` (`--text-body`, `--text-lead`, `--text-nav`, `--text-meta`, `--container-page`), so text follows the browser's font-size setting; the px values here are at the 16px default. Sections in order:
 
-1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2), a `next/link` home to `/`. Nav: `projects / about`, slash-separated, muted. No resume link: visitors have usually seen the resume already, and the site is the supplement.
+1. **Header.** Wordmark `~/rodrigo_` (the `~/` in accent 1, the `_` in accent 2), a plain link to `/#top`: a fragment jump to the top on home (browsers scroll to the top for `#top` with no matching id), a normal navigation from other pages. Nav: `projects / about`, slash-separated, muted. No resume link: visitors have usually seen the resume already, and the site is the supplement.
 2. **Hero.** Seven-segment name (see Signature components), a plain-text `<h1>` behind it, then:
    - Lead (17px): _Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and_ **I've been shipping ever since** _(glow highlight)._
    - Muted line: _\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate._
