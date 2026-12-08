@@ -13,7 +13,7 @@ v1 is a single-page, monospace-minimalist portfolio at rodrigoalvarezcobarruvias
 - Bots and recruiters' AI tools read a clean, static page. Personality (themes, eggs, sound) is client-only and hidden behind a click.
 - Glass Beach is the default theme. Ten more album themes are unlockable through the Easter egg.
 
-**v1 ships:** hero, Coming soon (Halibut), Archive (MyAdventureLog), now-playing terminal, footer. **Built but hidden in v1:** Featured projects with tabs (empty until Halibut ships). **Later:** markdown articles (v2).
+**v1 ships:** hero, Coming soon (Halibut), Archive (VentSpace, MyAdventureLog), now-playing terminal, footer. **Built but hidden in v1:** Featured projects with tabs (empty until Halibut ships). **Later:** markdown articles (v2).
 
 **Mockups:** [Portfolio v1 canvas](https://claude.ai/artifact/Qw4TRgFrfymH7o64rHHyfB). The Glass Beach board is the reference; its Featured projects use sample data. The board's source, `Main.dc.html`, goes in the repo at `docs/mockup/` and holds the exact values to port.
 
@@ -133,7 +133,7 @@ export const content: Content = {
   },
   featured: [],
   comingSoon: [halibut],
-  archive: [myAdventureLog],
+  archive: [ventSpace, myAdventureLog],
   links: {
     // Record<LinkKey, string>; https:// links open in a new tab
     github: "https://github.com/GrnPero",
@@ -175,7 +175,8 @@ export type NowPlaying = {
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Featured    | none (section hidden)                                                                                                                                                                                                                                            |
 | Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · PostgreSQL · pgvector · Prisma · Better Auth · Zod · Claude API · OpenAI API · Vitest |
-| Archive     | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos                                                                                                                         |
+| Archive     | VentSpace: write a vent, get one kind AI reply; nothing stored; since taken offline (private repo, no link). Stack as shipped: React · TypeScript · Vite · Material UI · Firebase Cloud Functions · Cloud Firestore · OpenAI API · Jest                          |
+|             | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos                                                                                                                         |
 
 Not on the site in v1: Warehouse Scheduler (back burner) and Breakdown (kept quiet). Shipping Halibut later means moving its entry from `comingSoon` to `featured` and adding bullets, repo and media.
 
