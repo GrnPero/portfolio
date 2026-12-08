@@ -3,7 +3,12 @@
 import { useId, useState, useSyncExternalStore } from "react";
 import { crackEgg } from "@/components/easter-egg/crack";
 import EggIcon from "@/components/easter-egg/EggIcon";
-import { writeTheme } from "@/components/easter-egg/storage";
+import { eggSound, primeEggSound } from "@/components/easter-egg/sound";
+import {
+  readMuted,
+  writeMuted,
+  writeTheme,
+} from "@/components/easter-egg/storage";
 import { type Content, eggPickerCopy as copy } from "@/lib/content";
 import {
   DEFAULT_THEME,
@@ -74,7 +79,31 @@ export default function EggPicker({
 }) {
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
   const [open, setOpen] = useState(false);
+  // Read once; storage is only touched after a click opens the list, never on the server.
+  const [muted, setMuted] = useState<boolean | null>(null);
   const listId = useId();
+
+  const isMuted = muted ?? false;
+
+  /** Opens or closes the egg list; the first open reads the saved mute setting and warms up the audio. */
+  function toggleOpen() {
+    const nextMuted = muted ?? readMuted();
+
+    if (muted === null) setMuted(nextMuted);
+
+    // Starts audio during this click, so the first crack isn't silent.
+    if (!open && !nextMuted) primeEggSound();
+
+    setOpen(!open);
+  }
+
+  /** Flips the squeak on or off and saves it. */
+  function toggleMute() {
+    if (isMuted) primeEggSound();
+
+    setMuted(!isMuted);
+    writeMuted(!isMuted);
+  }
 
   // Reserves the line so the terminal doesn't grow when the picker mounts.
   if (theme === null) return <p aria-hidden="true" className="h-lh" />;
@@ -89,7 +118,7 @@ export default function EggPicker({
           type="button"
           aria-expanded={open}
           aria-controls={listId}
-          onClick={() => setOpen(!open)}
+          onClick={toggleOpen}
           // A 44px hit area for touch without changing the line's height.
           className="-my-2.75 cursor-pointer py-2.75 text-a1"
         >
@@ -102,10 +131,21 @@ export default function EggPicker({
           // Spans both columns and reaches the terminal's edges, like the mockup's dashed rule.
           className="col-span-2 -mx-4 mt-3.5 flex flex-col gap-0.5 border-t border-dashed border-line px-4 pt-3"
         >
-          <p>
-            <span className="text-a1">{prompt.user}</span>{" "}
-            <span className="text-a2">{prompt.path}</span> {copy.listCommand}{" "}
-            <span className="text-muted">{copy.listNote}</span>
+          <p className="flex flex-wrap items-center justify-between gap-x-3">
+            <span>
+              <span className="text-a1">{prompt.user}</span>{" "}
+              <span className="text-a2">{prompt.path}</span> {copy.listCommand}{" "}
+              <span className="text-muted">{copy.listNote}</span>
+            </span>
+            <button
+              type="button"
+              aria-pressed={isMuted}
+              onClick={toggleMute}
+              // A 44px hit area for touch without changing the line's height.
+              className={`-my-2.75 cursor-pointer py-2.75 ${isMuted ? "text-a1" : "text-muted"}`}
+            >
+              {copy.mute}
+            </button>
           </p>
           <ul className="mt-1.5 flex flex-wrap gap-1.5">
             {THEME_KEYS.map((key) => {
@@ -119,11 +159,10 @@ export default function EggPicker({
                     aria-label={`${copy.ariaLabelPrefix}${THEMES[key].label}`}
                     onClick={() =>
                       crackEgg(theme, key, {
-                        // The squeak and mute land in phase 4.
-                        muted: true,
+                        muted: isMuted,
                         apply: applyTheme,
                         save: writeTheme,
-                        play: () => {},
+                        play: eggSound,
                       })
                     }
                     className={`egg-btn inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border py-0.75 pr-3 pl-2 text-label ${

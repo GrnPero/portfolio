@@ -172,6 +172,8 @@ export type EggPickerCopy = {
   listNote: string;
   /** Before each egg's label in its accessible name: "theme: casio dad". */
   ariaLabelPrefix: string;
+  /** The squeak's on/off toggle beside the list command. */
+  mute: string;
 };
 
 /**
@@ -185,6 +187,7 @@ export const eggPickerCopy: EggPickerCopy = {
   listCommand: "theme --list",
   listNote: "# pick an egg",
   ariaLabelPrefix: "theme: ",
+  mute: "--mute",
 };
 
 /** All copy and data for the site, read at build time and baked into the static HTML. */
