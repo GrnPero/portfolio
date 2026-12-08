@@ -124,6 +124,15 @@ export type Content = {
     separator: string;
     listen: string;
   };
+  /** Headings and link names for `/llms.txt`, the plain-text summary for AI tools. */
+  llms: {
+    stackHeading: string;
+    linksHeading: string;
+    /** The site's own link. */
+    site: string;
+    /** Plain link names: the page's labels carry ↗, which reads as noise in Markdown. */
+    linkNames: Record<LinkKey, string>;
+  };
   featured: FeaturedProject[];
 } & Record<ListSectionKey, Project[]>;
 
@@ -261,6 +270,17 @@ export const content: Content = {
     builtWith: "built with Next.js",
   },
   nav: { projects: "projects", about: "about" },
+  llms: {
+    stackHeading: "Stack",
+    linksHeading: "Links",
+    site: "Website",
+    linkNames: {
+      github: "GitHub",
+      linkedin: "LinkedIn",
+      email: "Email",
+      source: "Site source",
+    },
+  },
   sectionLabels: {
     featured: "Featured projects",
     comingSoon: "Coming soon",
