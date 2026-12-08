@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { MIN_TEXT_CONTRAST, contrastRatio } from "@/lib/contrast";
+import {
+  MIN_TEXT_CONTRAST,
+  MIN_UI_CONTRAST,
+  contrastRatio,
+} from "@/lib/contrast";
 import { SEGMENT_LIGHT, segmentVars } from "@/lib/segments";
 import {
   DEFAULT_THEME,
@@ -106,6 +110,34 @@ describe("contrast", () => {
       }
     }
   });
+
+  // Marks the selected project tab (its top edge); the tab touches both bg and panel.
+  const INDICATOR = "a1";
+
+  it(`gives the selected project tab its ${INDICATOR} top edge`, () => {
+    const source = readFileSync(
+      new URL("../components/ProjectTabs.tsx", import.meta.url),
+      "utf8",
+    );
+
+    const selected = source.match(/selected:\s*"([^"]+)"/)?.[1] ?? "";
+
+    expect(selected.split(/\s+/)).toContain(`border-t-${INDICATOR}`);
+  });
+
+  it.each(THEME_KEYS)(
+    `%s tab indicator (${INDICATOR}) reaches ${MIN_UI_CONTRAST}:1 on bg and panel`,
+    (key) => {
+      const p = THEMES[key];
+
+      for (const surface of SURFACES) {
+        expect(
+          contrastRatio(p[INDICATOR], p[surface]),
+          `${key} ${INDICATOR} on ${surface}`,
+        ).toBeGreaterThanOrEqual(MIN_UI_CONTRAST);
+      }
+    },
+  );
 
   it.each(THEME_KEYS)("%s onA1 reaches 4.5:1 on a1", (key) => {
     const p = THEMES[key];

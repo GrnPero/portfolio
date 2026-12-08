@@ -218,7 +218,7 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 
 **Glow highlight.** "I've been shipping ever since" in a1, weight 500, no background, `text-shadow: 0 0 6px` a1 65% `, 0 0 16px` a1 35% (30% / 18% and a 14px outer blur on light themes). The `.glow` rule in `globals.css` mixes a1 with `color-mix()` and reads its strength from `--glow-near`, `--glow-far` and `--glow-far-blur`. The dark values sit in `@theme`, and the four light themes override them. `GLOW`, `glowVars()` and `isLightTheme()` in `lib/themes.ts` hold the values, and `lib/themes.test.ts` checks the CSS against them. The seven-segment glow and ghost can reuse `isLightTheme()`.
 
-**Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation (wraps around; Home/End jump to the ends; `nextTabIndex()` in `lib/tabs.ts`), 44px tall. Tabs and the closing link show the project's slug, terminal-style. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. `FeaturedProjects` renders the panels on the server and passes them to the small `'use client'` `ProjectTabs`, which only tracks the selected tab. The first tab is the strongest project. No counter; the `next: … →` / `← back` button closes each panel and moves focus to the new tab. Media is required on a featured project: an image, or a demo video on YouTube embedded through `youtube-nocookie.com`, lazy-loaded so a hidden panel's player doesn't load.
+**Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation (wraps around; Home/End jump to the ends; `nextTabIndex()` in `lib/tabs.ts`), 44px tall. The selected tab sits on the panel colour with a 2px a1 top edge; idle tabs keep a transparent 2px edge so the row doesn't shift. Tabs and the closing link show the project's slug, terminal-style. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. `FeaturedProjects` renders the panels on the server and passes them to the small `'use client'` `ProjectTabs`, which only tracks the selected tab. The first tab is the strongest project. No counter; the `next: … →` / `← back` button closes each panel and moves focus to the new tab. Media is required on a featured project: an image, or a demo video on YouTube embedded through `youtube-nocookie.com`, lazy-loaded so a hidden panel's player doesn't load.
 
 **Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle. The body is a two-column grid: the cover spans the three text lines, and the egg list, once open, spans both columns below. `NowPlayingAlbum` takes `EggPicker` as children for the theme line and list. The box is server-rendered with the fallback album (`NowPlaying`); the small `'use client'` `NowPlayingAlbum` swaps in the gist album on mount. The whole theme line and the egg list are client-only.
 
@@ -276,6 +276,7 @@ No music plays on the site; the only sound is the egg squeak.
 **Accessibility**
 
 - Text contrast 4.5:1 or better in every theme: fg, muted, a1, a2 and a3 on bg and panel, and onA1 on a1. `lib/themes.test.ts` enforces it.
+- Non-text contrast 3:1 or better for state indicators (WCAG 1.4.11): the selected tab's a1 top edge on bg and panel, also in `lib/themes.test.ts`. The panel fill and line border alone (about 1.1–1.4:1) aren't enough. The selected egg pill passes through its a1 border.
 - Real `<button>` and `<a href>` elements; touch targets 44px where tappable (tabs, links in the terminal); the egg pills are the one exception, at 32px (see Easter egg).
 - `prefers-reduced-motion`: no colon blink, flicker, egg crack or wobble.
 - External links marked with ↗ and opened with `rel="noopener"`.
@@ -309,7 +310,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] Now-playing terminal + gist fetch with repo fallback
 - [x] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
 - [x] JSON-LD, metadata, OG image, `llms.txt`, favicon
-- [ ] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
+- [x] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
 - [ ] Lighthouse run, then ship
 
 **Placeholders to fill**
