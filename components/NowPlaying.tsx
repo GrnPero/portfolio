@@ -1,3 +1,4 @@
+import EggPicker from "@/components/easter-egg/EggPicker";
 import NowPlayingAlbum from "@/components/NowPlayingAlbum";
 import { NOW_PLAYING_URL, content } from "@/lib/content";
 import { requireNowPlaying } from "@/lib/now-playing";
@@ -48,7 +49,9 @@ export default function NowPlaying() {
           </p>
         }
         copy={{ note, separator, listen }}
-      />
+      >
+        <EggPicker prompt={prompt} />
+      </NowPlayingAlbum>
     </section>
   );
 }

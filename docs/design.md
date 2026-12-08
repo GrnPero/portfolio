@@ -218,7 +218,7 @@ Clicking `[ change theme ▾ ]` in the terminal "runs" `theme --list # pick an e
 
 **Client-only.** `EggPicker` is a `'use client'` component that renders nothing until mounted and shows the list only after the click. Static HTML never contains the album names, so scrapers and headless browsers that don't click never see them.
 
-**Egg pills.** Pill button (32px tall, 999px radius), 20 × 25px egg icon + album label. Unselected: egg outline in that theme's a1, 2px stroke, a1 fill at 18%. Selected: cracked along a zigzag, lid tilted off, a 3px yolk dot in that theme's a2; pill gets the current a1 border and bold label. Hover: the egg wobbles. SVG paths are in `Main.dc.html`.
+**Egg pills.** Pill button (32px tall, 999px radius; an exception to the 44px touch-target rule: 32px with 6px gaps meets WCAG 2.2 AA's 24px minimum, and the picker is an optional Easter egg), 20 × 25px egg icon + album label. Unselected: egg outline in that theme's a1, 2px stroke, a1 fill at 18%. Selected: cracked along a zigzag, lid tilted off, a 3px yolk dot in that theme's a2; pill gets the current a1 border and bold label. Hover: the egg wobbles. SVG paths are in `Main.dc.html`.
 
 **Crack animation.** Lid: `lift` keyframes, 0.55s, `cubic-bezier(.3,1.4,.5,1)`, ending at `translate(-1.5px,-5px) rotate(-18deg)` around (12, 14). Yolk: scale-in pop, 0.4s, 0.2s delay.
 
@@ -264,7 +264,7 @@ No music plays on the site; the only sound is the egg squeak.
 **Accessibility**
 
 - Text contrast 4.5:1 or better in every theme: fg, muted, a1, a2 and a3 on bg and panel, and onA1 on a1. `lib/themes.test.ts` enforces it.
-- Real `<button>` and `<a href>` elements; touch targets 44px where tappable (tabs, links in the terminal).
+- Real `<button>` and `<a href>` elements; touch targets 44px where tappable (tabs, links in the terminal); the egg pills are the one exception, at 32px (see Easter egg).
 - `prefers-reduced-motion`: no colon blink, flicker, egg crack or wobble.
 - External links marked with ↗ and opened with `rel="noopener"`.
 

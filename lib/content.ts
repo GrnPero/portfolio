@@ -158,6 +158,35 @@ const myAdventureLog: Project = {
   status: "archived",
 };
 
+/** The egg theme picker's terminal copy. */
+export type EggPickerCopy = {
+  /** Starts the theme line, before the current theme key. */
+  themeLine: string;
+  /** The toggle while the list is closed. */
+  open: string;
+  /** The toggle while the list is open. */
+  close: string;
+  /** The command the list "runs". */
+  listCommand: string;
+  /** The muted comment after the command. */
+  listNote: string;
+  /** Before each egg's label in its accessible name: "theme: casio dad". */
+  ariaLabelPrefix: string;
+};
+
+/**
+ * The egg picker's copy. Client-only: EggPicker imports it directly, so it is never in the static HTML.
+ * A separate export, not part of `content`, so it isn't serialized as a server prop.
+ */
+export const eggPickerCopy: EggPickerCopy = {
+  themeLine: "# site theme:",
+  open: "[ change theme ▾ ]",
+  close: "[ close ▴ ]",
+  listCommand: "theme --list",
+  listNote: "# pick an egg",
+  ariaLabelPrefix: "theme: ",
+};
+
 /** All copy and data for the site, read at build time and baked into the static HTML. */
 export const content: Content = {
   name: "Rodrigo Alvarez Cobarruvias",
