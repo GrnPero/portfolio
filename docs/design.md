@@ -61,6 +61,7 @@ public/
   llms.txt
 docs/
   design.md  mockup/Main.dc.html  mockup/glass-beach.png
+  experiments/first-squeak.md  # the silent-first-squeak investigation
 LICENSE               # MIT, code only
 ```
 
@@ -223,7 +224,7 @@ Clicking `[ change theme ▾ ]` in the terminal "runs" `theme --list # pick an e
 
 **Crack animation.** Lid: `lift` keyframes, 0.55s, `cubic-bezier(.3,1.4,.5,1)`, ending at `translate(-1.5px,-5px) rotate(-18deg)` around (12, 14). Yolk: scale-in pop, 0.4s, 0.2s delay.
 
-**Squeak.** Web Audio, no audio file, plays only when a new egg cracks: a 25ms high-passed tick at gain 0.03, then a sine chirp 1700 → 2600 → 2250Hz over 0.16s with an 18Hz flutter, peak gain 0.018. Ported from the mockup's `eggSound()` into `sound.ts`, values in `EGG_SOUND`. A new audio context takes a moment to start, so the squeak is scheduled only once the context runs, and `primeEggSound()` starts it when the list opens or sound is unmuted; otherwise the first crack would be silent. On by default.
+**Squeak.** Web Audio, no audio file, plays only when a new egg cracks: a 25ms high-passed tick at gain 0.03, then a sine chirp 1700 → 2600 → 2250Hz over 0.16s with an 18Hz flutter, peak gain 0.018. Ported from the mockup's `eggSound()` into `sound.ts`, values in `EGG_SOUND`. `primeEggSound()` starts the audio context inside the click that opens the list or unmutes (Safari only allows it there), and the squeak is scheduled only once the context runs. On slow Bluetooth output (Windows + AirPods) the first squeak after a few minutes of silence can still be swallowed while the headphones wake; a browser can't fix that, and the attempts are written up in [`docs/experiments/first-squeak.md`](experiments/first-squeak.md). On by default.
 
 **Mute.** A `--mute` toggle (`aria-pressed`, a1 when muted) at the right of the `theme --list` line, saved in `localStorage['egg-sound']` as `on` / `off` and read on the first open.
 

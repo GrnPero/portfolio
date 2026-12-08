@@ -142,8 +142,9 @@ function play(ctx: AudioContext) {
 /**
  * Creates and starts the audio context ahead of the first squeak, without making a sound.
  *
- * Call it from a click, such as opening the egg list: a new context can take a few hundred
- * milliseconds to start, so warming it up early means the first crack isn't silent.
+ * Call it from a click, such as opening the egg list: Safari only allows starting audio inside one,
+ * and starting early means the audio output is already open when the first egg cracks.
+ * See docs/experiments/first-squeak.md for what this does and doesn't fix.
  */
 export function primeEggSound(): void {
   try {
@@ -172,8 +173,7 @@ export function eggSound(): void {
       return;
     }
 
-    // A new or suspended context's clock moves on while it starts: a squeak scheduled now
-    // would land in the past and be skipped, so schedule it once the context runs.
+    // Not running yet: schedule from the clock once it runs, not from a reading taken while suspended.
     ctx.resume().then(
       () => {
         try {

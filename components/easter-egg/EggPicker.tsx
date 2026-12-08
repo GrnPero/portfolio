@@ -91,7 +91,7 @@ export default function EggPicker({
 
     if (muted === null) setMuted(nextMuted);
 
-    // Starts audio during this click, so the first crack isn't silent.
+    // Starts audio inside this click, as Safari requires, so it's ready before the first crack.
     if (!open && !nextMuted) primeEggSound();
 
     setOpen(!open);

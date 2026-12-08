@@ -182,8 +182,8 @@ describe("eggSound", () => {
     expect(audio.instances[0].resume).toHaveBeenCalledOnce();
   });
 
-  // The first-crack bug: a new context's clock moves on while it starts,
-  // so a squeak scheduled before it runs lands in the past and is skipped.
+  // Guards the contract: schedule from the clock as it stands once the context runs.
+  // The jumping clock is a stand-in; see docs/experiments/first-squeak.md.
   it("schedules the squeak only once a suspended context is running", async () => {
     const audio = fakeAudio("suspended", RESUME_CLOCK);
 
