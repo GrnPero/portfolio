@@ -37,12 +37,16 @@ app/
   layout.tsx          # font, metadata, JSON-LD, no-flash theme script
   page.tsx            # renders sections from lib/content.ts
   globals.css         # tokens, keyframes, segment + egg styles
+  llms.txt/route.ts   # force-static: writes out/llms.txt from lib/llms.ts
+  favicon.png/route.ts  apple-touch-icon.png/route.ts  # force-static: render SegmentIcon to PNG
+  favicon.ico/route.ts  # force-static: the favicon PNG wrapped in an ICO
 components/           # flat: one file per section
   Header.tsx  Hero.tsx  SegmentName.tsx
   FeaturedProjects.tsx  ProjectTabs.tsx  # tabs: 'use client'
   ProjectList.tsx
   NowPlaying.tsx  NowPlayingAlbum.tsx  # album swap-in: 'use client'
   Footer.tsx
+  SegmentIcon.tsx     # the favicon's seven-segment r, for ImageResponse
   easter-egg/         # the one self-contained feature
     EggPicker.tsx     # 'use client'
     EggIcon.tsx       # whole + cracked SVG
@@ -57,8 +61,12 @@ lib/
   theme-script.ts     # no-flash inline <head> script
   now-playing.ts      # parse + fetch the gist album, fallback on failure, cover URL
   now-playing.json    # fallback album (live one is in a gist)
+  json-ld.ts          # JSON-LD Person + safe serializer
+  llms.ts             # builds llms.txt from content
+  segment-icon.ts     # favicon layout, sizes and paths
+  ico.ts              # pngToIco(): wraps a PNG in an ICO header
 public/
-  llms.txt
+  og.png              # 1200 × 630 Open Graph image (hero screenshot)
 docs/
   design.md  mockup/Main.dc.html  mockup/glass-beach.png
   experiments/first-squeak.md  # the silent-first-squeak investigation
@@ -258,9 +266,11 @@ No music plays on the site; the only sound is the egg squeak.
 - Every word of content is in the static HTML; nothing important loads after mount.
 - Semantic markup: one `<h1>` (the full name), `<section>` per area, `<h2>` labels, `<article>` + `<h3>` per project, `<ul>` for bullets and stack.
 - Tech names in plain text, official spelling: Laravel, Next.js, TypeScript, PostgreSQL. No icon-only badges.
-- JSON-LD `Person` in `<head>`: name, jobTitle "Full-Stack Engineer", url, `sameAs` (GitHub, LinkedIn), `knowsAbout` (core stack).
-- Metadata: title "Rodrigo Alvarez Cobarruvias — Full-Stack Engineer", description from the hero lead, Open Graph image (a Glass Beach screenshot).
-- `public/llms.txt`: a plain-text summary of who you are, the stack and the projects.
+- JSON-LD `Person` in `<head>`: name, jobTitle "Full-Stack Engineer", url, `sameAs` (GitHub, LinkedIn), `knowsAbout` (core stack). `lib/json-ld.ts` builds it from `content` and escapes `<` before it is inlined.
+- Metadata: title "Rodrigo Alvarez Cobarruvias — Full-Stack Engineer", description from the hero lead, canonical URL, Open Graph and `summary_large_image` Twitter tags. The copy lives in `content.meta`; `SITE_URL` in `lib/content.ts` is the canonical origin (a constant: it is the same on every environment, and Vercel previews must still point at production).
+- Open Graph image: `public/og.png`, a 1200 × 630 screenshot of the built site's hero in Glass Beach, listed in `metadata.openGraph.images` with its alt text from `content.meta.ogImage`. Not the `opengraph-image.png` file convention: Turbopack ignores `opengraph-image.alt.txt`, so it would ship no alt. Re-take it when the hero changes: build, serve `out/`, and capture at a 1200 × 630 viewport with reduced motion and everything below the hero hidden (a one-off Playwright script or Chrome DevTools' device toolbar). `lib/og-image.test.ts` checks the file's size against the metadata.
+- `/llms.txt`: a Markdown summary in the llms.txt format (name, summary, lead, stack, visible project sections, links), built by `lib/llms.ts` from `content` and written to `out/llms.txt` by a force-static route, so it can't drift from the page.
+- Favicon: the seven-segment name's first glyph (`r`) in Glass Beach, lit bars glowing and the rest ghosted, skewed like the hero. `components/SegmentIcon.tsx` draws it from `lib/segments.ts`, and force-static routes render it with `ImageResponse` to `/favicon.png` (32px, rounded) and `/apple-touch-icon.png` (180px, square). Routes with a `.png` folder name rather than the `icon.tsx` convention, whose export has no file extension. `/favicon.ico` is the same 32px PNG behind an ICO header (`pngToIco()` in `lib/ico.ts`), for clients that request it by convention without reading the `<link>` tags; it isn't linked in `<head>`.
 - Not in static HTML: the egg list, its theme labels and its albums. The now-playing album is content, not part of the picker, so it ships in the HTML even when it matches a theme's album (Glass Beach does).
 
 **Accessibility**
@@ -298,7 +308,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] Featured projects tabs (test with sample data, then empty it)
 - [x] Now-playing terminal + gist fetch with repo fallback
 - [x] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
-- [ ] JSON-LD, metadata, OG image, `llms.txt`
+- [x] JSON-LD, metadata, OG image, `llms.txt`, favicon
 - [ ] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
 - [ ] Lighthouse run, then ship
 

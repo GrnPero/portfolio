@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import { SITE_URL, content } from "@/lib/content";
+import { personJsonLd, serializeJsonLd } from "@/lib/json-ld";
+import { ICONS, ICON_TYPE, iconSizes } from "@/lib/segment-icon";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 import { DEFAULT_THEME } from "@/lib/themes";
 import "./globals.css";
@@ -11,11 +14,52 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "700", "800"],
 });
 
-/** Page title and description for search engines and link previews. */
+/** The home page's path; canonical and Open Graph URLs resolve it against SITE_URL. */
+const HOME_PATH = "/";
+
+/**
+ * The preview image, listed explicitly: Turbopack ignores `opengraph-image.alt.txt`, so the file convention would ship no alt.
+ */
+const { path, ...ogImageRest } = content.meta.ogImage;
+const ogImage = { url: path, ...ogImageRest };
+
+/** Title, description, canonical URL and link-preview tags. */
 export const metadata: Metadata = {
-  title: "Rodrigo Alvarez Cobarruvias — Full-Stack Engineer",
-  description:
-    "Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript.",
+  metadataBase: new URL(SITE_URL),
+  title: content.meta.title,
+  description: content.meta.description,
+  alternates: { canonical: HOME_PATH },
+  icons: {
+    icon: [
+      {
+        url: ICONS.favicon.path,
+        type: ICON_TYPE,
+        sizes: iconSizes(ICONS.favicon.size),
+      },
+    ],
+    apple: [
+      {
+        url: ICONS.apple.path,
+        type: ICON_TYPE,
+        sizes: iconSizes(ICONS.apple.size),
+      },
+    ],
+  },
+  openGraph: {
+    type: "website",
+    url: HOME_PATH,
+    siteName: content.meta.siteName,
+    title: content.meta.title,
+    description: content.meta.description,
+    locale: content.meta.locale,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: content.meta.title,
+    description: content.meta.description,
+    images: [ogImage],
+  },
 };
 
 /**
@@ -35,6 +79,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(personJsonLd(content, SITE_URL)),
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
