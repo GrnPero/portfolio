@@ -29,7 +29,13 @@ It seemed to work. In hindsight, the AirPods were probably just awake that time.
 **What happened to the change:**
 
 - Waiting for `resume()` stayed. When the context is running, which is the normal case, it behaves as before; otherwise it schedules from the clock once audio really starts. It's the safe way to schedule regardless.
-- `primeEggSound()` was removed. Its benefit was exactly the theory the evidence disproved, and the Safari reason we gave it ("audio must start inside a click") didn't hold, because `eggSound()` already runs inside the egg's click. It also had costs: a running audio context, processing silence, for anyone who merely opened the picker, and possibly, untested, pausing an iPhone visitor's music at that point instead of at the first crack.
+- `primeEggSound()` was removed. The Safari reason we gave it ("audio must start inside a click") didn't hold, because `eggSound()` already runs inside the egg's click, and it kept a running audio context, processing silence, for anyone who merely opened the picker.
+
+**Plot twist:** removing it showed it _had_ been helping, just not for the reason we thought. On Windows with AirPods, the first couple of squeaks were now lost. A running context keeps the Bluetooth audio stream open even while it plays pure silence, so priming had been giving the AirPods a head start from the moment the picker opened. It stayed removed anyway:
+
+- Wired and built-in speakers play the first crack instantly with or without it.
+- On an iPhone with AirPods, the first squeak played fine without it, even with music playing; the music kept going.
+- Only Windows with AirPods benefits, and that path is slow for every app.
 
 ## The logger that cracked it
 
@@ -112,12 +118,12 @@ Both attempts were dropped. Every fix added a side effect for _every_ visitor, t
 - Nothing touches audio until someone cracks an egg.
 - No keep-alive signal.
 
-On iPhone, iPad and Mac with AirPods, and on wired or built-in speakers, the first squeak plays. On Windows with AirPods, and on some other Bluetooth headsets, the first squeak after a few minutes of silence can still be lost, the same way the first second of a YouTube video is. The theme switch is never affected.
+Tested: on wired and built-in speakers the first crack squeaks instantly, and on an iPhone with AirPods it squeaks right away while the visitor's music keeps playing. On Windows with AirPods, and likely on some other Bluetooth setups, the squeaks in the first second or two after the first crack can be lost while the audio stream wakes, the same way the first second of a YouTube video is. The theme switch is never affected.
 
 ## Takeaways
 
 - **Measure before fixing.** The first theory was plausible, had a passing test, and was wrong. A small console logger found the real cause in one run.
 - **`outputLatency` is a great tell.** Anything near 150ms or more points to Bluetooth.
 - **A test only proves what it simulates.** The "clock jumps during resume" test passes, but real browsers don't do that. It now documents a contract, not a bug.
-- **Remove what the evidence doesn't support.** A change that "seemed to work" can keep costs after its reason is gone. Check each part of a fix against what you actually found.
+- **Test removals too.** We dropped a change because its stated reason was wrong, and that's how we learned it had been helping for a different one. "Wrong reason" isn't the same as "no effect".
 - **Don't fix the platform from a web page.** Some delays belong to the device, and every workaround here cost more than the bug.
