@@ -126,6 +126,93 @@
       transparent
     );
   }
+
+  /*
+   * Egg picker (components/easter-egg/EggIcon.tsx): the cracked egg's lid lifts off and its yolk pops in;
+   * a hovered egg wobbles. The resting state is the open egg, so with reduced motion it simply shows open.
+   * Origins are in the icon's viewBox units, from the mockup.
+   */
+  .egg-btn {
+    --egg-lift-duration: 0.55s;
+    --egg-lift-ease: cubic-bezier(0.3, 1.4, 0.5, 1);
+    --egg-pop-duration: 0.4s;
+    --egg-pop-delay: 0.2s;
+    --egg-wobble-duration: 0.45s;
+    /* Where the lid rests once open; both the animation and the reduced-motion state end here. */
+    --egg-lid-open: translate(-1.5px, -5px) rotate(-18deg);
+  }
+
+  .egg-top {
+    transform-box: view-box;
+    transform-origin: 12px 14px;
+    transform: var(--egg-lid-open);
+  }
+
+  .egg-yolk {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .egg-svg {
+    transform-origin: 50% 80%;
+  }
+
+  /* Motion only for visitors who haven't asked their system to reduce it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .egg-top {
+      animation: egg-lift var(--egg-lift-duration) var(--egg-lift-ease) forwards;
+    }
+
+    .egg-yolk {
+      animation: egg-pop var(--egg-pop-duration) var(--egg-pop-delay) ease-out
+        both;
+    }
+
+    .egg-btn:hover .egg-svg {
+      animation: egg-wobble var(--egg-wobble-duration) ease-in-out;
+    }
+  }
+}
+
+@keyframes egg-lift {
+  0% {
+    transform: none;
+  }
+
+  40% {
+    transform: translate(0, -1px) rotate(5deg);
+  }
+
+  100% {
+    transform: var(--egg-lid-open);
+  }
+}
+
+@keyframes egg-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes egg-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(-7deg);
+  }
+
+  75% {
+    transform: rotate(7deg);
+  }
 }
 
 /* The other 10 album themes. Unlayered, so they beat the @theme defaults on <html>. */

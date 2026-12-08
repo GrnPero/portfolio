@@ -13,19 +13,21 @@ export const COVER_PX = 72;
  *
  * Shows `initial` first, then swaps in the gist's album on mount; on any failure `initial` stays.
  *
- * @param props - The album to show first (the repo fallback, so it is in the static HTML), the gist's raw URL, the server-rendered prompt line, and the album line's copy.
- * @returns The cover and the text column.
+ * @param props - The album to show first (the repo fallback, so it is in the static HTML), the gist's raw URL, the server-rendered prompt line, the album line's copy, and rows to add after the album line (the egg picker).
+ * @returns A grid: the cover on the left, the text lines beside it; a row that spans both columns runs full width below.
  */
 export default function NowPlayingAlbum({
   initial,
   url,
   prompt,
   copy,
+  children,
 }: {
   initial: NowPlaying;
   url: string;
   prompt: ReactNode;
   copy: Pick<Content["nowPlaying"], "note" | "separator" | "listen">;
+  children?: ReactNode;
 }) {
   const [album, setAlbum] = useState(initial);
   // Keyed by mbid, so a new album's cover gets its own try.
@@ -46,12 +48,13 @@ export default function NowPlayingAlbum({
   }, [url, initial]);
 
   return (
-    <div className="flex items-center gap-4 px-4 py-3.5">
+    // The cover spans the three text lines (prompt, album, theme) and stays centred beside them.
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-0.5 px-4 py-3.5">
       {coverFailed ? (
         // An a1 block stands in when Cover Art Archive has no cover or is down.
         <div
           aria-hidden="true"
-          className="size-18 flex-none border border-line bg-a1"
+          className="row-span-3 size-18 border border-line bg-a1"
         />
       ) : (
         <Image
@@ -62,26 +65,25 @@ export default function NowPlayingAlbum({
           height={COVER_PX}
           loading="lazy"
           onError={() => setFailedMbid(album.mbid)}
-          className="size-18 flex-none border border-line bg-a1 object-cover"
+          className="row-span-3 size-18 border border-line bg-a1 object-cover"
         />
       )}
-      <div className="flex min-w-0 flex-col gap-0.5">
-        {prompt}
-        <p>
-          {copy.note} {album.artist}
-          {copy.separator}
-          {album.album}{" "}
-          <a
-            href={album.url}
-            target="_blank"
-            rel="noopener"
-            // A 44px hit area for touch without changing the line's height.
-            className="-my-2.75 inline-block py-2.75 text-a1"
-          >
-            {copy.listen}
-          </a>
-        </p>
-      </div>
+      {prompt}
+      <p>
+        {copy.note} {album.artist}
+        {copy.separator}
+        {album.album}{" "}
+        <a
+          href={album.url}
+          target="_blank"
+          rel="noopener"
+          // A 44px hit area for touch without changing the line's height.
+          className="-my-2.75 inline-block py-2.75 text-a1"
+        >
+          {copy.listen}
+        </a>
+      </p>
+      {children}
     </div>
   );
 }

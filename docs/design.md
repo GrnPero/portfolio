@@ -46,6 +46,7 @@ components/           # flat: one file per section
   easter-egg/         # the one self-contained feature
     EggPicker.tsx     # 'use client'
     EggIcon.tsx       # whole + cracked SVG
+    crack.ts          # crackEgg(): switch, save, squeak unless muted
     sound.ts          # eggSound()
     storage.ts        # theme + mute in localStorage
 lib/
@@ -60,6 +61,7 @@ public/
   llms.txt
 docs/
   design.md  mockup/Main.dc.html  mockup/glass-beach.png
+  experiments/first-squeak.md  # the silent-first-squeak investigation
 LICENSE               # MIT, code only
 ```
 
@@ -210,21 +212,21 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 
 **Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation (wraps around; Home/End jump to the ends; `nextTabIndex()` in `lib/tabs.ts`), 44px tall. Tabs and the closing link show the project's slug, terminal-style. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. `FeaturedProjects` renders the panels on the server and passes them to the small `'use client'` `ProjectTabs`, which only tracks the selected tab. The first tab is the strongest project. No counter; the `next: … →` / `← back` button closes each panel and moves focus to the new tab. Media is required on a featured project: an image, or a demo video on YouTube embedded through `youtube-nocookie.com`, lazy-loaded so a hidden panel's player doesn't load.
 
-**Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle (added with `EggPicker`). The box is server-rendered with the fallback album (`NowPlaying`); the small `'use client'` `NowPlayingAlbum` swaps in the gist album on mount. Only the toggle and egg list are client-only.
+**Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle. The body is a two-column grid: the cover spans the three text lines, and the egg list, once open, spans both columns below. `NowPlayingAlbum` takes `EggPicker` as children for the theme line and list. The box is server-rendered with the fallback album (`NowPlaying`); the small `'use client'` `NowPlayingAlbum` swaps in the gist album on mount. The whole theme line and the egg list are client-only.
 
 ## Easter egg: the egg theme picker
 
 Clicking `[ change theme ▾ ]` in the terminal "runs" `theme --list # pick an egg` and shows 11 egg pills; cracking an egg switches the theme, plays a whisper-quiet squeak and saves the choice.
 
-**Client-only.** `EggPicker` is a `'use client'` component that renders nothing until mounted and shows the list only after the click. Static HTML never contains the album names, so scrapers and headless browsers that don't click never see them.
+**Client-only.** `EggPicker` is a `'use client'` component. Until it mounts it renders an empty line of the same height, so the terminal doesn't grow; then it shows `# site theme: <key>  [ change theme ▾ ]`, read from `<html data-theme>`, and the list only after the click. It imports `THEMES` and its copy (`eggPickerCopy` in `lib/content.ts`, a separate export) directly instead of taking them as props, since server props are serialized into the HTML. Static HTML never contains the theme labels, album names or picker copy, so scrapers and AI tools reading the page never see them. They are readable in the client JS; that is accepted.
 
-**Egg pills.** Pill button (32px tall, 999px radius), 20 × 25px egg icon + album label. Unselected: egg outline in that theme's a1, 2px stroke, a1 fill at 18%. Selected: cracked along a zigzag, lid tilted off, a 3px yolk dot in that theme's a2; pill gets the current a1 border and bold label. Hover: the egg wobbles. SVG paths are in `Main.dc.html`.
+**Egg pills.** Pill button (32px tall, 999px radius; an exception to the 44px touch-target rule: 32px with 6px gaps meets WCAG 2.2 AA's 24px minimum, and the picker is an optional Easter egg), 20 × 25px egg icon + album label. Unselected: egg outline in that theme's a1, 2px stroke, a1 fill at 18%. Selected: cracked along a zigzag, lid tilted off, a 3px yolk dot in that theme's a2; pill gets the current a1 border and bold label. Hover: the egg wobbles. SVG paths are in `Main.dc.html`.
 
 **Crack animation.** Lid: `lift` keyframes, 0.55s, `cubic-bezier(.3,1.4,.5,1)`, ending at `translate(-1.5px,-5px) rotate(-18deg)` around (12, 14). Yolk: scale-in pop, 0.4s, 0.2s delay.
 
-**Squeak.** Web Audio, no audio file, plays only when a new egg cracks: a 25ms high-passed tick at gain 0.03, then a sine chirp 1700 → 2600 → 2250Hz over 0.16s with an 18Hz flutter, peak gain 0.018. The `eggSound()` function in the mockup file is the reference. On by default.
+**Squeak.** Web Audio, no audio file, plays only when a new egg cracks: a 25ms high-passed tick at gain 0.03, then a sine chirp 1700 → 2600 → 2250Hz over 0.16s with an 18Hz flutter, peak gain 0.018. Ported from the mockup's `eggSound()` into `sound.ts`, values in `EGG_SOUND`. The audio context is created on the first crack, inside that click, so nothing touches audio until someone cracks an egg; the squeak is scheduled only once the context runs. On slow Bluetooth output (Windows + AirPods) the first squeak after a few minutes of silence can still be swallowed while the headphones wake; a browser can't fix that, and the attempts are written up in [`docs/experiments/first-squeak.md`](experiments/first-squeak.md). On by default.
 
-**Mute.** A `--mute` toggle next to the list, saved in `localStorage['egg-sound']`.
+**Mute.** A `--mute` toggle (`aria-pressed`, a1 when muted) at the right of the `theme --list` line, saved in `localStorage['egg-sound']` as `on` / `off` and read on the first open.
 
 **Accessibility.** Each egg is a real `<button>` with `aria-pressed` and `aria-label="theme: casio dad"`. Under `prefers-reduced-motion`, the egg shows already open with no lid, yolk or wobble animation.
 
@@ -264,7 +266,7 @@ No music plays on the site; the only sound is the egg squeak.
 **Accessibility**
 
 - Text contrast 4.5:1 or better in every theme: fg, muted, a1, a2 and a3 on bg and panel, and onA1 on a1. `lib/themes.test.ts` enforces it.
-- Real `<button>` and `<a href>` elements; touch targets 44px where tappable (tabs, links in the terminal).
+- Real `<button>` and `<a href>` elements; touch targets 44px where tappable (tabs, links in the terminal); the egg pills are the one exception, at 32px (see Easter egg).
 - `prefers-reduced-motion`: no colon blink, flicker, egg crack or wobble.
 - External links marked with ↗ and opened with `rel="noopener"`.
 
@@ -295,7 +297,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] Coming soon + Archive lists
 - [x] Featured projects tabs (test with sample data, then empty it)
 - [x] Now-playing terminal + gist fetch with repo fallback
-- [ ] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
+- [x] `EggPicker`: client-only list, egg SVGs, crack animation, squeak, `--mute`, `localStorage`
 - [ ] JSON-LD, metadata, OG image, `llms.txt`
 - [ ] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
 - [ ] Lighthouse run, then ship
