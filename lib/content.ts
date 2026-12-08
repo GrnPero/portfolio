@@ -50,12 +50,30 @@ export const LIST_SEPARATOR = " · ";
 export const NOW_PLAYING_URL =
   "https://gist.githubusercontent.com/GrnPero/a0125e7a690e2b631730a7fb98592bd6/raw/now-playing.json";
 
+/** The site's canonical origin; metadata, JSON-LD and llms.txt resolve their URLs against it. */
+export const SITE_URL = "https://rodrigoalvarezcobarruvias.com";
+
 /** The outbound links: profiles, email and the site's source. */
 export type LinkKey = "github" | "linkedin" | "email" | "source";
 
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
   name: string;
+  /** Search, link-preview and JSON-LD copy; not shown on the page. */
+  meta: {
+    /** The `<title>` and the Open Graph title. */
+    title: string;
+    /** The meta and Open Graph description, from the hero lead. */
+    description: string;
+    /** JSON-LD `Person.jobTitle`. */
+    jobTitle: string;
+    /** Open Graph `siteName`. */
+    siteName: string;
+    /** Open Graph locale. */
+    locale: string;
+    /** The link-preview image in `public/`: a 1200 × 630 screenshot of the hero in Glass Beach. */
+    ogImage: { path: string; alt: string; width: number; height: number };
+  };
   /** The header's `~/rodrigo_` link: prefix in a1, cursor in a2. */
   wordmark: { prefix: string; name: string; cursor: string };
   /** Letters drawn by the seven-segment name. */
@@ -193,6 +211,20 @@ export const eggPickerCopy: EggPickerCopy = {
 /** All copy and data for the site, read at build time and baked into the static HTML. */
 export const content: Content = {
   name: "Rodrigo Alvarez Cobarruvias",
+  meta: {
+    title: "Rodrigo Alvarez Cobarruvias — Full-Stack Engineer",
+    description:
+      "Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript.",
+    jobTitle: "Full-Stack Engineer",
+    siteName: "Rodrigo Alvarez Cobarruvias",
+    locale: "en_US",
+    ogImage: {
+      path: "/og.png",
+      width: 1200,
+      height: 630,
+      alt: "Rodrigo Alvarez Cobarruvias's portfolio: the name in teal seven-segment digits above the intro, status and stack.",
+    },
+  },
   wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
