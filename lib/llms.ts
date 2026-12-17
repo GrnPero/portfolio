@@ -10,18 +10,25 @@ import {
   visibleSections,
 } from "@/lib/sections";
 
+/** The watch page for a demo video; `media.src` holds only the video id. */
+export const YOUTUBE_WATCH_URL = "https://www.youtube.com/watch?v=";
+
 /**
- * Formats one project as a Markdown list item, with its stack and any bullets nested under it.
+ * Formats one project as a Markdown list item, with its stack, demo and any bullets nested under it.
  *
  * @param p - The project.
  * @param tag - Its status tag, such as `[soon]`; none when the status has no tag.
  * @param stackLabel - The prefix for the stack line.
+ * @param demoLabel - The prefix for the demo line, used only when the media is a YouTube video.
+ * @param onRequest - The note for a featured project with no repo; none for a plain list, which links nothing.
  * @returns The project's lines.
  */
 function projectLines(
   p: Project,
   tag: string | undefined,
   stackLabel: string,
+  demoLabel: string,
+  onRequest: string | undefined,
 ): string[] {
   const name = p.repo ? `[${p.name}](${p.repo})` : `**${p.name}**`;
   const head = tag ? `${name} ${tag}` : name;
@@ -29,6 +36,10 @@ function projectLines(
   return [
     `- ${head}: ${p.hook}`,
     `  - ${stackLabel} ${p.stack.join(LIST_SEPARATOR)}`,
+    ...(p.media?.kind === "youtube"
+      ? [`  - ${demoLabel} ${YOUTUBE_WATCH_URL}${p.media.src}`]
+      : []),
+    ...(onRequest ? [`  - ${onRequest}`] : []),
     ...(p.bullets ?? []).map((b) => `  - ${b}`),
   ];
 }
@@ -60,6 +71,8 @@ export function llmsTxt(content: Content, url: string): string {
             ? content.featuredTags[p.status]
             : content.listTags[key],
           content.stackLabel,
+          llms.demoLabel,
+          key === "featured" && !p.repo ? content.repoOnRequest : undefined,
         ),
       );
 

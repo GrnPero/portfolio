@@ -130,6 +130,8 @@ export type Content = {
   llms: {
     stackHeading: string;
     linksHeading: string;
+    /** Prefix for a featured project's demo link. */
+    demoLabel: string;
     /** The site's own link. */
     site: string;
     /** Plain link names: the page's labels carry ↗, which reads as noise in Markdown. */
@@ -313,6 +315,7 @@ export const content: Content = {
   llms: {
     stackHeading: "Stack",
     linksHeading: "Links",
+    demoLabel: "demo:",
     site: "Website",
     linkNames: {
       github: "GitHub",
