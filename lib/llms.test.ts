@@ -6,7 +6,7 @@ import {
   type LinkKey,
   content,
 } from "@/lib/content";
-import { llmsTxt } from "@/lib/llms";
+import { YOUTUBE_WATCH_URL, llmsTxt } from "@/lib/llms";
 import { THEMES } from "@/lib/themes";
 
 /** A stand-in origin, so the tests don't depend on the real domain. */
@@ -71,12 +71,11 @@ describe("llmsTxt", () => {
   });
 
   it("leaves out an empty project section", () => {
-    const empty: Content = { ...content, archive: [] };
+    const empty: Content = { ...content, archive: [], featured: [] };
+    const text = llmsTxt(empty, URL_UNDER_TEST);
 
-    expect(llmsTxt(empty, URL_UNDER_TEST)).not.toContain(
-      `## ${content.sectionLabels.archive}`,
-    );
-    expect(out).not.toContain(`## ${content.sectionLabels.featured}`);
+    expect(text).not.toContain(`## ${content.sectionLabels.archive}`);
+    expect(text).not.toContain(`## ${content.sectionLabels.featured}`);
   });
 
   it("links a featured project's repo and lists its bullets", () => {
@@ -91,6 +90,31 @@ describe("llmsTxt", () => {
 
     for (const bullet of featuredSample.bullets ?? [])
       expect(text).toContain(`  - ${bullet}`);
+
+    expect(text).not.toContain(`  - ${content.repoOnRequest}`);
+    expect(text).not.toContain(
+      `  - ${content.llms.demoLabel} ${YOUTUBE_WATCH_URL}`,
+    );
+  });
+
+  it("links a private project's demo video and says the code is on request", () => {
+    const privateDemo: FeaturedProject = {
+      ...featuredSample,
+      repo: undefined,
+      media: {
+        kind: "youtube",
+        src: "VIDEO_ID",
+        alt: "A demo of the sample project",
+      },
+    };
+
+    const withPrivate: Content = { ...content, featured: [privateDemo] };
+    const text = llmsTxt(withPrivate, URL_UNDER_TEST);
+
+    expect(text).toContain(
+      `  - ${content.llms.demoLabel} ${YOUTUBE_WATCH_URL}${privateDemo.media.src}`,
+    );
+    expect(text).toContain(`  - ${content.repoOnRequest}`);
   });
 
   it("links the site and every outbound link by its plain name", () => {
