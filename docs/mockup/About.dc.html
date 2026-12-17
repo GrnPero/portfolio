@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rodrigo — about</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:0.1875rem}
+button{font:inherit}
+@keyframes lift{0%{transform:none}40%{transform:translate(0,-1px) rotate(5deg)}100%{transform:translate(-1.5px,-5px) rotate(-18deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(0.4)}100%{opacity:1;transform:scale(1)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.egg-top{transform-box:view-box;transform-origin:12px 14px;animation:lift 0.55s cubic-bezier(.3,1.4,.5,1) forwards}
+.egg-yolk{transform-box:fill-box;transform-origin:center;animation:pop 0.4s 0.2s ease-out both}
+.egg-btn:hover .egg-svg{animation:wobble 0.45s ease-in-out;transform-origin:50% 80%}
+@media (prefers-reduced-motion: reduce){.egg-top,.egg-yolk,.egg-svg{animation:none!important}.egg-top{transform:translate(-1.5px,-5px) rotate(-18deg)}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: {{t.bg}}; color: {{t.fg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.9375rem; line-height: 1.7; padding: 3.5rem 1.5rem 4.5rem; box-sizing: border-box">
+<div style="max-width: 45rem; margin: 0 auto; display: flex; flex-direction: column; gap: 4rem">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: 0.875rem">
+<a href="Main.dc.html" style="font-weight: 700">rodrigo</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0.625rem; color: {{t.muted}}">
+<a href="About.dc.html" aria-current="page" style="color: {{t.a1}}">about</a><span aria-hidden="true">/</span>
+<a href="#" style="color: {{t.fg}}">github ↗</a><span aria-hidden="true">/</span>
+<a href="#" style="color: {{t.fg}}">linkedin ↗</a><span aria-hidden="true">/</span>
+<a href="#">resume ↗</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 1.25rem">
+<h1 style="margin: 0; font-size: 2.5rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">About</h1>
+<p style="margin: 0; font-size: 1.0625rem">I studied Computer Systems at CSUSB and got into Laravel in 2020 through side projects. I was working at a UPS warehouse at the time, and I learned it by reading the docs during downtime. That turned into my first job as a backend API developer.</p>
+<p style="margin: 0">Since then I've spent ~3 years building full-stack Laravel apps: APIs, webhooks, React and Livewire front ends, and a React Native app for surgical staff that ran on kiosk tablets. Along the way I got a little obsessed with ports and migrations.</p>
+<p style="margin: 0">I love building, reading documentation and trying new things. I'm a Laravel fanboy at heart. Back in 2021, before my first dev job, I sent a PR to the Laravel docs. Taylor Otwell closed it with "I'm not sure all this context is necessary." Fair. I'm framing it.</p>
+<p style="margin: 0">Outside of code, I play guitar, produce in REAPER and I'm working toward my own metalcore EP. I also fish Southern California piers (Long Beach, San Pedro, Santa Monica) with my girlfriend, and I cook what I catch.</p>
+<p style="margin: 0; color: {{t.muted}}">Every theme on this site except light is one of my favorite albums. Crack an egg below to try one.</p>
+</section>
+
+<section aria-label="Now playing and site theme" style="border: 1px solid {{t.line}}; background: {{t.panel}}; font-size: 0.8125rem; border-radius: 0.625rem; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 0.875rem; border-bottom: 1px solid {{t.line}}">
+<span aria-hidden="true" style="width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #FF5F57"></span>
+<span aria-hidden="true" style="width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #FEBC2E"></span>
+<span aria-hidden="true" style="width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #28C840"></span>
+<span style="flex: 1; text-align: center; color: {{t.muted}}; margin-right: 3.25rem">rodrigo — zsh</span>
+</div>
+<div style="padding: 0.875rem 1rem; display: flex; align-items: center; gap: 1rem">
+<div role="img" aria-label="Album cover placeholder" style="flex: none; width: 4.5rem; height: 4.5rem; border: 1px solid {{t.line}}; background: {{t.a1}}; display: flex; align-items: center; justify-content: center; font-size: 0.625rem; line-height: 1.3; text-align: center; color: {{t.onA1}}">cover<br>art</div>
+<div style="display: flex; flex-direction: column; gap: 0.125rem; min-width: 0">
+<div><span style="color: {{t.a1}}">rodrigo@site</span> <span style="color: {{t.a2}}">~ %</span> now-playing --week</div>
+<div>♪ {{t.album}} <a href="#" style="color: {{t.a1}}">listen ↗</a></div>
+</div>
+</div>
+<div style="padding: 0.75rem 1rem 0.875rem; display: flex; flex-direction: column; gap: 0.125rem; border-top: 1px dashed {{t.line}}">
+<div><span style="color: {{t.a1}}">rodrigo@site</span> <span style="color: {{t.a2}}">~ %</span> theme --list <span style="color: {{t.muted}}"># pick an egg</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="12">
+<button type="button" class="egg-btn" onClick="{{th.pick}}" aria-pressed="{{th.selected}}" aria-label="theme: {{th.label}}" style="display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2rem; padding: 0.1875rem 0.75rem 0.1875rem 0.5rem; cursor: pointer; border-radius: 999px; background: {{th.bgc}}; color: {{th.col}}; border: 1px solid {{th.bc}}; font-size: 0.75rem; font-weight: {{th.weight}}">
+<sc-if value="{{th.whole}}" hint-placeholder-val="{{ true }}"><svg width="20" height="25" viewBox="-3 -7 30 37" aria-hidden="true" class="egg-svg"><path d="M12 2 C18 2 22 13 22 19 C22 25 17.5 28 12 28 C6.5 28 2 25 2 19 C2 13 6 2 12 2 Z" fill="{{th.swatch}}" fill-opacity="0.18" stroke="{{th.swatch}}" stroke-width="2"></path></svg></sc-if>
+<sc-if value="{{th.cracked}}" hint-placeholder-val="{{ false }}"><svg width="20" height="25" viewBox="-3 -7 30 37" aria-hidden="true" class="egg-svg"><path d="M2.4 15 L6 12.5 L9 15.5 L12 12.5 L15 15.5 L18 12.5 L21.6 15 C21.9 16.4 22 17.8 22 19 C22 25 17.5 28 12 28 C6.5 28 2 25 2 19 C2 17.8 2.1 16.4 2.4 15 Z" fill="{{th.swatch}}" fill-opacity="0.18" stroke="{{th.swatch}}" stroke-width="2" stroke-linejoin="round"></path><circle cx="12" cy="17.5" r="3" fill="{{th.yolk}}" class="egg-yolk"></circle><path d="M2.4 15 C3.4 9 7 2 12 2 C17 2 20.6 9 21.6 15 L18 12.5 L15 15.5 L12 12.5 L9 15.5 L6 12.5 Z" fill="{{th.swatch}}" fill-opacity="0.18" stroke="{{th.swatch}}" stroke-width="2" stroke-linejoin="round" class="egg-top"></path></svg></sc-if>
+<span>{{th.label}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 0.625rem">
+<span><span style="color: {{t.a1}}">rodrigo@site</span> <span style="color: {{t.a2}}">~ %</span> theme --reset</span>
+<button type="button" onClick="{{reset}}" disabled="{{notPicked}}" style="min-height: 2rem; padding: 0; cursor: pointer; background: none; border: none; font-size: 0.8125rem; color: {{resetCol}}">[ reset to system ]</button>
+</div>
+<div style="color: {{t.muted}}"># {{themeNote}}</div>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid {{t.line}}; font-size: 0.8125rem; color: {{t.muted}}">
+<a href="#">email me</a>
+<span>© 2026 rodrigo · built with Next.js</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"system":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":1300}}'>
+const THEMES = {
+  'glass-beach': { label: 'glass beach', album: 'Glass Beach — the first glass beach album', bg: '#0B0B10', fg: '#F3EEE3', muted: '#9AA3B5', line: '#272B38', panel: '#12141C', a1: '#33D1C1', onA1: '#0B0B10', a2: '#F25560', a3: '#F07AB0' },
+  'light': { label: 'light', album: '[ this week\u2019s album, set by hand ]', bg: '#F7F7F4', fg: '#16161A', muted: '#5C6070', line: '#DEDED8', panel: '#EFEFEA', a1: '#0B766D', onA1: '#FFFFFF', a2: '#B8323D', a3: '#9A3A6E' },
+  'away-with-words': { label: 'away with words', album: 'Away With Words — taste blood', bg: '#FBF6F4', fg: '#141414', muted: '#5E5757', line: '#E6D5D8', panel: '#F6EAEC', a1: '#C2185B', onA1: '#FFFFFF', a2: '#141414', a3: '#A8465C' },
+  'spider-webs': { label: 'spider webs', album: 'Away With Words — spider webs', bg: '#F2DFDF', fg: '#1A1416', muted: '#634F53', line: '#DDBEC1', panel: '#EBD1D2', a1: '#A3242F', onA1: '#FFF6F6', a2: '#1A1416', a3: '#7E3A44' },
+  'collage': { label: 'collage', album: 'Away With Words — collage era', bg: '#ECEBE3', fg: '#1C1D1A', muted: '#5A5C55', line: '#D3D1C4', panel: '#E2E0D5', a1: '#A44E3D', onA1: '#FFF8F2', a2: '#4C5848', a3: '#7A6A5A' },
+  'casio-dad': { label: 'casio dad', album: 'Casio Dad — He’s not with us anymore', bg: '#3A2540', fg: '#F2E9DA', muted: '#CDBBCB', line: '#56395C', panel: '#442C4B', a1: '#F28C4E', onA1: '#2A1A2E', a2: '#9DCBEB', a3: '#C7C291' },
+  'angel': { label: 'angel', album: 'Angel You Are an Angel — it’s fine to dream', bg: '#100E1C', fg: '#ECE8F7', muted: '#9C95BA', line: '#2B2742', panel: '#17142A', a1: '#B6A7F2', onA1: '#100E1C', a2: '#DE90CE', a3: '#D2D2E4' },
+  'kse': { label: 'kse', album: 'Killswitch Engage — Alive or Just Breathing', bg: '#F3ECDD', fg: '#2B2218', muted: '#685A48', line: '#D9CCB2', panel: '#EBE0C9', a1: '#A8361C', onA1: '#FBF5EA', a2: '#5D5A2E', a3: '#8A6A12' },
+  'converge': { label: 'converge', album: 'Converge — Jane Doe', bg: '#16110E', fg: '#EFE6D8', muted: '#A69A8A', line: '#30261F', panel: '#1E1712', a1: '#E8592E', onA1: '#16110E', a2: '#D8B76E', a3: '#EFE6D8' },
+  'times-of-grace': { label: 'times of grace', album: 'Times of Grace — The Hymn of a Broken Man', bg: '#121413', fg: '#E6E8E6', muted: '#9DA2A0', line: '#2A2E2C', panel: '#1A1D1C', a1: '#D8DDDE', onA1: '#121413', a2: '#A9B6B2', a3: '#C5CBC9' },
+  'blackening': { label: 'the blackening', album: 'Machine Head — The Blackening', bg: '#070707', fg: '#E9E7E2', muted: '#9A9894', line: '#262626', panel: '#101010', a1: '#C9CBCD', onA1: '#070707', a2: '#E9E7E2', a3: '#9A9894' },
+  'horse-the-band': { label: 'horse the band', album: 'HORSE the Band — Desperate Living', bg: '#0C0B0B', fg: '#EFE7DA', muted: '#A39C93', line: '#2A2624', panel: '#151312', a1: '#E0503F', onA1: '#0C0B0B', a2: '#5B8BEA', a3: '#CDAE7E' }
+};
+function eggSound() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = eggSound.ctx || (eggSound.ctx = new AC());
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+    const len = Math.floor(ctx.sampleRate * 0.025);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const tick = ctx.createBufferSource(); tick.buffer = buf;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000;
+    const tg = ctx.createGain(); tg.gain.value = 0.03;
+    tick.connect(hp); hp.connect(tg); tg.connect(ctx.destination); tick.start(now);
+    const o = ctx.createOscillator(); o.type = 'sine';
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 18;
+    const lg = ctx.createGain(); lg.gain.value = 30; lfo.connect(lg); lg.connect(o.frequency);
+    const t0 = now + 0.04;
+    o.frequency.setValueAtTime(1700, t0);
+    o.frequency.exponentialRampToValueAtTime(2600, t0 + 0.06);
+    o.frequency.exponentialRampToValueAtTime(2250, t0 + 0.16);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.018, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); lfo.start(t0); o.stop(t0 + 0.2); lfo.stop(t0 + 0.2);
+  } catch (e) {}
+}
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: null }; }
+  renderVals() {
+    const sysMode = (this.props.system || 'dark') === 'light' ? 'light' : 'dark';
+    const sysKey = sysMode === 'light' ? 'light' : 'glass-beach';
+    const picked = this.state.picked;
+    const key = picked || sysKey;
+    const t = Object.assign({ name: key }, THEMES[key]);
+    const themes = Object.keys(THEMES).map((k) => {
+      const th = THEMES[k];
+      const sel = k === key;
+      return {
+        label: th.label,
+        selected: sel ? 'true' : 'false',
+        pick: () => { if (!sel) eggSound(); this.setState({ picked: k }); },
+        bgc: sel ? t.bg : 'transparent', col: sel ? t.fg : t.muted, bc: sel ? t.a1 : t.line, weight: sel ? '700' : '400', swatch: th.a1, yolk: th.a2, whole: !sel, cracked: sel
+      };
+    });
+    const themeNote = picked
+      ? 'saved: ' + t.label + ' (sticks until you reset)'
+      : 'following your system: ' + sysMode + ' → ' + t.label;
+    return { t, themes, themeNote, notPicked: !picked, resetCol: picked ? t.a1 : t.muted,
+      reset: () => this.setState({ picked: null }) };
+  }
+}
+</script>
+</body>
+</html>
