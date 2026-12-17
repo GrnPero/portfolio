@@ -58,6 +58,9 @@ export const SITE_URL = "https://rodrigoalvarezcobarruvias.com";
 /** The outbound links: profiles, email, the resume and the site's source. */
 export type LinkKey = "github" | "linkedin" | "email" | "resume" | "source";
 
+/** The links that have on-page text: everything but the site's source, which only llms.txt lists. */
+export type NavLinkKey = Exclude<LinkKey, "source">;
+
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
   name: string;
@@ -76,8 +79,8 @@ export type Content = {
     /** The link-preview image in `public/`: a 1200 × 630 screenshot of the hero in Glass Beach. */
     ogImage: { path: string; alt: string; width: number; height: number };
   };
-  /** The header's `~/rodrigo_` link: prefix in a1, cursor in a2. */
-  wordmark: { prefix: string; name: string; cursor: string };
+  /** The header's wordmark, a bold link home. */
+  wordmark: string;
   /** Letters drawn by the seven-segment name. */
   segmentName: string;
   status: string;
@@ -94,15 +97,14 @@ export type Content = {
   };
   links: Record<LinkKey, string>;
   /** Link text; external links end in ↗. */
-  linkLabels: Record<LinkKey, string>;
+  linkLabels: Record<NavLinkKey, string>;
   footer: {
-    /** The social links, in nav order. */
-    social: LinkKey[];
     /** Name after the © and the build year. */
     owner: string;
     builtWith: string;
   };
-  nav: { projects: string; about: string };
+  /** The header nav: the About page, then the outbound links in order. */
+  nav: { about: { label: string; href: string }; links: NavLinkKey[] };
   sectionLabels: Record<ProjectListKey, string>;
   /** The text for each status: the a1 badge on featured projects, a muted label elsewhere. */
   statusLabels: Record<ProjectStatus, string>;
@@ -227,7 +229,7 @@ export const content: Content = {
       alt: "Rodrigo Alvarez Cobarruvias's portfolio: the name in teal seven-segment digits above the intro, status and stack.",
     },
   },
-  wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
+  wordmark: "rodrigo",
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
   hero: {
@@ -255,16 +257,17 @@ export const content: Content = {
   linkLabels: {
     github: "github ↗",
     linkedin: "linkedin ↗",
-    email: "email",
+    email: "email me",
     resume: "resume ↗",
-    source: "source ↗",
   },
   footer: {
-    social: ["github", "linkedin", "email"],
     owner: "rodrigo",
     builtWith: "built with Next.js",
   },
-  nav: { projects: "projects", about: "about" },
+  nav: {
+    about: { label: "about", href: "/about" },
+    links: ["github", "linkedin", "resume"],
+  },
   llms: {
     stackHeading: "Stack",
     linksHeading: "Links",

@@ -1,3 +1,4 @@
+import Highlight from "@/components/Highlight";
 import SegmentName from "@/components/SegmentName";
 import { LIST_SEPARATOR, content } from "@/lib/content";
 import { HERO_SECTION } from "@/lib/sections";
@@ -16,7 +17,7 @@ export default function Hero() {
       <SegmentName />
       <p className="text-lead">
         {lead.before}
-        <mark className="glow">{lead.highlight}</mark>
+        <Highlight>{lead.highlight}</Highlight>
         {lead.after}
       </p>
       <p className="text-muted">{summary}</p>
