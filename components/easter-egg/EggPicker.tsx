@@ -1,14 +1,21 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
-import { crackEgg } from "@/components/easter-egg/crack";
+import {
+  forgetTheme,
+  getPrefersLight,
+  getSavedTheme,
+  getServerPrefersLight,
+  getServerSavedTheme,
+  saveTheme,
+  subscribeSaved,
+  subscribeScheme,
+} from "@/components/easter-egg/browser-state";
+import { crackEgg, resetTheme } from "@/components/easter-egg/crack";
 import EggIcon from "@/components/easter-egg/EggIcon";
 import { eggSound } from "@/components/easter-egg/sound";
-import {
-  readMuted,
-  writeMuted,
-  writeTheme,
-} from "@/components/easter-egg/storage";
+import { themeStatus } from "@/components/easter-egg/status";
+import { readMuted, writeMuted } from "@/components/easter-egg/storage";
 import { type Content, eggPickerCopy as copy } from "@/lib/content";
 import {
   DEFAULT_THEME,
@@ -65,7 +72,7 @@ function applyTheme(key: ThemeKey) {
 }
 
 /**
- * The hidden egg theme picker: the terminal's theme line with its toggle, then the egg list once opened.
+ * The hidden egg theme picker: the terminal's theme line with its toggle, then the egg list, reset button and status once opened.
  *
  * Client-only: it renders an empty line until mounted, so no theme label reaches the static HTML.
  *
@@ -78,6 +85,19 @@ export default function EggPicker({
   prompt: Pick<Content["nowPlaying"]["prompt"], "user" | "path">;
 }) {
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
+
+  const saved = useSyncExternalStore(
+    subscribeSaved,
+    getSavedTheme,
+    getServerSavedTheme,
+  );
+
+  const prefersLight = useSyncExternalStore(
+    subscribeScheme,
+    getPrefersLight,
+    getServerPrefersLight,
+  );
+
   const [open, setOpen] = useState(false);
   // Read once; storage is only touched after a click opens the list, never on the server.
   const [muted, setMuted] = useState<boolean | null>(null);
@@ -90,6 +110,11 @@ export default function EggPicker({
     if (muted === null) setMuted(readMuted());
 
     setOpen(!open);
+  }
+
+  /** Goes back to the system setting: forgets the saved theme and shows the OS's. */
+  function reset() {
+    resetTheme(prefersLight, { clear: forgetTheme, apply: applyTheme });
   }
 
   /** Flips the squeak on or off and saves it. */
@@ -105,7 +130,7 @@ export default function EggPicker({
     <>
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="text-muted">
-          {copy.themeLine} {theme}
+          {copy.themeLine} {THEMES[theme].label}
         </span>
         <button
           type="button"
@@ -153,8 +178,9 @@ export default function EggPicker({
                     onClick={() =>
                       crackEgg(theme, key, {
                         muted: isMuted,
+                        isSaved: saved !== null,
                         apply: applyTheme,
-                        save: writeTheme,
+                        save: saveTheme,
                         play: eggSound,
                       })
                     }
@@ -175,6 +201,24 @@ export default function EggPicker({
               );
             })}
           </ul>
+          <p className="mt-2.5 flex flex-wrap items-center gap-x-3">
+            <span>
+              <span className="text-a1">{prompt.user}</span>{" "}
+              <span className="text-a2">{prompt.path}</span> {copy.resetCommand}
+            </span>
+            <button
+              type="button"
+              disabled={saved === null}
+              onClick={reset}
+              // A 44px hit area for touch without changing the line's height.
+              className="-my-2.75 py-2.75 text-a1 enabled:cursor-pointer disabled:text-muted"
+            >
+              {copy.reset}
+            </button>
+          </p>
+          <p aria-live="polite" className="text-muted">
+            {themeStatus(saved, prefersLight, copy)}
+          </p>
         </div>
       )}
     </>

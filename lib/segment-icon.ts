@@ -1,4 +1,3 @@
-import { content } from "@/lib/content";
 import {
   CELL,
   SEGMENT_BOXES,
@@ -8,8 +7,8 @@ import {
   litSegments,
 } from "@/lib/segments";
 
-/** The favicon's letter: the first glyph of the seven-segment name. */
-export const ICON_GLYPH = content.segmentName[0];
+/** The favicon's letter, drawn as a seven-segment glyph. */
+export const ICON_GLYPH = "r";
 
 /** Share of the icon's height the glyph cell fills, leaving room for the glow and the skew. */
 export const ICON_FILL = 0.84;

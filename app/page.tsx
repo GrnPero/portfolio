@@ -1,54 +1,51 @@
-import FeaturedProjects from "@/components/FeaturedProjects";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
-import NowPlaying from "@/components/NowPlaying";
-import ProjectList from "@/components/ProjectList";
+import PageShell from "@/components/PageShell";
+import ProjectSection from "@/components/ProjectSection";
 import { content } from "@/lib/content";
+import { pageMetadata } from "@/lib/page-metadata";
+import { validateProjects } from "@/lib/projects";
 import {
-  ABOUT_SECTION,
   PROJECT_SECTIONS,
   isProjectSection,
   visibleSections,
 } from "@/lib/sections";
 
+/** The home page's path; its canonical and Open Graph URLs resolve it against the layout's `metadataBase`. */
+const HOME_PATH = "/";
+
+/** Home's title, description, canonical URL and link-preview tags. */
+export const metadata: Metadata = pageMetadata({
+  path: HOME_PATH,
+  title: content.meta.title,
+  description: content.meta.description,
+});
+
+// Validated at build time: a project that breaks the data rules fails `npm run build`.
+validateProjects(content);
+
 /**
- * Home page: header, every visible section from `lib/content.ts` and footer, all in the static HTML.
+ * Home page: the hero, then every visible project section from `lib/content.ts`, all in the static HTML.
  *
- * @returns The page; project sections with no entries and their nav link are left out.
+ * @returns The page; project sections with no entries are left out.
  */
 export default function Home() {
   return (
-    <div className="px-6 pt-14 pb-18">
-      <div className="mx-auto flex max-w-page flex-col gap-16">
-        <Header />
-        <main className="flex flex-col gap-16">
-          {visibleSections(content).map((id) => {
-            if (isProjectSection(id)) {
-              const key = PROJECT_SECTIONS[id];
+    <PageShell>
+      {visibleSections(content).map((id) => {
+        if (!isProjectSection(id)) return <Hero key={id} />;
 
-              if (key !== "featured")
-                return (
-                  <ProjectList
-                    key={id}
-                    id={id}
-                    listKey={key}
-                    projects={content[key]}
-                  />
-                );
+        const key = PROJECT_SECTIONS[id];
 
-              return (
-                <FeaturedProjects key={id} id={id} projects={content[key]} />
-              );
-            }
-
-            if (id === ABOUT_SECTION) return <Hero key={id} />;
-
-            return <NowPlaying key={id} />;
-          })}
-        </main>
-        <Footer />
-      </div>
-    </div>
+        return (
+          <ProjectSection
+            key={id}
+            id={id}
+            listKey={key}
+            projects={content[key]}
+          />
+        );
+      })}
+    </PageShell>
   );
 }

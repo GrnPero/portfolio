@@ -3,7 +3,9 @@ import NowPlayingAlbum from "@/components/NowPlayingAlbum";
 import { NOW_PLAYING_URL, content } from "@/lib/content";
 import { requireNowPlaying } from "@/lib/now-playing";
 import fallbackJson from "@/lib/now-playing.json";
-import { NOW_PLAYING_SECTION } from "@/lib/sections";
+
+/** The terminal section's anchor id. */
+const NOW_PLAYING_SECTION = "now-playing";
 
 /** macOS window buttons: close, minimise, zoom. Fixed colours, the same in every theme. */
 export const WINDOW_DOTS = ["#FF5F57", "#FEBC2E", "#28C840"] as const;

@@ -1,27 +1,29 @@
-/** One project card, shared by Featured, Coming soon and Archive. */
+/** One project card, shared by Featured, Past work and Coming soon. */
 export type Project = {
   /** Tab id and anchor. */
   slug: string;
   name: string;
-  /** Tab subtitle, such as "job search · tooling". */
+  /** Tab subtitle, such as "Healthcare · AI"; required on featured projects. */
   category?: string;
   /** The one-line description. */
   hook: string;
   /** Featured only, at most 3. */
   bullets?: string[];
-  /** Official names, such as "Next.js" and "PostgreSQL". */
+  /** Main technologies only (1–5), official names such as "Next.js" and "PostgreSQL". */
   stack: string[];
-  /** Featured only. */
+  /** Public repo link; unset means private (featured shows "code on request", past work shows no link). */
   repo?: string;
-  /** Featured only: the 16:9 slot. `src` is an image path, or a YouTube video id for a demo. */
+  /** Optional 16:9 slot; without it the card has no media panel. `src` is an image path, or a YouTube video id for a demo. */
   media?: { kind: "image" | "youtube"; src: string; alt: string };
-  status: "building" | "shipped" | "soon" | "archived";
+  status: ProjectStatus;
 };
 
-/** A project in the Featured tabs: it needs a screenshot or demo video, so its panel never shows an empty slot. */
-export type FeaturedProject = Project & {
-  media: NonNullable<Project["media"]>;
-};
+/** Where a project stands; `statusLabels` holds the text shown for each. */
+export type ProjectStatus =
+  "shipped" | "building" | "soon" | "offline" | "retired";
+
+/** A project in the Featured tabs: it needs a category for its tab. */
+export type FeaturedProject = Project & { category: string };
 
 /** The album shown in the now-playing terminal; `lib/now-playing.json` and the gist follow this shape. */
 export type NowPlaying = {
@@ -34,9 +36,9 @@ export type NowPlaying = {
 };
 
 /** The content keys that hold a project list; an empty list hides its section. */
-export type ProjectListKey = "featured" | "comingSoon" | "archive";
+export type ProjectListKey = "featured" | "past" | "comingSoon";
 
-/** The plain project lists: one row per project with a status tag, no tabs. */
+/** The lists besides Featured: tabs without bullets, and a muted status label. */
 export type ListSectionKey = Exclude<ProjectListKey, "featured">;
 
 /** Joins stack names and other short inline lists, as in "Laravel · React". */
@@ -53,8 +55,26 @@ export const NOW_PLAYING_URL =
 /** The site's canonical origin; metadata, JSON-LD and llms.txt resolve their URLs against it. */
 export const SITE_URL = "https://rodrigoalvarezcobarruvias.com";
 
-/** The outbound links: profiles, email and the site's source. */
-export type LinkKey = "github" | "linkedin" | "email" | "source";
+/** One piece of the hero lead: plain text, or words that get the glow (tech names and the experience facts). */
+export type LeadPart = string | { tech: string };
+
+/**
+ * Flattens a lead into plain text, for llms.txt and other places the glow doesn't apply.
+ *
+ * @param lead - The lead's parts.
+ * @returns The lead as one string.
+ */
+export function leadText(lead: LeadPart[]): string {
+  return lead
+    .map((part) => (typeof part === "string" ? part : part.tech))
+    .join("");
+}
+
+/** The outbound links: profiles, email, the resume and the site's source. */
+export type LinkKey = "github" | "linkedin" | "email" | "resume" | "source";
+
+/** The links that have on-page text: everything but the site's source, which only llms.txt lists. */
+export type NavLinkKey = Exclude<LinkKey, "source">;
 
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
@@ -74,42 +94,37 @@ export type Content = {
     /** The link-preview image in `public/`: a 1200 × 630 screenshot of the hero in Glass Beach. */
     ogImage: { path: string; alt: string; width: number; height: number };
   };
-  /** The header's `~/rodrigo_` link: prefix in a1, cursor in a2. */
+  /** The header's `~/rodrigo_` link home: prefix in a1, cursor in a2. */
   wordmark: { prefix: string; name: string; cursor: string };
-  /** Letters drawn by the seven-segment name. */
-  segmentName: string;
   status: string;
   /** The hero copy under the name. */
   hero: {
-    /** The intro paragraph; `highlight` gets the a1 glow. */
-    lead: { before: string; highlight: string; after: string };
-    /** The muted line under the lead. */
+    /** The intro paragraph; each `{ tech }` part gets the bold glow. */
+    lead: LeadPart[];
+    /** The muted line under the lead, before the About link. */
     summary: string;
-    /** Core stack shown in the meta row. */
+    /** The link that ends the muted line. */
+    aboutLink: { label: string; href: string };
+    /** The core stack list's accessible name. */
+    stackLabel: string;
+    /** Core stack: each item glows, and the lead's tech names come from it. */
     stack: string[];
-    /** Prefixes for the meta row's status and stack. */
-    labels: { status: string; stack: string };
   };
   links: Record<LinkKey, string>;
   /** Link text; external links end in ↗. */
-  linkLabels: Record<LinkKey, string>;
+  linkLabels: Record<NavLinkKey, string>;
   footer: {
-    /** The social links, in nav order. */
-    social: LinkKey[];
     /** Name after the © and the build year. */
     owner: string;
     builtWith: string;
   };
-  nav: { projects: string; about: string };
+  /** The header nav: the About page, then the outbound links in order. */
+  nav: { about: { label: string; href: string }; links: NavLinkKey[] };
   sectionLabels: Record<ProjectListKey, string>;
-  /** The tag at the end of each row in a plain project list. */
-  listTags: Record<ListSectionKey, string>;
-  /** Prefix for a project's stack line. */
-  stackLabel: string;
-  /** Shown in a featured panel's meta row in place of the repo link when the repo is private. */
+  /** The text for each status: the a1 badge on featured projects, a muted label elsewhere. */
+  statusLabels: Record<ProjectStatus, string>;
+  /** Shown in a featured panel in place of the repo link when the repo is private. */
   repoOnRequest: string;
-  /** The solid tag beside a featured project's title; a status with no entry gets no tag. */
-  featuredTags: Partial<Record<Project["status"], string>>;
   /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
   tabNav: { next: string; back: string; arrow: string };
   /** The now-playing terminal's chrome; the album itself comes from `lib/now-playing.json` or the gist. */
@@ -129,13 +144,36 @@ export type Content = {
   /** Headings and link names for `/llms.txt`, the plain-text summary for AI tools. */
   llms: {
     stackHeading: string;
+    /** Heading for the About copy. */
+    aboutHeading: string;
     linksHeading: string;
+    /** Link name for the About page. */
+    aboutName: string;
     /** Prefix for a featured project's demo link. */
     demoLabel: string;
+    /** Prefix for a project's stack line. */
+    stackLabel: string;
+    /** Prefix for the open-to-work status line. */
+    statusLabel: string;
     /** The site's own link. */
     site: string;
     /** Plain link names: the page's labels carry ↗, which reads as noise in Markdown. */
     linkNames: Record<LinkKey, string>;
+  };
+  /** The About page: its metadata and copy. */
+  about: {
+    /** The page's `<h1>`. */
+    heading: string;
+    /** The `<title>` and Open Graph title. */
+    title: string;
+    /** The meta and Open Graph description. */
+    description: string;
+    /** The first paragraph, set at lead size. */
+    lead: string;
+    /** The paragraphs after it. */
+    body: string[];
+    /** The closing paragraph, muted; it points at the egg picker. */
+    note: string;
   };
   featured: FeaturedProject[];
 } & Record<ListSectionKey, Project[]>;
@@ -144,12 +182,12 @@ export type Content = {
 const intakeDesk: FeaturedProject = {
   slug: "intake-desk",
   name: "Intake Desk",
-  category: "healthcare · AI",
-  hook: "Messy patient intake forms become reviewed, structured data, with AI extraction, human review and automated accuracy tests. All data is synthetic, and the app follows HIPAA-style practices.",
+  category: "Healthcare · AI",
+  hook: "Turns messy patient intake forms into reviewed, structured data with AI extraction, human review and automated accuracy tests. Synthetic data, HIPAA-style practices.",
   bullets: [
-    "Signed partner webhooks; identifiers are stripped before any model call, and every call is logged with its cost and latency.",
-    "Uncertain or urgent extractions go to a reviewer, who sees the evidence and saves corrections as a diff.",
-    "An eval gate in CI fails any PR that drops field accuracy or misses an urgent case.",
+    "Signed partner webhooks; identifiers stripped before any model call, with cost and latency logged per call",
+    "Uncertain or urgent extractions go to a reviewer, who sees the evidence and saves corrections as a diff",
+    "A CI eval gate fails any PR that lowers field accuracy or misses an urgent case",
   ],
   stack: ["Laravel", "React", "PostgreSQL", "Redis", "Claude API"],
   media: {
@@ -160,71 +198,22 @@ const intakeDesk: FeaturedProject = {
   status: "shipped",
 };
 
-/** Halibut, the job search helper being built now. */
-const halibut: Project = {
-  slug: "halibut",
-  name: "Halibut",
-  hook: "Personal job search helper: JSearch, Larajobs and Gmail alerts in one feed, matched against the resume.",
-  stack: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "PostgreSQL",
-    "pgvector",
-    "Prisma",
-    "Better Auth",
-    "Zod",
-    "Claude API",
-    "OpenAI API",
-    "Vitest",
-  ],
-  status: "soon",
-};
-
 /** MyAdventureLog, the first mobile app. */
 const myAdventureLog: Project = {
   slug: "myadventurelog",
   name: "MyAdventureLog",
-  hook: "First mobile app, shipped to Google Play, since retired.",
-  stack: [
-    "Java",
-    "Android",
-    "Google Maps SDK",
-    "Retrofit",
-    "Laravel",
-    "PHP",
-    "MySQL",
-    "Laravel Sanctum",
-    "Pusher",
-    "Swagger",
-    "PHPUnit",
-    "Docker",
-    "Nginx",
-    "Gatsby",
-    "React",
-    "TypeScript",
-  ],
-  status: "archived",
+  hook: "My first mobile app. Shipped to Google Play, since retired.",
+  stack: ["Java", "Android", "Laravel", "MySQL"],
+  status: "retired",
 };
 
 /** VentSpace, the AI venting app, now offline. */
 const ventSpace: Project = {
   slug: "ventspace",
   name: "VentSpace",
-  hook: "A place to vent: write what's on your mind and get one kind AI reply back. The vent is never stored. Since taken offline.",
-  stack: [
-    "React",
-    "TypeScript",
-    "Vite",
-    "Material UI",
-    "Firebase Cloud Functions",
-    "Cloud Firestore",
-    "OpenAI API",
-    "Jest",
-  ],
-  status: "archived",
+  hook: "Write what's on your mind and get one AI reply. Vents are never stored.",
+  stack: ["React", "TypeScript", "Firebase", "OpenAI API"],
+  status: "offline",
 };
 
 /** The egg theme picker's terminal copy. */
@@ -243,6 +232,20 @@ export type EggPickerCopy = {
   ariaLabelPrefix: string;
   /** The squeak's on/off toggle beside the list command. */
   mute: string;
+  /** The command the reset button "runs". */
+  resetCommand: string;
+  /** The reset button; disabled when nothing is saved. */
+  reset: string;
+  /** Starts the status comment while nothing is saved, before the OS scheme. */
+  followingSystem: string;
+  /** Between the OS scheme and the theme it maps to. */
+  arrow: string;
+  /** How each OS colour scheme reads in the status comment. */
+  schemeLabels: { dark: string; light: string };
+  /** Starts the status comment when a theme is saved, before its label. */
+  saved: string;
+  /** Ends the status comment when a theme is saved. */
+  savedNote: string;
 };
 
 /**
@@ -257,6 +260,13 @@ export const eggPickerCopy: EggPickerCopy = {
   listNote: "# pick an egg",
   ariaLabelPrefix: "theme: ",
   mute: "--mute",
+  resetCommand: "theme --reset",
+  reset: "[ reset to system ]",
+  followingSystem: "# following your system:",
+  arrow: "→",
+  schemeLabels: { dark: "dark", light: "light" },
+  saved: "# saved:",
+  savedNote: "(sticks until you reset)",
 };
 
 /** All copy and data for the site, read at build time and baked into the static HTML. */
@@ -273,66 +283,102 @@ export const content: Content = {
       path: "/og.png",
       width: 1200,
       height: 630,
-      alt: "Rodrigo Alvarez Cobarruvias's portfolio: the name in teal seven-segment digits above the intro, status and stack.",
+      alt: "Rodrigo Alvarez Cobarruvias's portfolio: his name in large bold type above the intro, with Laravel, React and TypeScript glowing, his open-to-work status and his core stack.",
     },
   },
   wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
-  segmentName: "rOdrIGO",
   status: "open to full-time roles",
   hero: {
-    lead: {
-      before:
-        "Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and ",
-      highlight: "I've been shipping ever since",
-      after: ".",
-    },
+    lead: [
+      "A full-stack engineer building with ",
+      { tech: "Laravel" },
+      ", ",
+      { tech: "React" },
+      " and ",
+      { tech: "TypeScript" },
+      ". I build APIs, webhooks, web apps and React Native mobile apps, with ",
+      { tech: "~3 years" },
+      " across ",
+      { tech: "mortgage lending" },
+      ", ",
+      { tech: "healthcare" },
+      " and ",
+      { tech: "real estate" },
+      ".",
+    ],
     summary:
-      "~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate.",
-    stack: ["Laravel", "React", "TypeScript", "PostgreSQL"],
-    labels: { status: "status:", stack: "stack:" },
+      "I learned Laravel reading the docs on my breaks at a UPS warehouse, and I've been shipping ever since.",
+    aboutLink: { label: "more about me →", href: "/about" },
+    stackLabel: "Core stack",
+    stack: ["Laravel", "React", "React Native", "TypeScript", "PostgreSQL"],
+  },
+  about: {
+    heading: "About",
+    title: "About — Rodrigo Alvarez Cobarruvias",
+    description:
+      "Rodrigo Alvarez Cobarruvias studied Computer Systems at CSUSB, learned Laravel at a UPS warehouse and has spent about 3 years building full-stack apps.",
+    lead: "I studied Computer Systems at CSUSB and got into Laravel in 2020 through side projects. I was working at a UPS warehouse at the time, and I learned it by reading the docs during downtime. That turned into my first job as a backend API developer.",
+    body: [
+      "Since then I've spent ~3 years building full-stack Laravel apps: APIs, webhooks, React and Livewire front ends, and a React Native app for surgical staff that ran on kiosk tablets. Along the way I got a little obsessed with ports and migrations.",
+      "I love building, reading documentation and trying new things. I'm a Laravel fanboy at heart. Back in 2021, before my first dev job, I sent a PR to the Laravel docs. Taylor Otwell closed it with \"I'm not sure all this context is necessary.\" Fair. I'm framing it.",
+      "Outside of code, I play guitar, produce in REAPER and I'm working toward my own metalcore EP. I also fish Southern California piers (Long Beach, San Pedro, Santa Monica) with my girlfriend, and I cook what I catch.",
+    ],
+    note: "Every theme on this site except light is one of my favorite albums. Crack an egg below to try one.",
   },
   featured: [intakeDesk],
-  comingSoon: [halibut],
-  archive: [ventSpace, myAdventureLog],
+  past: [ventSpace, myAdventureLog],
+  comingSoon: [],
   links: {
     github: "https://github.com/GrnPero",
     linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
     email: "mailto:r.alvarezcobarruvias@gmail.com",
+    resume: "/resume.pdf",
     source: "https://github.com/GrnPero/portfolio",
   },
   linkLabels: {
     github: "github ↗",
     linkedin: "linkedin ↗",
-    email: "email",
-    source: "source ↗",
+    email: "email me",
+    resume: "resume ↗",
   },
   footer: {
-    social: ["github", "linkedin", "email"],
     owner: "rodrigo",
     builtWith: "built with Next.js",
   },
-  nav: { projects: "projects", about: "about" },
+  nav: {
+    about: { label: "about", href: "/about" },
+    links: ["github", "linkedin", "resume"],
+  },
   llms: {
     stackHeading: "Stack",
+    aboutHeading: "About",
     linksHeading: "Links",
+    aboutName: "About",
     demoLabel: "demo:",
+    stackLabel: "stack:",
+    statusLabel: "status:",
     site: "Website",
     linkNames: {
       github: "GitHub",
       linkedin: "LinkedIn",
       email: "Email",
+      resume: "Resume",
       source: "Site source",
     },
   },
   sectionLabels: {
     featured: "Featured projects",
+    past: "Past work",
     comingSoon: "Coming soon",
-    archive: "Archive",
   },
-  listTags: { comingSoon: "[soon]", archive: "[archived]" },
-  stackLabel: "stack:",
-  repoOnRequest: "code shared on request",
-  featuredTags: { building: "building", shipped: "shipped" },
+  statusLabels: {
+    shipped: "shipped",
+    building: "building",
+    soon: "soon",
+    offline: "offline",
+    retired: "retired",
+  },
+  repoOnRequest: "code on request",
   tabNav: { next: "next:", back: "← back:", arrow: "→" },
   nowPlaying: {
     label: "On repeat this week",

@@ -10,8 +10,8 @@ import {
 import type { Content, Project } from "@/lib/content";
 import { nextTabIndex } from "@/lib/tabs";
 
-/** What a tab shows: the project's slug, terminal-style, and its category under it. */
-export type ProjectTab = Pick<Project, "slug" | "category">;
+/** What a tab shows: the project's name, and its category under it when it has one. */
+export type ProjectTab = Pick<Project, "slug" | "name" | "category">;
 
 /** The tab's look per state: the selected one sits on the panel colour with an a1 top edge (3:1 for WCAG 1.4.11), joined to the line below. */
 const TAB_TONE = {
@@ -70,7 +70,7 @@ export default function ProjectTabs({
         aria-labelledby={labelId}
         className="flex flex-wrap items-end gap-1 border-b border-line"
       >
-        {tabs.map(({ slug, category }, i) => {
+        {tabs.map(({ slug, name, category }, i) => {
           const isSelected = i === selected;
 
           return (
@@ -89,7 +89,7 @@ export default function ProjectTabs({
               onKeyDown={onKeyDown}
               className={`flex min-h-11 cursor-pointer flex-col items-start rounded-t-lg border border-t-2 border-b-0 px-3.5 py-2 text-left text-meta leading-snug ${isSelected ? TAB_TONE.selected : TAB_TONE.idle}`}
             >
-              <span className="font-bold">{slug}</span>
+              <span className="font-bold">{name}</span>
               {category && (
                 <span className="text-tab-meta text-a1">{category}</span>
               )}
@@ -102,7 +102,7 @@ export default function ProjectTabs({
         const isActive = i === selected;
         const isLast = i === tabs.length - 1;
         const target = isLast ? 0 : i + 1;
-        const targetSlug = tabs[target].slug;
+        const targetName = tabs[target].name;
 
         return (
           <div
@@ -123,8 +123,8 @@ export default function ProjectTabs({
                 className="min-h-11 cursor-pointer self-end px-1 text-meta text-a1 hover:underline hover:underline-offset-3"
               >
                 {isLast
-                  ? `${nav.back} ${targetSlug}`
-                  : `${nav.next} ${targetSlug} ${nav.arrow}`}
+                  ? `${nav.back} ${targetName}`
+                  : `${nav.next} ${targetName} ${nav.arrow}`}
               </button>
             )}
           </div>

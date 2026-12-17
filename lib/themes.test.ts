@@ -5,10 +5,10 @@ import {
   MIN_UI_CONTRAST,
   contrastRatio,
 } from "@/lib/contrast";
-import { SEGMENT_LIGHT, segmentVars } from "@/lib/segments";
 import {
   DEFAULT_THEME,
   GLOW,
+  SYSTEM_THEMES,
   THEME_KEY_PATTERN,
   THEME_KEYS,
   THEMES,
@@ -16,6 +16,7 @@ import {
   glowVars,
   isLightTheme,
   isThemeKey,
+  systemTheme,
   tokenVar,
 } from "@/lib/themes";
 
@@ -56,19 +57,27 @@ function upper(vars: Record<string, string>) {
 function expectedVars(key: (typeof THEME_KEYS)[number]) {
   return {
     ...Object.fromEntries(TOKENS.map((t) => [tokenVar(t), THEMES[key][t]])),
-    ...(isLightTheme(key)
-      ? {
-          ...upper(glowVars(GLOW.light)),
-          ...upper(segmentVars(SEGMENT_LIGHT.light)),
-        }
-      : {}),
+    ...(isLightTheme(key) ? upper(glowVars(GLOW.light)) : {}),
   };
 }
 
 describe("THEMES", () => {
-  it("has the 11 album themes", () => {
-    expect(THEME_KEYS).toHaveLength(11);
+  it("has the 11 album themes and Light", () => {
+    expect(THEME_KEYS).toHaveLength(12);
     expect(THEME_KEYS).toEqual(Object.keys(THEMES));
+    expect(THEME_KEYS).toContain("light");
+  });
+
+  it("labels the Light theme `light`, with no album", () => {
+    expect(THEMES.light.label).toBe("light");
+    expect("album" in THEMES.light).toBe(false);
+  });
+
+  it("maps the OS dark and light settings to real themes", () => {
+    expect(SYSTEM_THEMES.dark).toBe(DEFAULT_THEME);
+    expect(THEME_KEYS).toContain(SYSTEM_THEMES.light);
+    expect(isLightTheme(SYSTEM_THEMES.light)).toBe(true);
+    expect(isLightTheme(SYSTEM_THEMES.dark)).toBe(false);
   });
 
   it("uses a real theme as the default", () => {
@@ -83,9 +92,12 @@ describe("THEMES", () => {
     }
   });
 
-  it.each(THEME_KEYS)("%s has a label and an album", (key) => {
+  it.each(THEME_KEYS)("%s has a label", (key) => {
     expect(THEMES[key].label).not.toBe("");
-    expect(THEMES[key].album).not.toBe("");
+  });
+
+  it.each(THEME_KEYS.filter((k) => k !== "light"))("%s has an album", (key) => {
+    expect(THEMES[key as Exclude<typeof key, "light">].album).not.toBe("");
   });
 
   it.each(THEME_KEYS)("%s passes the head script's shape check", (key) => {
@@ -149,12 +161,13 @@ describe("contrast", () => {
 });
 
 describe("isLightTheme", () => {
-  it("marks the four pale-background themes as light", () => {
+  it("marks the five pale-background themes as light", () => {
     expect(THEME_KEYS.filter(isLightTheme)).toEqual([
       "away-with-words",
       "spider-webs",
       "collage",
       "kse",
+      "light",
     ]);
   });
 
@@ -168,8 +181,13 @@ describe("glowVars", () => {
     expect(glowVars(GLOW.dark)).toEqual({
       "--glow-near": `${GLOW.dark.near}%`,
       "--glow-far": `${GLOW.dark.far}%`,
-      "--glow-far-blur": `${GLOW.dark.farBlur}px`,
+      "--glow-far-blur": `${GLOW.dark.farBlur}rem`,
     });
+  });
+
+  it("sizes the far blur in rem, per the spec", () => {
+    expect(GLOW.dark.farBlur).toBe(1);
+    expect(GLOW.light.farBlur).toBe(0.875);
   });
 
   it("is softer on light themes", () => {
@@ -192,7 +210,6 @@ describe("globals.css", () => {
     expect(css["@theme static"]).toEqual({
       ...expectedVars(DEFAULT_THEME),
       ...upper(glowVars(GLOW.dark)),
-      ...upper(segmentVars(SEGMENT_LIGHT.dark)),
     });
   });
 
@@ -207,6 +224,13 @@ describe("globals.css", () => {
     const keys = Object.keys(css).filter((k) => k !== "@theme static");
 
     expect(keys.every(isThemeKey)).toBe(true);
+  });
+});
+
+describe("systemTheme", () => {
+  it("maps a light OS to Light and a dark OS to the default", () => {
+    expect(systemTheme(true)).toBe(SYSTEM_THEMES.light);
+    expect(systemTheme(false)).toBe(SYSTEM_THEMES.dark);
   });
 });
 

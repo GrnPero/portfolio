@@ -6,14 +6,14 @@ import {
   iconScale,
   rgba,
 } from "@/lib/segment-icon";
-import { SEGMENT_LIGHT, SEGMENT_RADIUS, SKEW_DEG } from "@/lib/segments";
+import { ICON_LIGHT, SEGMENT_RADIUS, SKEW_DEG } from "@/lib/segments";
 import { DEFAULT_THEME, THEMES } from "@/lib/themes";
 
-/** The lit bars' glow blur at full size, as in `.seg-on` in `globals.css`. */
+/** The lit bars' glow blur at full size, in mockup px. */
 const GLOW_BLUR = 10;
 
 /**
- * The site icon: the seven-segment name's first glyph in Glass Beach, lit bars glowing and the rest ghosted.
+ * The site icon: a seven-segment `r` in Glass Beach, lit bars glowing and the rest ghosted.
  * Rendered to PNG by `ImageResponse`, so it uses inline styles only.
  *
  * @param props - `size` is the icon's width and height; `rounded` rounds the background (off for the Apple icon).
@@ -27,7 +27,7 @@ export default function SegmentIcon({
   rounded: boolean;
 }) {
   const { bg, a1 } = THEMES[DEFAULT_THEME];
-  const { glow, ghost } = SEGMENT_LIGHT.dark;
+  const { glow, ghost } = ICON_LIGHT;
   const scale = iconScale(size);
 
   return (

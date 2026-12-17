@@ -18,12 +18,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # Portfolio
 
-Rodrigo Alvarez Cobarruvias's personal portfolio at rodrigoalvarezcobarruvias.com: a single-page, monospace-minimalist static site. The repo is public, and its history is part of the portfolio.
+Rodrigo Alvarez Cobarruvias's personal portfolio at rodrigoalvarezcobarruvias.com: a two-page (Home and `/about`), monospace-minimalist static site. The repo is public, and its history is part of the portfolio.
 
 ## Read first
 
 - [`docs/design.md`](docs/design.md): the design doc. It is the source of truth for structure, content, themes and behavior, and its repo tree is the layout to follow.
-- [`docs/mockup/Main.dc.html`](docs/mockup/Main.dc.html): the approved mockup's source. Port exact values from it (theme palettes, seven-segment geometry and letter map, egg SVG paths, keyframes, `eggSound()`). It is a reference, not code to ship: its markup format is specific to the design tool.
+- [`docs/PORTFOLIO-REFACTOR.md`](docs/PORTFOLIO-REFACTOR.md): the v2 spec for Home, `/about` and the system light/dark default. Where it and `design.md` differ, the spec wins until sc-485 lands.
+- [`docs/mockup/Main.dc.html`](docs/mockup/Main.dc.html) (Home) and [`docs/mockup/About.dc.html`](docs/mockup/About.dc.html) (About): the approved mockups' source. Port exact values from them (theme palettes, egg SVG paths, keyframes, `eggSound()`; the seven-segment geometry now only drives the favicon). They are references, not code to ship: their markup format is specific to the design tool.
 
 **Items tagged with a story, like "(sc-230)", don't exist yet.** That story builds them. Until it lands, don't run, import or create them. The story that builds an item removes its tag in the same PR.
 
@@ -46,11 +47,11 @@ npm test                      # Vitest
 
 ## Rules
 
-- **Monospace minimalism.** JetBrains Mono everywhere. The seven-segment name is the only showpiece.
-- **Components stay flat in `components/`**, one file per section. The only feature folder is `components/easter-egg/`, because it has its own client logic, sound and storage. Feature folders like Halibut's `src/features/` are for apps, not a one-page site.
+- **Monospace minimalism.** JetBrains Mono everywhere. No showpiece decoration: the stack and projects lead.
+- **Components stay flat in `components/`**, one file per section. The only feature folder is `components/easter-egg/`, because it has its own client logic, sound and storage. Feature folders like Halibut's `src/features/` are for apps, not a two-page site.
 - **All copy and data live in `lib/content.ts`.** A section with no data doesn't render, and its nav link is dropped.
-- **Everything recruiters need is in the static HTML.** Nothing important loads after mount. Personality (egg theme picker, squeak, theme persistence) is client-only and appears only after a click. The egg picker's theme labels and album list never appear in the static HTML; the now-playing album is content and is exempt.
-- **Theme tokens are CSS variables on `<html data-theme="…">`.** Glass Beach is the default and is what the server HTML ships. The saved theme is applied before first paint.
+- **Everything recruiters need is in the static HTML.** Nothing important loads after mount. Personality (egg theme picker, squeak, theme persistence) is client-only, lives on `/about` and appears only after a click. The egg picker's theme labels and album list never appear in the static HTML (Home or About); the now-playing album is content and is exempt.
+- **Theme tokens are CSS variables on `<html data-theme="…">`.** There are 12 themes, including Light. Glass Beach is the default and is what the server HTML ships; the head script swaps to Light when the OS is light and nothing is saved. A saved theme wins, and is applied before first paint.
 - **No magic numbers or strings.** Palettes go in `lib/themes.ts`, copy in `lib/content.ts`, and sizes and timings in named constants or CSS variables. Tests import the same constants instead of repeating literals.
 - **Accessibility:** real `<button>` and `<a href>` elements, 44px touch targets, `prefers-reduced-motion` turns off all animation, and 4.5:1 text contrast in every theme.
 - **Never commit secrets, `.env*` files or private data.** The repo is public. Run `git diff --cached --name-only` before every commit.
@@ -61,7 +62,7 @@ npm test                      # Vitest
 - **Every exported function, component, constant and type gets a TSDoc comment.** One summary line, then `@param name - …`, `@returns` and `@throws` where they apply. Don't repeat types in the tags; the signature has them.
   ```ts
   /**
-   * Checks that a stored value is one of the 11 theme keys.
+   * Checks that a stored value is one of the 12 theme keys.
    *
    * @param value - The raw value read from localStorage.
    * @returns Whether the value is a theme key.
@@ -82,7 +83,7 @@ npm test                      # Vitest
 - **Small PRs and clear commit messages.** The history is public.
 - **PR descriptions follow `.github/pull_request_template.md`.** `gh pr create --body` skips the template, so write the body to a file in the scratchpad from the template and pass it with `--body-file`. Keep every heading, and write "None." under any that don't apply. **Leave every QA checkbox unticked:** they're for the reviewer's manual testing. When QA doesn't apply to the PR (tooling or docs only), remove all the checkboxes: write one line under "QA" saying why, and "N/A." under each subheading. Never mix "N/A" lines in with checkboxes. Report checks Claude ran in "Additional Notes" as plain text. End with the Claude Code attribution line.
 - **Assign every PR to Rodrigo and label it** when it's opened (`gh pr create --assignee @me --label <label>`): `enhancement` for features, setup and tooling, `documentation` for docs-only PRs, `bug` for fixes.
-- **Stories live in Shortcut**, workspace "Personal Projects" (Standard workflow), epic [221](https://app.shortcut.com/personal-projects-15/epic/221) "Portfolio - v1".
+- **Stories live in Shortcut**, workspace "Personal Projects" (Standard workflow), epic [483](https://app.shortcut.com/personal-projects-15/epic/483) "Portfolio - v2" (v1 was epic [221](https://app.shortcut.com/personal-projects-15/epic/221)).
   - Put the bracketed tag, e.g. `[sc-230]`, in commit messages and PR bodies. Shortcut only links a PR to a story when it sees the bracketed form. Link stories the PR only partly fixes, or just mentions, by URL without the tag, so the merge doesn't close them.
   - When the PR opens, move the story to In Review. After the merge, move it to Done.
 - **Update `docs/design.md` on the branch before the PR.** Tick the story's item in the Build checklist, clear any placeholder it fills, and fix any part of the doc that no longer matches the code. When a story is added, closed or moved, update the epic description too.
@@ -127,12 +128,12 @@ This is for Claude in the working session, after the review posts. The reviewer 
 2. **Check the circle.** If it's missing or wrong, set it by the rules above and tell Rodrigo.
 3. **Act on it:**
    - 🔴: the PR doesn't merge until it's fixed. Fix it in this PR, under the PR's existing story. No new story.
-   - 🟡: list it for Rodrigo with a recommendation. File a To Do story in epic 221 only if he says yes, and link it by URL in the PR's "Related" line, not as a tag. Not fixed in this PR.
+   - 🟡: list it for Rodrigo with a recommendation. File a To Do story in epic 483 only if he says yes, and link it by URL in the PR's "Related" line, not as a tag. Not fixed in this PR.
    - 🟢: no story. Reply "Nit, not fixing" and resolve the thread.
-   - 🟣: search epic 221 for an existing story and link it if there is one. Otherwise propose one, and file it only if Rodrigo says yes. Not fixed in this PR.
+   - 🟣: search epic 483 for an existing story and link it if there is one. Otherwise propose one, and file it only if Rodrigo says yes. Not fixed in this PR.
    - Each filed story is a `bug` or a `chore`, and includes the problem, the failure scenario, and a fix code snippet.
 4. **Stop after two rounds of review fixes.** If a third push still draws a 🔴, ask Rodrigo before fixing it.
 
 ## Open work
 
-Shortcut epic [221](https://app.shortcut.com/personal-projects-15/epic/221) is the source of truth, and its description carries the ordered story list. **What to pick up next:** the first open story in that list.
+Shortcut epic [483](https://app.shortcut.com/personal-projects-15/epic/483) is the source of truth, and its description carries the ordered story list. **What to pick up next:** the first open story in that list.

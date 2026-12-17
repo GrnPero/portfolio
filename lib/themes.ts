@@ -26,16 +26,17 @@ export function tokenVar(token: Token): string {
   return `--color-${token.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
 }
 
-/** One album palette: the colour tokens plus its picker label and now-playing album line. */
+/** One palette: the colour tokens plus its picker label and, for album themes, its now-playing album line. */
 export type Palette = Record<Token, string> & {
   label: string;
-  album: string;
+  /** Absent on Light, which isn't tied to an album. */
+  album?: string;
 };
 
 /**
- * The 11 album palettes, keyed by the value of `<html data-theme>`.
+ * The 12 palettes (11 albums and Light), keyed by the value of `<html data-theme>`.
  *
- * Roles: a1 = name segments, links, tags, glow; onA1 = text on solid a1;
+ * Roles: a1 = links, tags, glow, active nav; onA1 = text on solid a1;
  * a2 = section labels and the prompt; a3 = `[soon]` tags.
  * Client-only: never render these labels or albums into the static HTML.
  * The now-playing album comes from `lib/now-playing.json`, not from here.
@@ -184,6 +185,18 @@ export const THEMES = {
     a2: "#5B8BEA",
     a3: "#CDAE7E",
   },
+  light: {
+    label: "light",
+    bg: "#F7F7F4",
+    fg: "#16161A",
+    muted: "#5C6070",
+    line: "#DEDED8",
+    panel: "#EFEFEA",
+    a1: "#0B766D",
+    onA1: "#FFFFFF",
+    a2: "#B8323D",
+    a3: "#9A3A6E",
+  },
 } as const satisfies Record<string, Palette>;
 
 /** A theme key, such as `glass-beach`. */
@@ -194,6 +207,25 @@ export const THEME_KEYS = Object.keys(THEMES) as ThemeKey[];
 
 /** The theme the server HTML ships and the fallback for anything unknown. */
 export const DEFAULT_THEME = "glass-beach" satisfies ThemeKey;
+
+/** The theme each OS colour-scheme setting gets while nothing is saved. */
+export const SYSTEM_THEMES = {
+  dark: DEFAULT_THEME,
+  light: "light",
+} as const satisfies Record<"dark" | "light", ThemeKey>;
+
+/**
+ * Picks the theme the system setting maps to.
+ *
+ * @param prefersLight - Whether the OS prefers a light colour scheme.
+ * @returns The Light theme for a light OS, otherwise the default dark one.
+ */
+export function systemTheme(prefersLight: boolean): ThemeKey {
+  return prefersLight ? SYSTEM_THEMES.light : SYSTEM_THEMES.dark;
+}
+
+/** The media query the head script uses to detect a light OS. */
+export const LIGHT_SCHEME_QUERY = "(prefers-color-scheme: light)";
 
 /** Backgrounds at or above this WCAG luminance count as light. */
 export const LIGHT_BG_LUMINANCE = 0.5;
@@ -208,13 +240,13 @@ export function isLightTheme(key: ThemeKey): boolean {
   return luminance(THEMES[key].bg) >= LIGHT_BG_LUMINANCE;
 }
 
-/** One glow strength: near and far a1 opacity (percent) and the far blur radius (px). */
+/** One glow strength: near and far a1 opacity (percent) and the far blur radius (rem). */
 export type Glow = { near: number; far: number; farBlur: number };
 
 /** The a1 text glow on the hero highlight; softer on light themes, where a strong glow smears. */
 export const GLOW = {
-  dark: { near: 65, far: 35, farBlur: 16 },
-  light: { near: 30, far: 18, farBlur: 14 },
+  dark: { near: 65, far: 35, farBlur: 1 },
+  light: { near: 30, far: 18, farBlur: 0.875 },
 } as const satisfies Record<"dark" | "light", Glow>;
 
 /**
@@ -227,7 +259,7 @@ export function glowVars(glow: Glow): Record<string, string> {
   return {
     "--glow-near": `${glow.near}%`,
     "--glow-far": `${glow.far}%`,
-    "--glow-far-blur": `${glow.farBlur}px`,
+    "--glow-far-blur": `${glow.farBlur}rem`,
   };
 }
 
@@ -242,7 +274,7 @@ export const THEME_STORAGE_KEY = "theme";
 export const THEME_KEY_PATTERN = /^[a-z-]{1,32}$/;
 
 /**
- * Checks that a value is one of the 11 theme keys.
+ * Checks that a value is one of the 12 theme keys.
  *
  * @param value - The raw value, for example one read from localStorage.
  * @returns Whether the value is a theme key.
