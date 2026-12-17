@@ -30,7 +30,7 @@ Used for anything a skimmer must not miss. Same style as the old "I've been ship
   - dark themes: `0 0 0.375rem rgba(a1, 0.65), 0 0 1rem rgba(a1, 0.35)`
   - light themes: `0 0 0.375rem rgba(a1, 0.30), 0 0 0.875rem rgba(a1, 0.18)`
 - "Dark" = background luminance < 0.5. Make it one reusable class/component.
-- Only the tech names glow. Connecting words ("and", commas) stay plain.
+- Tech names and the hero's experience facts (years, industries) glow. Connecting words ("and", commas) stay plain.
 
 ---
 

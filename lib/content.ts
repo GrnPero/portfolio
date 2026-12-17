@@ -55,6 +55,21 @@ export const NOW_PLAYING_URL =
 /** The site's canonical origin; metadata, JSON-LD and llms.txt resolve their URLs against it. */
 export const SITE_URL = "https://rodrigoalvarezcobarruvias.com";
 
+/** One piece of the hero lead: plain text, or words that get the glow (tech names and the experience facts). */
+export type LeadPart = string | { tech: string };
+
+/**
+ * Flattens a lead into plain text, for llms.txt and other places the glow doesn't apply.
+ *
+ * @param lead - The lead's parts.
+ * @returns The lead as one string.
+ */
+export function leadText(lead: LeadPart[]): string {
+  return lead
+    .map((part) => (typeof part === "string" ? part : part.tech))
+    .join("");
+}
+
 /** The outbound links: profiles, email, the resume and the site's source. */
 export type LinkKey = "github" | "linkedin" | "email" | "resume" | "source";
 
@@ -86,14 +101,16 @@ export type Content = {
   status: string;
   /** The hero copy under the name. */
   hero: {
-    /** The intro paragraph; `highlight` gets the a1 glow. */
-    lead: { before: string; highlight: string; after: string };
-    /** The muted line under the lead. */
+    /** The intro paragraph; each `{ tech }` part gets the bold glow. */
+    lead: LeadPart[];
+    /** The muted line under the lead, before the About link. */
     summary: string;
-    /** Core stack shown in the meta row. */
+    /** The link that ends the muted line. */
+    aboutLink: { label: string; href: string };
+    /** The core stack list's accessible name. */
+    stackLabel: string;
+    /** Core stack: each item glows, and the lead's tech names come from it. */
     stack: string[];
-    /** Prefixes for the meta row's status and stack. */
-    labels: { status: string; stack: string };
   };
   links: Record<LinkKey, string>;
   /** Link text; external links end in ↗. */
@@ -108,8 +125,6 @@ export type Content = {
   sectionLabels: Record<ProjectListKey, string>;
   /** The text for each status: the a1 badge on featured projects, a muted label elsewhere. */
   statusLabels: Record<ProjectStatus, string>;
-  /** Prefix for a project's stack line. */
-  stackLabel: string;
   /** Shown in a featured panel in place of the repo link when the repo is private. */
   repoOnRequest: string;
   /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
@@ -134,6 +149,10 @@ export type Content = {
     linksHeading: string;
     /** Prefix for a featured project's demo link. */
     demoLabel: string;
+    /** Prefix for a project's stack line. */
+    stackLabel: string;
+    /** Prefix for the open-to-work status line. */
+    statusLabel: string;
     /** The site's own link. */
     site: string;
     /** Plain link names: the page's labels carry ↗, which reads as noise in Markdown. */
@@ -233,16 +252,28 @@ export const content: Content = {
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
   hero: {
-    lead: {
-      before:
-        "Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and ",
-      highlight: "I've been shipping ever since",
-      after: ".",
-    },
+    lead: [
+      "A full-stack engineer building with ",
+      { tech: "Laravel" },
+      ", ",
+      { tech: "React" },
+      " and ",
+      { tech: "TypeScript" },
+      ". I build APIs, webhooks, web apps and React Native mobile apps, with ",
+      { tech: "~3 years" },
+      " across ",
+      { tech: "mortgage lending" },
+      ", ",
+      { tech: "healthcare" },
+      " and ",
+      { tech: "real estate" },
+      ".",
+    ],
     summary:
-      "~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate.",
-    stack: ["Laravel", "React", "TypeScript", "PostgreSQL"],
-    labels: { status: "status:", stack: "stack:" },
+      "I learned Laravel reading the docs on my breaks at a UPS warehouse, and I've been shipping ever since.",
+    aboutLink: { label: "more about me →", href: "/about" },
+    stackLabel: "Core stack",
+    stack: ["Laravel", "React", "React Native", "TypeScript", "PostgreSQL"],
   },
   featured: [intakeDesk],
   past: [ventSpace, myAdventureLog],
@@ -272,6 +303,8 @@ export const content: Content = {
     stackHeading: "Stack",
     linksHeading: "Links",
     demoLabel: "demo:",
+    stackLabel: "stack:",
+    statusLabel: "status:",
     site: "Website",
     linkNames: {
       github: "GitHub",
@@ -293,7 +326,6 @@ export const content: Content = {
     offline: "offline",
     retired: "retired",
   },
-  stackLabel: "stack:",
   repoOnRequest: "code on request",
   tabNav: { next: "next:", back: "← back:", arrow: "→" },
   nowPlaying: {

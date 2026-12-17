@@ -5,6 +5,7 @@ import {
   LIST_SEPARATOR,
   type LinkKey,
   content,
+  leadText,
 } from "@/lib/content";
 import { YOUTUBE_WATCH_URL, llmsTxt } from "@/lib/llms";
 import { THEMES } from "@/lib/themes";
@@ -35,11 +36,9 @@ describe("llmsTxt", () => {
   });
 
   it("includes the full hero lead, summary and status", () => {
-    const { before, highlight, after } = content.hero.lead;
-
-    expect(out).toContain(before + highlight + after);
+    expect(out).toContain(leadText(content.hero.lead));
     expect(out).toContain(content.hero.summary);
-    expect(out).toContain(`${content.hero.labels.status} ${content.status}`);
+    expect(out).toContain(`${content.llms.statusLabel} ${content.status}`);
   });
 
   it("lists the core stack joined like the page", () => {
@@ -62,7 +61,7 @@ describe("llmsTxt", () => {
         `- **${p.name}** (${content.statusLabels[p.status]}): ${p.hook}`,
       );
       expect(out).toContain(
-        `${content.stackLabel} ${p.stack.join(LIST_SEPARATOR)}`,
+        `${content.llms.stackLabel} ${p.stack.join(LIST_SEPARATOR)}`,
       );
     }
   });

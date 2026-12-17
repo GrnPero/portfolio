@@ -34,7 +34,11 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --text-body: 0.9375rem; /* 15px */
   --text-body--line-height: 1.7;
-  --text-lead: 1.0625rem; /* 17px */
+  --text-lead: 1.0625rem; /* 17px: the About page's first paragraph */
+  --text-hero-lead: 1.125rem; /* 18px: the hero's intro */
+  --text-display: 2.5rem; /* 40px: the hero's name */
+  --text-display--line-height: 1.15;
+  --tracking-display: -0.02em;
   --text-nav: 0.875rem; /* 14px */
   --text-meta: 0.8125rem; /* 13px */
   --text-detail: 0.875rem; /* 14px: a project row's hook */

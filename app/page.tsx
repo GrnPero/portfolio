@@ -1,8 +1,7 @@
-import FeaturedProjects from "@/components/FeaturedProjects";
 import Hero from "@/components/Hero";
 import NowPlaying from "@/components/NowPlaying";
 import PageShell from "@/components/PageShell";
-import ProjectList from "@/components/ProjectList";
+import ProjectSection from "@/components/ProjectSection";
 import { content } from "@/lib/content";
 import { validateProjects } from "@/lib/projects";
 import {
@@ -15,7 +14,7 @@ import {
 validateProjects(content);
 
 /**
- * Home page: header, every visible section from `lib/content.ts` and footer, all in the static HTML.
+ * Home page: the hero, then every visible project section from `lib/content.ts`, all in the static HTML.
  *
  * @returns The page; project sections with no entries are left out.
  */
@@ -27,11 +26,13 @@ export default function Home() {
 
         const key = PROJECT_SECTIONS[id];
 
-        if (key === "featured")
-          return <FeaturedProjects key={id} id={id} projects={content[key]} />;
-
         return (
-          <ProjectList key={id} id={id} listKey={key} projects={content[key]} />
+          <ProjectSection
+            key={id}
+            id={id}
+            listKey={key}
+            projects={content[key]}
+          />
         );
       })}
       <NowPlaying />

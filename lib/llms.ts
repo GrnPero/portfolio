@@ -3,6 +3,7 @@ import {
   LIST_SEPARATOR,
   type LinkKey,
   type Project,
+  leadText,
 } from "@/lib/content";
 import {
   PROJECT_SECTIONS,
@@ -67,7 +68,7 @@ function projectLines(
  */
 export function llmsTxt(content: Content, url: string): string {
   const { hero, llms } = content;
-  const lead = hero.lead.before + hero.lead.highlight + hero.lead.after;
+  const lead = leadText(hero.lead);
 
   const projectSections = visibleSections(content)
     .filter(isProjectSection)
@@ -79,7 +80,7 @@ export function llmsTxt(content: Content, url: string): string {
         projectLines(
           p,
           content.statusLabels[p.status],
-          content.stackLabel,
+          llms.stackLabel,
           llms.demoLabel,
           key === "featured" && !p.repo ? content.repoOnRequest : undefined,
         ),
@@ -101,7 +102,7 @@ export function llmsTxt(content: Content, url: string): string {
     `> ${content.meta.description}`,
     lead,
     hero.summary,
-    `${hero.labels.status} ${content.status}`,
+    `${llms.statusLabel} ${content.status}`,
     `## ${llms.stackHeading}\n\n${hero.stack.join(LIST_SEPARATOR)}`,
     ...projectSections,
     `## ${llms.linksHeading}\n\n${links.join("\n")}`,
