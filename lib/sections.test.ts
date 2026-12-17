@@ -6,11 +6,9 @@ import {
   content,
 } from "@/lib/content";
 import {
-  ABOUT_SECTION,
   PROJECT_SECTIONS,
   type ProjectSectionId,
   SECTION_IDS,
-  navLinks,
   visibleSections,
 } from "@/lib/sections";
 
@@ -23,18 +21,15 @@ const sample: Project = {
   status: "building",
 };
 
-/** The stand-in as a featured project, which needs media. */
-const featuredSample: FeaturedProject = {
-  ...sample,
-  media: { kind: "image", src: "/sample.png", alt: "Sample screenshot" },
-};
+/** The stand-in as a featured project, which needs a category. */
+const featuredSample: FeaturedProject = { ...sample, category: "sample" };
 
 /** Test content with every project section filled, independent of the real data. */
 const full: Content = {
   ...content,
   featured: [featuredSample],
   comingSoon: [sample],
-  archive: [sample],
+  past: [sample],
 };
 
 /** Project section ids in page order. */
@@ -56,17 +51,16 @@ function emptied(...ids: ProjectSectionId[]): Content {
   return copy;
 }
 
-/**
- * Finds the `projects` nav link.
- *
- * @param c - The content to build the nav from.
- * @returns The link, or undefined when it was dropped.
- */
-function projectsLink(c: Content) {
-  return navLinks(c).find((l) => l.label === content.nav.projects);
-}
-
 describe("visibleSections", () => {
+  it("orders the sections hero, featured, past work, coming soon", () => {
+    expect(SECTION_IDS).toEqual([
+      "hero",
+      "featured",
+      "past-work",
+      "coming-soon",
+    ]);
+  });
+
   it("shows every section, in page order, when all are filled", () => {
     expect(visibleSections(full)).toEqual(SECTION_IDS);
   });
@@ -81,32 +75,5 @@ describe("visibleSections", () => {
     expect(visibleSections(emptied(...projectIds))).toEqual(
       SECTION_IDS.filter((s) => !(s in PROJECT_SECTIONS)),
     );
-  });
-});
-
-describe("navLinks", () => {
-  it.each(projectIds.map((id, i) => [id, i] as const))(
-    "points projects at %s when it is the first filled project section",
-    (id, i) => {
-      expect(projectsLink(emptied(...projectIds.slice(0, i)))?.href).toBe(
-        `#${id}`,
-      );
-    },
-  );
-
-  it("keeps projects on the first section when a later one empties", () => {
-    expect(projectsLink(emptied(projectIds[projectIds.length - 1]))?.href).toBe(
-      `#${projectIds[0]}`,
-    );
-  });
-
-  it("drops projects when every project section is empty", () => {
-    expect(projectsLink(emptied(...projectIds))).toBeUndefined();
-  });
-
-  it("always links about to its section", () => {
-    expect(navLinks(emptied(...projectIds))).toEqual([
-      { label: content.nav.about, href: `#${ABOUT_SECTION}` },
-    ]);
   });
 });

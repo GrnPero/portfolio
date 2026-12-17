@@ -69,7 +69,7 @@ Order, top to bottom:
   5. Stack line in accent: **3–5 main technologies max**, not the whole stack.
   6. Link (`github ↗`, or `code on request` when the repo is private).
 - Current content (matches the live site):
-  - **Intake Desk** · `healthcare · ai` · `shipped`
+  - **Intake Desk** · `Healthcare · AI` · `shipped`
     - "Turns messy patient intake forms into reviewed, structured data with AI extraction, human review and automated accuracy tests. Synthetic data, HIPAA-style practices."
     - Bullets: signed partner webhooks, identifiers stripped before any model call, cost and latency logged per call / uncertain or urgent extractions go to a reviewer who saves corrections as a diff / a CI eval gate fails any PR that lowers field accuracy or misses an urgent case.
     - Stack: `Laravel · React · PostgreSQL · Redis · Claude API` · link: `code on request`.
@@ -152,7 +152,7 @@ Featured, Past work and Coming soon stay typed data in `lib/content.ts` (no JSON
 
 ```ts
 featured: [
-  { slug: "intake-desk", name: "Intake Desk", category: "healthcare · ai", status: "shipped",
+  { slug: "intake-desk", name: "Intake Desk", category: "Healthcare · AI", status: "shipped",
     hook: "Turns messy patient intake forms into reviewed, structured data with AI extraction, human review and automated accuracy tests. Synthetic data, HIPAA-style practices.",
     bullets: ["…", "…", "…"],
     stack: ["Laravel", "React", "PostgreSQL", "Redis", "Claude API"],

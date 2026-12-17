@@ -5,17 +5,20 @@ import Hero from "@/components/Hero";
 import NowPlaying from "@/components/NowPlaying";
 import ProjectList from "@/components/ProjectList";
 import { content } from "@/lib/content";
+import { validateProjects } from "@/lib/projects";
 import {
-  ABOUT_SECTION,
   PROJECT_SECTIONS,
   isProjectSection,
   visibleSections,
 } from "@/lib/sections";
 
+// Validated at build time: a project that breaks the data rules fails `npm run build`.
+validateProjects(content);
+
 /**
  * Home page: header, every visible section from `lib/content.ts` and footer, all in the static HTML.
  *
- * @returns The page; project sections with no entries and their nav link are left out.
+ * @returns The page; project sections with no entries are left out.
  */
 export default function Home() {
   return (
@@ -24,28 +27,25 @@ export default function Home() {
         <Header />
         <main className="flex flex-col gap-16">
           {visibleSections(content).map((id) => {
-            if (isProjectSection(id)) {
-              const key = PROJECT_SECTIONS[id];
+            if (!isProjectSection(id)) return <Hero key={id} />;
 
-              if (key !== "featured")
-                return (
-                  <ProjectList
-                    key={id}
-                    id={id}
-                    listKey={key}
-                    projects={content[key]}
-                  />
-                );
+            const key = PROJECT_SECTIONS[id];
 
+            if (key === "featured")
               return (
                 <FeaturedProjects key={id} id={id} projects={content[key]} />
               );
-            }
 
-            if (id === ABOUT_SECTION) return <Hero key={id} />;
-
-            return <NowPlaying key={id} />;
+            return (
+              <ProjectList
+                key={id}
+                id={id}
+                listKey={key}
+                projects={content[key]}
+              />
+            );
           })}
+          <NowPlaying />
         </main>
         <Footer />
       </div>

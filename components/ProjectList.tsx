@@ -6,14 +6,14 @@ import {
 } from "@/lib/content";
 import type { SectionId } from "@/lib/sections";
 
-/** Tag colour per list: a3 for `[soon]`; `[archived]` stays muted so it reads as past. */
+/** Label colour per list: a3 for coming soon; past work stays muted so it reads as past. */
 export const TAG_TONE = {
   comingSoon: "text-a3",
-  archive: "text-muted",
+  past: "text-muted",
 } as const satisfies Record<ListSectionKey, string>;
 
 /**
- * A plain project list (Coming soon or Archive): name, hook, stack line and a status tag per row. No links.
+ * A plain project list (Past work or Coming soon): name, hook, stack line and a status tag per row. No links.
  *
  * @param props - The section's anchor id, which content list it shows, and that list's projects.
  * @returns The section with a label and one article per project.
@@ -27,8 +27,6 @@ export default function ProjectList({
   listKey: ListSectionKey;
   projects: Project[];
 }) {
-  const tag = content.listTags[listKey];
-
   return (
     <section id={id} className="flex flex-col gap-4">
       <h2 className="section-label">{content.sectionLabels[listKey]}</h2>
@@ -46,7 +44,7 @@ export default function ProjectList({
               <span
                 className={`text-label whitespace-nowrap ${TAG_TONE[listKey]}`}
               >
-                {tag}
+                {content.statusLabels[p.status]}
               </span>
             </article>
           </li>

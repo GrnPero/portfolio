@@ -1,6 +1,4 @@
-import { Fragment } from "react";
 import { content } from "@/lib/content";
-import { navLinks } from "@/lib/sections";
 
 /**
  * Where the wordmark links: the top of home. A plain fragment jump on home (browsers scroll to the top for `#top`
@@ -9,9 +7,9 @@ import { navLinks } from "@/lib/sections";
 export const HOME_HREF = "/#top";
 
 /**
- * Site header: the `~/rodrigo_` wordmark and the slash-separated nav.
+ * Site header: the `~/rodrigo_` wordmark. The nav returns in the header rework.
  *
- * @returns The header; the nav drops `projects` when no project section is visible.
+ * @returns The header.
  */
 export default function Header() {
   const { prefix, name, cursor } = content.wordmark;
@@ -25,14 +23,6 @@ export default function Header() {
         {name}
         <span className="text-a2">{cursor}</span>
       </a>
-      <nav aria-label="Main" className="flex gap-2.5 text-muted">
-        {navLinks(content).map((link, i) => (
-          <Fragment key={link.href}>
-            {i > 0 && <span aria-hidden="true">/</span>}
-            <a href={link.href}>{link.label}</a>
-          </Fragment>
-        ))}
-      </nav>
     </header>
   );
 }

@@ -20,6 +20,7 @@ const featuredSample: FeaturedProject = {
   bullets: ["First point", "Second point"],
   stack: ["TypeScript", "Vitest"],
   repo: "https://github.com/example/sample",
+  category: "sample",
   media: { kind: "image", src: "/sample.png", alt: "Sample screenshot" },
   status: "building",
 };
@@ -47,45 +48,41 @@ describe("llmsTxt", () => {
   });
 
   it("gives each visible project section a heading, in page order", () => {
-    const soon = out.indexOf(`## ${content.sectionLabels.comingSoon}`);
-    const archive = out.indexOf(`## ${content.sectionLabels.archive}`);
+    const featured = out.indexOf(`## ${content.sectionLabels.featured}`);
+    const past = out.indexOf(`## ${content.sectionLabels.past}`);
 
-    expect(soon).toBeGreaterThan(-1);
-    expect(archive).toBeGreaterThan(soon);
+    expect(featured).toBeGreaterThan(-1);
+    expect(past).toBeGreaterThan(featured);
+    expect(out).not.toContain(`## ${content.sectionLabels.comingSoon}`);
   });
 
   it("lists every project with its tag, hook and stack", () => {
-    for (const [key, projects] of [
-      ["comingSoon", content.comingSoon],
-      ["archive", content.archive],
-    ] as const) {
-      for (const p of projects) {
-        expect(out).toContain(
-          `- **${p.name}** ${content.listTags[key]}: ${p.hook}`,
-        );
-        expect(out).toContain(
-          `${content.stackLabel} ${p.stack.join(LIST_SEPARATOR)}`,
-        );
-      }
+    for (const p of content.past) {
+      expect(out).toContain(
+        `- **${p.name}** (${content.statusLabels[p.status]}): ${p.hook}`,
+      );
+      expect(out).toContain(
+        `${content.stackLabel} ${p.stack.join(LIST_SEPARATOR)}`,
+      );
     }
   });
 
   it("leaves out an empty project section", () => {
-    const empty: Content = { ...content, archive: [], featured: [] };
+    const empty: Content = { ...content, past: [], featured: [] };
     const text = llmsTxt(empty, URL_UNDER_TEST);
 
-    expect(text).not.toContain(`## ${content.sectionLabels.archive}`);
+    expect(text).not.toContain(`## ${content.sectionLabels.past}`);
     expect(text).not.toContain(`## ${content.sectionLabels.featured}`);
   });
 
   it("links a featured project's repo and lists its bullets", () => {
     const withFeatured: Content = { ...content, featured: [featuredSample] };
     const text = llmsTxt(withFeatured, URL_UNDER_TEST);
-    const tag = content.featuredTags[featuredSample.status];
+    const status = content.statusLabels[featuredSample.status];
 
     expect(text).toContain(`## ${content.sectionLabels.featured}`);
     expect(text).toContain(
-      `- [${featuredSample.name}](${featuredSample.repo}) ${tag}: ${featuredSample.hook}`,
+      `- [${featuredSample.name}](${featuredSample.repo}) (${status}): ${featuredSample.hook}`,
     );
 
     for (const bullet of featuredSample.bullets ?? [])
@@ -112,7 +109,7 @@ describe("llmsTxt", () => {
     const text = llmsTxt(withPrivate, URL_UNDER_TEST);
 
     expect(text).toContain(
-      `  - ${content.llms.demoLabel} ${YOUTUBE_WATCH_URL}${privateDemo.media.src}`,
+      `  - ${content.llms.demoLabel} ${YOUTUBE_WATCH_URL}${privateDemo.media?.src}`,
     );
     expect(text).toContain(`  - ${content.repoOnRequest}`);
   });
@@ -120,10 +117,12 @@ describe("llmsTxt", () => {
   it("links the site and every outbound link by its plain name", () => {
     expect(out).toContain(`- [${content.llms.site}](${URL_UNDER_TEST})`);
 
-    for (const key of Object.keys(content.links) as LinkKey[])
-      expect(out).toContain(
-        `- [${content.llms.linkNames[key]}](${content.links[key]})`,
-      );
+    for (const key of Object.keys(content.links) as LinkKey[]) {
+      const href = content.links[key];
+      const full = href.startsWith("/") ? `${URL_UNDER_TEST}${href}` : href;
+
+      expect(out).toContain(`- [${content.llms.linkNames[key]}](${full})`);
+    }
   });
 
   it("never names a theme label or theme album", () => {

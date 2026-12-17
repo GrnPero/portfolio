@@ -1,27 +1,29 @@
-/** One project card, shared by Featured, Coming soon and Archive. */
+/** One project card, shared by Featured, Past work and Coming soon. */
 export type Project = {
   /** Tab id and anchor. */
   slug: string;
   name: string;
-  /** Tab subtitle, such as "job search · tooling". */
+  /** Tab subtitle, such as "Healthcare · AI"; required on featured projects. */
   category?: string;
   /** The one-line description. */
   hook: string;
   /** Featured only, at most 3. */
   bullets?: string[];
-  /** Official names, such as "Next.js" and "PostgreSQL". */
+  /** Main technologies only (1–5), official names such as "Next.js" and "PostgreSQL". */
   stack: string[];
-  /** Featured only. */
+  /** Public repo link; unset means private (featured shows "code on request", past work shows no link). */
   repo?: string;
-  /** Featured only: the 16:9 slot. `src` is an image path, or a YouTube video id for a demo. */
+  /** Optional 16:9 slot; without it the card has no media panel. `src` is an image path, or a YouTube video id for a demo. */
   media?: { kind: "image" | "youtube"; src: string; alt: string };
-  status: "building" | "shipped" | "soon" | "archived";
+  status: ProjectStatus;
 };
 
-/** A project in the Featured tabs: it needs a screenshot or demo video, so its panel never shows an empty slot. */
-export type FeaturedProject = Project & {
-  media: NonNullable<Project["media"]>;
-};
+/** Where a project stands; `statusLabels` holds the text shown for each. */
+export type ProjectStatus =
+  "shipped" | "building" | "soon" | "offline" | "retired";
+
+/** A project in the Featured tabs: it needs a category for its tab. */
+export type FeaturedProject = Project & { category: string };
 
 /** The album shown in the now-playing terminal; `lib/now-playing.json` and the gist follow this shape. */
 export type NowPlaying = {
@@ -34,9 +36,9 @@ export type NowPlaying = {
 };
 
 /** The content keys that hold a project list; an empty list hides its section. */
-export type ProjectListKey = "featured" | "comingSoon" | "archive";
+export type ProjectListKey = "featured" | "past" | "comingSoon";
 
-/** The plain project lists: one row per project with a status tag, no tabs. */
+/** The lists besides Featured: tabs without bullets, and a muted status label. */
 export type ListSectionKey = Exclude<ProjectListKey, "featured">;
 
 /** Joins stack names and other short inline lists, as in "Laravel · React". */
@@ -53,8 +55,8 @@ export const NOW_PLAYING_URL =
 /** The site's canonical origin; metadata, JSON-LD and llms.txt resolve their URLs against it. */
 export const SITE_URL = "https://rodrigoalvarezcobarruvias.com";
 
-/** The outbound links: profiles, email and the site's source. */
-export type LinkKey = "github" | "linkedin" | "email" | "source";
+/** The outbound links: profiles, email, the resume and the site's source. */
+export type LinkKey = "github" | "linkedin" | "email" | "resume" | "source";
 
 /** Everything the page says, typed so a missing field fails the build. */
 export type Content = {
@@ -102,14 +104,12 @@ export type Content = {
   };
   nav: { projects: string; about: string };
   sectionLabels: Record<ProjectListKey, string>;
-  /** The tag at the end of each row in a plain project list. */
-  listTags: Record<ListSectionKey, string>;
+  /** The text for each status: the a1 badge on featured projects, a muted label elsewhere. */
+  statusLabels: Record<ProjectStatus, string>;
   /** Prefix for a project's stack line. */
   stackLabel: string;
-  /** Shown in a featured panel's meta row in place of the repo link when the repo is private. */
+  /** Shown in a featured panel in place of the repo link when the repo is private. */
   repoOnRequest: string;
-  /** The solid tag beside a featured project's title; a status with no entry gets no tag. */
-  featuredTags: Partial<Record<Project["status"], string>>;
   /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
   tabNav: { next: string; back: string; arrow: string };
   /** The now-playing terminal's chrome; the album itself comes from `lib/now-playing.json` or the gist. */
@@ -144,12 +144,12 @@ export type Content = {
 const intakeDesk: FeaturedProject = {
   slug: "intake-desk",
   name: "Intake Desk",
-  category: "healthcare · AI",
-  hook: "Messy patient intake forms become reviewed, structured data, with AI extraction, human review and automated accuracy tests. All data is synthetic, and the app follows HIPAA-style practices.",
+  category: "Healthcare · AI",
+  hook: "Turns messy patient intake forms into reviewed, structured data with AI extraction, human review and automated accuracy tests. Synthetic data, HIPAA-style practices.",
   bullets: [
-    "Signed partner webhooks; identifiers are stripped before any model call, and every call is logged with its cost and latency.",
-    "Uncertain or urgent extractions go to a reviewer, who sees the evidence and saves corrections as a diff.",
-    "An eval gate in CI fails any PR that drops field accuracy or misses an urgent case.",
+    "Signed partner webhooks; identifiers stripped before any model call, with cost and latency logged per call",
+    "Uncertain or urgent extractions go to a reviewer, who sees the evidence and saves corrections as a diff",
+    "A CI eval gate fails any PR that lowers field accuracy or misses an urgent case",
   ],
   stack: ["Laravel", "React", "PostgreSQL", "Redis", "Claude API"],
   media: {
@@ -160,71 +160,22 @@ const intakeDesk: FeaturedProject = {
   status: "shipped",
 };
 
-/** Halibut, the job search helper being built now. */
-const halibut: Project = {
-  slug: "halibut",
-  name: "Halibut",
-  hook: "Personal job search helper: JSearch, Larajobs and Gmail alerts in one feed, matched against the resume.",
-  stack: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "PostgreSQL",
-    "pgvector",
-    "Prisma",
-    "Better Auth",
-    "Zod",
-    "Claude API",
-    "OpenAI API",
-    "Vitest",
-  ],
-  status: "soon",
-};
-
 /** MyAdventureLog, the first mobile app. */
 const myAdventureLog: Project = {
   slug: "myadventurelog",
   name: "MyAdventureLog",
-  hook: "First mobile app, shipped to Google Play, since retired.",
-  stack: [
-    "Java",
-    "Android",
-    "Google Maps SDK",
-    "Retrofit",
-    "Laravel",
-    "PHP",
-    "MySQL",
-    "Laravel Sanctum",
-    "Pusher",
-    "Swagger",
-    "PHPUnit",
-    "Docker",
-    "Nginx",
-    "Gatsby",
-    "React",
-    "TypeScript",
-  ],
-  status: "archived",
+  hook: "My first mobile app. Shipped to Google Play, since retired.",
+  stack: ["Java", "Android", "Laravel", "MySQL"],
+  status: "retired",
 };
 
 /** VentSpace, the AI venting app, now offline. */
 const ventSpace: Project = {
   slug: "ventspace",
   name: "VentSpace",
-  hook: "A place to vent: write what's on your mind and get one kind AI reply back. The vent is never stored. Since taken offline.",
-  stack: [
-    "React",
-    "TypeScript",
-    "Vite",
-    "Material UI",
-    "Firebase Cloud Functions",
-    "Cloud Firestore",
-    "OpenAI API",
-    "Jest",
-  ],
-  status: "archived",
+  hook: "Write what's on your mind and get one AI reply. Vents are never stored.",
+  stack: ["React", "TypeScript", "Firebase", "OpenAI API"],
+  status: "offline",
 };
 
 /** The egg theme picker's terminal copy. */
@@ -292,18 +243,20 @@ export const content: Content = {
     labels: { status: "status:", stack: "stack:" },
   },
   featured: [intakeDesk],
-  comingSoon: [halibut],
-  archive: [ventSpace, myAdventureLog],
+  past: [ventSpace, myAdventureLog],
+  comingSoon: [],
   links: {
     github: "https://github.com/GrnPero",
     linkedin: "https://www.linkedin.com/in/rodrigo-alvarez-722220123/",
     email: "mailto:r.alvarezcobarruvias@gmail.com",
+    resume: "/resume.pdf",
     source: "https://github.com/GrnPero/portfolio",
   },
   linkLabels: {
     github: "github ↗",
     linkedin: "linkedin ↗",
     email: "email",
+    resume: "resume ↗",
     source: "source ↗",
   },
   footer: {
@@ -321,18 +274,24 @@ export const content: Content = {
       github: "GitHub",
       linkedin: "LinkedIn",
       email: "Email",
+      resume: "Resume",
       source: "Site source",
     },
   },
   sectionLabels: {
     featured: "Featured projects",
+    past: "Past work",
     comingSoon: "Coming soon",
-    archive: "Archive",
   },
-  listTags: { comingSoon: "[soon]", archive: "[archived]" },
+  statusLabels: {
+    shipped: "shipped",
+    building: "building",
+    soon: "soon",
+    offline: "offline",
+    retired: "retired",
+  },
   stackLabel: "stack:",
-  repoOnRequest: "code shared on request",
-  featuredTags: { building: "building", shipped: "shipped" },
+  repoOnRequest: "code on request",
   tabNav: { next: "next:", back: "← back:", arrow: "→" },
   nowPlaying: {
     label: "On repeat this week",

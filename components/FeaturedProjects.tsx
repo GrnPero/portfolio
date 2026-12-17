@@ -25,7 +25,7 @@ const BULLET = "›";
  * @param props - The project's media.
  * @returns The framed image or video.
  */
-function Media({ media }: { media: FeaturedProject["media"] }) {
+function Media({ media }: { media: NonNullable<FeaturedProject["media"]> }) {
   return (
     <div className="relative aspect-video overflow-hidden border border-line bg-panel">
       {media.kind === "image" ? (
@@ -53,20 +53,18 @@ function Media({ media }: { media: FeaturedProject["media"] }) {
  * @returns The article; the tab row and `next` link come from `ProjectTabs`.
  */
 function FeaturedPanel({ project: p }: { project: FeaturedProject }) {
-  const tag = content.featuredTags[p.status];
+  const tag = content.statusLabels[p.status];
 
   return (
     <article id={p.slug} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="text-title font-bold">{p.name}</h3>
-        {tag && (
-          <span className="bg-a1 px-2 py-0.5 text-label font-bold text-on-a1">
-            {tag}
-          </span>
-        )}
+        <span className="bg-a1 px-2 py-0.5 text-label font-bold text-on-a1">
+          {tag}
+        </span>
       </div>
       <p>{p.hook}</p>
-      <Media media={p.media} />
+      {p.media && <Media media={p.media} />}
       {p.bullets && p.bullets.length > 0 && (
         <ul className="flex flex-col gap-1 text-detail">
           {p.bullets.map((b) => (
