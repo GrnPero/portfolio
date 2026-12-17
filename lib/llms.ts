@@ -89,8 +89,15 @@ export function llmsTxt(content: Content, url: string): string {
       return [`## ${content.sectionLabels[key]}`, "", ...lines].join("\n");
     });
 
+  const about = [
+    `## ${llms.aboutHeading}`,
+    content.about.lead,
+    ...content.about.body,
+  ].join("\n\n");
+
   const links = [
     `- [${llms.site}](${url})`,
+    `- [${llms.aboutName}](${absolute(content.nav.about.href, url)})`,
     ...(Object.keys(content.links) as LinkKey[]).map(
       (key) =>
         `- [${llms.linkNames[key]}](${absolute(content.links[key], url)})`,
@@ -105,6 +112,7 @@ export function llmsTxt(content: Content, url: string): string {
     `${llms.statusLabel} ${content.status}`,
     `## ${llms.stackHeading}\n\n${hero.stack.join(LIST_SEPARATOR)}`,
     ...projectSections,
+    about,
     `## ${llms.linksHeading}\n\n${links.join("\n")}`,
   ];
 

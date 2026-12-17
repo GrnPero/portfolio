@@ -37,6 +37,18 @@ describe("content.hero", () => {
     expect(text).not.toMatch(/\s{2,}/);
   });
 
+  it("builds the meta description from the lead's first sentence", () => {
+    const firstSentence = leadText(content.hero.lead).split(". ")[0];
+
+    expect(content.meta.description.toLowerCase()).toContain(
+      firstSentence.toLowerCase(),
+    );
+  });
+
+  it("describes the preview image without the retired seven-segment name", () => {
+    expect(content.meta.ogImage.alt.toLowerCase()).not.toContain("segment");
+  });
+
   it("reads as plain text without the markup", () => {
     expect(leadText(content.hero.lead)).not.toMatch(/[{}[\]]/);
   });

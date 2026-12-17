@@ -41,6 +41,23 @@ describe("llmsTxt", () => {
     expect(out).toContain(`${content.llms.statusLabel} ${content.status}`);
   });
 
+  it("includes the About copy, but not the egg picker note", () => {
+    const { lead, body, note } = content.about;
+
+    expect(out).toContain(`## ${content.llms.aboutHeading}`);
+    expect(out).toContain(lead);
+
+    for (const paragraph of body) expect(out).toContain(paragraph);
+
+    expect(out).not.toContain(note);
+  });
+
+  it("links the About page", () => {
+    expect(out).toContain(
+      `- [${content.llms.aboutName}](${URL_UNDER_TEST}${content.nav.about.href})`,
+    );
+  });
+
   it("lists the core stack joined like the page", () => {
     expect(out).toContain(`## ${content.llms.stackHeading}`);
     expect(out).toContain(content.hero.stack.join(LIST_SEPARATOR));

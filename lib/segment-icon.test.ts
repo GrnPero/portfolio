@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { content } from "@/lib/content";
 import {
   FAVICON_ICO,
   ICON_FILL,
@@ -18,8 +17,9 @@ import { CELL, SEGMENT_BOXES, SEGMENT_IDS, litSegments } from "@/lib/segments";
 const SIZES = Object.values(ICONS).map((icon) => icon.size);
 
 describe("ICON_GLYPH", () => {
-  it("is the first letter of the seven-segment name", () => {
-    expect(ICON_GLYPH).toBe(content.segmentName[0]);
+  it("is one letter the segment map can draw", () => {
+    expect(ICON_GLYPH).toHaveLength(1);
+    expect(() => litSegments(ICON_GLYPH)).not.toThrow();
   });
 });
 

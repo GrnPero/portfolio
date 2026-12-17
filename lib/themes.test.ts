@@ -5,7 +5,6 @@ import {
   MIN_UI_CONTRAST,
   contrastRatio,
 } from "@/lib/contrast";
-import { SEGMENT_LIGHT, segmentVars } from "@/lib/segments";
 import {
   DEFAULT_THEME,
   GLOW,
@@ -58,12 +57,7 @@ function upper(vars: Record<string, string>) {
 function expectedVars(key: (typeof THEME_KEYS)[number]) {
   return {
     ...Object.fromEntries(TOKENS.map((t) => [tokenVar(t), THEMES[key][t]])),
-    ...(isLightTheme(key)
-      ? {
-          ...upper(glowVars(GLOW.light)),
-          ...upper(segmentVars(SEGMENT_LIGHT.light)),
-        }
-      : {}),
+    ...(isLightTheme(key) ? upper(glowVars(GLOW.light)) : {}),
   };
 }
 
@@ -216,7 +210,6 @@ describe("globals.css", () => {
     expect(css["@theme static"]).toEqual({
       ...expectedVars(DEFAULT_THEME),
       ...upper(glowVars(GLOW.dark)),
-      ...upper(segmentVars(SEGMENT_LIGHT.dark)),
     });
   });
 

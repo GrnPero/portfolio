@@ -19,14 +19,14 @@ A two-page, monospace-minimalist portfolio at rodrigoalvarezcobarruvias.com: **H
 
 Next.js (App Router) with `output: 'export'`, Tailwind CSS v4 and TypeScript, deployed to Vercel on the free Hobby plan. No UI library.
 
-| Piece     | Choice                                | Notes                                                                           |
-| --------- | ------------------------------------- | ------------------------------------------------------------------------------- |
-| Framework | Next.js, static export                | All content rendered at build time; `images: { unoptimized: true }`             |
-| Styling   | Tailwind v4                           | Theme tokens as CSS variables; keyframes and segment/egg rules in `globals.css` |
-| Font      | JetBrains Mono via `next/font/google` | Weights 400, 500, 700, 800; self-hosted by Next                                 |
-| Tests     | Vitest                                | Pure modules in `lib/`, `*.test.ts` next to the file they test                  |
-| Hosting   | Vercel Hobby                          | Personal, non-commercial use; push to `main` auto-deploys                       |
-| Domain    | rodrigoalvarezcobarruvias.com         | Point DNS at Vercel                                                             |
+| Piece     | Choice                                | Notes                                                                   |
+| --------- | ------------------------------------- | ----------------------------------------------------------------------- |
+| Framework | Next.js, static export                | All content rendered at build time; `images: { unoptimized: true }`     |
+| Styling   | Tailwind v4                           | Theme tokens as CSS variables; keyframes and egg rules in `globals.css` |
+| Font      | JetBrains Mono via `next/font/google` | Weights 400, 500, 700, 800; self-hosted by Next                         |
+| Tests     | Vitest                                | Pure modules in `lib/`, `*.test.ts` next to the file they test          |
+| Hosting   | Vercel Hobby                          | Personal, non-commercial use; push to `main` auto-deploys               |
+| Domain    | rodrigoalvarezcobarruvias.com         | Point DNS at Vercel                                                     |
 
 **Repo layout**
 
@@ -35,7 +35,7 @@ app/
   layout.tsx          # font, metadata, JSON-LD, no-flash theme script
   page.tsx            # Home: hero + project sections from lib/content.ts
   about/page.tsx      # About: story, now playing, egg picker
-  globals.css         # tokens, keyframes, segment + egg styles
+  globals.css         # tokens, glow + egg styles
   llms.txt/route.ts   # force-static: writes out/llms.txt from lib/llms.ts
   favicon.png/route.ts  apple-touch-icon.png/route.ts  # force-static: render SegmentIcon to PNG
   favicon.ico/route.ts  # force-static: the favicon PNG wrapped in an ICO
@@ -47,13 +47,16 @@ components/           # flat: one file per section
   easter-egg/         # the one self-contained feature
     EggPicker.tsx     # 'use client'
     EggIcon.tsx       # whole + cracked SVG
-    crack.ts          # crackEgg(): switch, save, squeak unless muted
+    crack.ts          # crackEgg(): switch, save, squeak unless muted; resetTheme()
+    status.ts         # themeStatus(): the comment under the reset button
+    browser-state.ts  # saved theme + OS scheme as external stores
     sound.ts          # eggSound()
-    storage.ts        # theme + mute in localStorage
+    storage.ts        # theme + mute in localStorage, clearTheme()
 lib/
   content.ts          # copy, projects, links (typed)
   projects.ts         # validateProjects(): stack, category and bullet limits
-  sections.ts         # section order, hide-when-empty, nav links
+  sections.ts         # section order, hide-when-empty
+  page-metadata.ts    # pageMetadata(): per-page title, canonical, Open Graph, Twitter
   tabs.ts             # arrow-key / Home / End focus helper for the project tabs
   themes.ts           # 12 palettes + system theme map
   theme-script.ts     # no-flash inline <head> script
@@ -221,10 +224,10 @@ No music plays on the site; the only sound is the egg squeak.
 - Every word of content is in the static HTML; nothing important loads after mount.
 - Semantic markup: one `<h1>` per page (the full name on Home, `About` on `/about`), `<section>` per area, `<h2>` labels, `<article>` + `<h3>` per project, `<ul>` for bullets and stack.
 - Tech names in plain text, official spelling: Laravel, Next.js, TypeScript, PostgreSQL. No icon-only badges.
-- JSON-LD `Person` in `<head>`: name, jobTitle "Full-Stack Engineer", url, `sameAs` (GitHub, LinkedIn), `knowsAbout` (core stack). `lib/json-ld.ts` builds it from `content` and escapes `<` before it is inlined.
+- JSON-LD `Person` in `<head>`: name, jobTitle "Full-Stack Engineer", url, `sameAs` (GitHub, LinkedIn), `knowsAbout` (the five core stack items). `lib/json-ld.ts` builds it from `content` and escapes `<` before it is inlined.
 - Each route has its own metadata and canonical URL (`/` and `/about`). Home: title "Rodrigo Alvarez Cobarruvias — Full-Stack Engineer", description from the hero lead, canonical URL, Open Graph and `summary_large_image` Twitter tags. The copy lives in `content.meta`; `SITE_URL` in `lib/content.ts` is the canonical origin (a constant: it is the same on every environment, and Vercel previews must still point at production).
 - Open Graph image: `public/og.png`, a 1200 × 630 screenshot of the built site's hero in Glass Beach, listed in `metadata.openGraph.images` with its alt text from `content.meta.ogImage`. Not the `opengraph-image.png` file convention: Turbopack ignores `opengraph-image.alt.txt`, so it would ship no alt. Re-take it when the hero changes: build, serve `out/`, and capture at a 1200 × 630 viewport with reduced motion and everything below the hero hidden (a one-off Playwright script or Chrome DevTools' device toolbar). `lib/og-image.test.ts` checks the file's size against the metadata.
-- `/llms.txt`: a Markdown summary in the llms.txt format (name, summary, lead, stack, visible project sections, links), built by `lib/llms.ts` from `content` and written to `out/llms.txt` by a force-static route, so it can't drift from the page. Each project nests its stack, then its demo video's watch link (from `media.src` when the media is YouTube) and its bullets; a featured project with no repo adds the same `code shared on request` note the panel shows, so the file never implies a repo that isn't there.
+- `/llms.txt`: a Markdown summary in the llms.txt format (name, summary, lead, stack, visible project sections, the About copy, links), built by `lib/llms.ts` from `content` and written to `out/llms.txt` by a force-static route, so it can't drift from the page. Each project nests its stack, then its demo video's watch link (from `media.src` when the media is YouTube) and its bullets; a featured project with no repo adds the same `code on request` note the panel shows, so the file never implies a repo that isn't there.
 - Favicon: a seven-segment `r` in Glass Beach, lit bars glowing and the rest ghosted, skewed. `components/SegmentIcon.tsx` draws it from `lib/segments.ts`, and force-static routes render it with `ImageResponse` to `/favicon.png` (32px, rounded) and `/apple-touch-icon.png` (180px, square). Routes with a `.png` folder name rather than the `icon.tsx` convention, whose export has no file extension. `/favicon.ico` is the same 32px PNG behind an ICO header (`pngToIco()` in `lib/ico.ts`), for clients that request it by convention without reading the `<link>` tags; it isn't linked in `<head>`.
 - Not in static HTML (Home or About): the egg list, its theme labels and its albums. The now-playing album is content, not part of the picker, so it ships in the HTML even when it matches a theme's album (Glass Beach does).
 
@@ -239,7 +242,7 @@ No music plays on the site; the only sound is the egg squeak.
 **Responsive**
 
 - 720px column on desktop, full width with 24px padding on phones.
-- Segment name scales with `clamp()`; header and meta rows wrap; the egg pills wrap.
+- The header nav, core stack list and egg pills wrap.
 - Check at 390px: the name, the tab row and the terminal must not overflow.
 
 ## v2: Blog
@@ -259,7 +262,7 @@ Build in this order; each step leaves a working, deployable site.
 - [x] `themes.ts` + `globals.css` tokens; no-flash theme script in `<head>`
 - [x] `content.ts` with types and v1 data; sections hidden when empty
 - [x] Header, Hero (copy, glow highlight, meta row), Footer
-- [x] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing
+- [x] `SegmentName` with blink, flicker, hidden `<h1>` and `clamp()` sizing (removed in v2)
 - [x] Coming soon + Archive lists
 - [x] Featured projects tabs (test with sample data, then empty it)
 - [x] Now-playing terminal + gist fetch with repo fallback
@@ -271,7 +274,7 @@ Build in this order; each step leaves a working, deployable site.
 **v2** ([epic 483](https://app.shortcut.com/personal-projects-15/epic/483))
 
 - [x] Intake Desk in Featured with its demo video (sc-484)
-- [ ] Recruiter-first refactor: new Home hero and project cards, `/about`, Light theme following the system setting (sc-485)
+- [x] Recruiter-first refactor: new Home hero and project cards, `/about`, Light theme following the system setting (sc-485)
 
 **Placeholders to fill**
 

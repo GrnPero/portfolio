@@ -96,8 +96,6 @@ export type Content = {
   };
   /** The header's `~/rodrigo_` link home: prefix in a1, cursor in a2. */
   wordmark: { prefix: string; name: string; cursor: string };
-  /** Letters drawn by the seven-segment name. */
-  segmentName: string;
   status: string;
   /** The hero copy under the name. */
   hero: {
@@ -146,7 +144,11 @@ export type Content = {
   /** Headings and link names for `/llms.txt`, the plain-text summary for AI tools. */
   llms: {
     stackHeading: string;
+    /** Heading for the About copy. */
+    aboutHeading: string;
     linksHeading: string;
+    /** Link name for the About page. */
+    aboutName: string;
     /** Prefix for a featured project's demo link. */
     demoLabel: string;
     /** Prefix for a project's stack line. */
@@ -281,11 +283,10 @@ export const content: Content = {
       path: "/og.png",
       width: 1200,
       height: 630,
-      alt: "Rodrigo Alvarez Cobarruvias's portfolio: the name in teal seven-segment digits above the intro, status and stack.",
+      alt: "Rodrigo Alvarez Cobarruvias's portfolio: his name in large bold type above the intro, with Laravel, React and TypeScript glowing, his open-to-work status and his core stack.",
     },
   },
   wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
-  segmentName: "rOdrIGO",
   status: "open to full-time roles",
   hero: {
     lead: [
@@ -350,7 +351,9 @@ export const content: Content = {
   },
   llms: {
     stackHeading: "Stack",
+    aboutHeading: "About",
     linksHeading: "Links",
+    aboutName: "About",
     demoLabel: "demo:",
     stackLabel: "stack:",
     statusLabel: "status:",
