@@ -106,6 +106,8 @@ export type Content = {
   listTags: Record<ListSectionKey, string>;
   /** Prefix for a project's stack line. */
   stackLabel: string;
+  /** Shown in a featured panel's meta row in place of the repo link when the repo is private. */
+  repoOnRequest: string;
   /** The solid tag beside a featured project's title; a status with no entry gets no tag. */
   featuredTags: Partial<Record<Project["status"], string>>;
   /** The link that closes each featured panel: `next: halibut →`, or `← back: halibut` on the last one. */
@@ -135,6 +137,26 @@ export type Content = {
   };
   featured: FeaturedProject[];
 } & Record<ListSectionKey, Project[]>;
+
+/** Intake Desk, the AI patient-intake demo. Its repo is private. */
+const intakeDesk: FeaturedProject = {
+  slug: "intake-desk",
+  name: "Intake Desk",
+  category: "healthcare · AI",
+  hook: "Messy patient intake forms become reviewed, structured data, with AI extraction, human review and automated accuracy tests. All data is synthetic, and the app follows HIPAA-style practices.",
+  bullets: [
+    "Signed partner webhooks; identifiers are stripped before any model call, and every call is logged with its cost and latency.",
+    "Uncertain or urgent extractions go to a reviewer, who sees the evidence and saves corrections as a diff.",
+    "An eval gate in CI fails any PR that drops field accuracy or misses an urgent case.",
+  ],
+  stack: ["Laravel", "React", "PostgreSQL", "Redis", "Claude API"],
+  media: {
+    kind: "youtube",
+    src: "6D6JhiYlROc",
+    alt: "Intake Desk demo: an intake from webhook to review, a worse prompt failing the eval gate, and what happens after approval",
+  },
+  status: "shipped",
+};
 
 /** Halibut, the job search helper being built now. */
 const halibut: Project = {
@@ -267,7 +289,7 @@ export const content: Content = {
     stack: ["Laravel", "React", "TypeScript", "PostgreSQL"],
     labels: { status: "status:", stack: "stack:" },
   },
-  featured: [],
+  featured: [intakeDesk],
   comingSoon: [halibut],
   archive: [ventSpace, myAdventureLog],
   links: {
@@ -306,6 +328,7 @@ export const content: Content = {
   },
   listTags: { comingSoon: "[soon]", archive: "[archived]" },
   stackLabel: "stack:",
+  repoOnRequest: "code shared on request",
   featuredTags: { building: "building", shipped: "shipped" },
   tabNav: { next: "next:", back: "← back:", arrow: "→" },
   nowPlaying: {

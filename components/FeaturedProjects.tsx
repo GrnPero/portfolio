@@ -6,6 +6,12 @@ import type { SectionId } from "@/lib/sections";
 /** Embeds demo videos without YouTube's tracking cookies until the visitor presses play. */
 export const YOUTUBE_EMBED_URL = "https://www.youtube-nocookie.com/embed/";
 
+/**
+ * Player options: suggested videos from the uploader's channel only (YouTube no longer allows none),
+ * and captions off by default, since the demos have them burned in.
+ */
+export const YOUTUBE_EMBED_PARAMS = "?rel=0&cc_load_policy=0";
+
 /** What the YouTube player may use; the set YouTube's own embed code asks for. */
 const YOUTUBE_ALLOW =
   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -26,7 +32,7 @@ function Media({ media }: { media: FeaturedProject["media"] }) {
         <Image src={media.src} alt={media.alt} fill className="object-cover" />
       ) : (
         <iframe
-          src={`${YOUTUBE_EMBED_URL}${media.src}`}
+          src={`${YOUTUBE_EMBED_URL}${media.src}${YOUTUBE_EMBED_PARAMS}`}
           title={media.alt}
           loading="lazy"
           allow={YOUTUBE_ALLOW}
@@ -41,7 +47,7 @@ function Media({ media }: { media: FeaturedProject["media"] }) {
 }
 
 /**
- * One featured project's panel body: title and tag, hook, media, bullets, then stack and repo link.
+ * One featured project's panel body: title and tag, hook, media, bullets, then stack and repo link (or the code-on-request note).
  *
  * @param props - The project to show.
  * @returns The article; the tab row and `next` link come from `ProjectTabs`.
@@ -77,10 +83,12 @@ function FeaturedPanel({ project: p }: { project: FeaturedProject }) {
         <p>
           {content.stackLabel} {p.stack.join(LIST_SEPARATOR)}
         </p>
-        {p.repo && (
+        {p.repo ? (
           <a href={p.repo} target="_blank" rel="noopener" className="text-a1">
             {content.linkLabels.github}
           </a>
+        ) : (
+          <p>{content.repoOnRequest}</p>
         )}
       </div>
     </article>

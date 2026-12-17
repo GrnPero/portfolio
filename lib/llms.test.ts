@@ -71,12 +71,11 @@ describe("llmsTxt", () => {
   });
 
   it("leaves out an empty project section", () => {
-    const empty: Content = { ...content, archive: [] };
+    const empty: Content = { ...content, archive: [], featured: [] };
+    const text = llmsTxt(empty, URL_UNDER_TEST);
 
-    expect(llmsTxt(empty, URL_UNDER_TEST)).not.toContain(
-      `## ${content.sectionLabels.archive}`,
-    );
-    expect(out).not.toContain(`## ${content.sectionLabels.featured}`);
+    expect(text).not.toContain(`## ${content.sectionLabels.archive}`);
+    expect(text).not.toContain(`## ${content.sectionLabels.featured}`);
   });
 
   it("links a featured project's repo and lists its bullets", () => {
