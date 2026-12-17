@@ -13,7 +13,7 @@ v1 is a single-page, monospace-minimalist portfolio at rodrigoalvarezcobarruvias
 - Bots and recruiters' AI tools read a clean, static page. Personality (themes, eggs, sound) is client-only and hidden behind a click.
 - Glass Beach is the default theme. Ten more album themes are unlockable through the Easter egg.
 
-**v1 ships:** hero, Coming soon (Halibut), Archive (VentSpace, MyAdventureLog), now-playing terminal, footer. **Built but hidden in v1:** Featured projects with tabs (empty until Halibut ships). **Later:** markdown articles (v2).
+**v1 ships:** hero, Coming soon (Halibut), Archive (VentSpace, MyAdventureLog), now-playing terminal, footer. **Built but hidden in v1:** Featured projects with tabs. **v2 adds:** Intake Desk in Featured with its demo video, which turns the section on; markdown articles come later.
 
 **Mockups:** [Portfolio v1 canvas](https://claude.ai/artifact/Qw4TRgFrfymH7o64rHHyfB). The Glass Beach board is the reference; its Featured projects use sample data. The board's source, `Main.dc.html`, goes in the repo at `docs/mockup/` and holds the exact values to port.
 
@@ -86,7 +86,7 @@ One centered column, `max-width: 720px`, 24px side padding (56px top, 72px botto
    - Lead (17px): _Hi, I'm Rodrigo Alvarez Cobarruvias, a full-stack engineer building with Laravel, React and TypeScript. I learned Laravel reading the docs on my breaks at a UPS warehouse, and_ **I've been shipping ever since** _(glow highlight)._
    - Muted line: _\~3 years building APIs, webhooks, and React and React Native apps across mortgage lending, healthcare and real estate._
    - Meta row (13px, muted): `● status: open to full-time roles` · `stack: Laravel · React · TypeScript · PostgreSQL`.
-3. **Featured projects** (hidden when empty). Label, terminal-style tab row, one panel per project: title + solid `building` tag, one-line hook, 16:9 media slot, 3 `›` bullets, `stack:` line + `github ↗`, and a `next: <project> →` link at the panel's end.
+3. **Featured projects** (hidden when empty). Label, terminal-style tab row, one panel per project: title + solid `building` or `shipped` tag, one-line hook, 16:9 media slot, 3 `›` bullets, `stack:` line + `github ↗` (muted `code shared on request` when the repo is private), and a `next: <project> →` link at the panel's end once there are two or more projects.
 4. **Coming soon** (hidden when empty). One row per project (`components/ProjectList.tsx`): bold name, one-line hook (14px, muted) and, 8px below it, a `stack:` line (13px, muted, as in Featured), with a `[soon]` tag (12px, a3) on the right. No links.
 5. **Archive** (hidden when empty). Same row as Coming soon, with an `[archived]` tag in muted.
 6. **Now playing.** macOS-style terminal window (`rodrigo — zsh`): 72px cover, `rodrigo@site ~ % now-playing --week`, `♪ Artist — Album  listen ↗`, `# site theme: glass-beach  [ change theme ▾ ]`.
@@ -131,7 +131,7 @@ export const content: Content = {
     stack: ["Laravel", "React", "TypeScript", "PostgreSQL"],
     labels: { status: "status:", stack: "stack:" },
   },
-  featured: [],
+  featured: [intakeDesk],
   comingSoon: [halibut],
   archive: [ventSpace, myAdventureLog],
   links: {
@@ -173,7 +173,7 @@ export type NowPlaying = {
 
 | Section     | Entries                                                                                                                                                                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Featured    | none (section hidden)                                                                                                                                                                                                                                            |
+| Featured    | v1: none (section hidden). v2: Intake Desk, AI patient-intake demo with synthetic data and HIPAA-style practices; 2-minute YouTube demo, private repo (code shared on request). Laravel · React · PostgreSQL · Redis · Claude API                                |
 | Coming soon | Halibut: personal job search helper; JSearch, Larajobs and Gmail alerts in one feed, matched against the resume. Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · PostgreSQL · pgvector · Prisma · Better Auth · Zod · Claude API · OpenAI API · Vitest |
 | Archive     | VentSpace: write a vent, get one kind AI reply; nothing stored; since taken offline (private repo, no link). Stack as shipped: React · TypeScript · Vite · Material UI · Firebase Cloud Functions · Cloud Firestore · OpenAI API · Jest                          |
 |             | MyAdventureLog: first mobile app, shipped to Google Play, since retired. Stack taken from its server, Android app and landing page repos                                                                                                                         |
@@ -219,7 +219,7 @@ Three values differ from the mockup so every text token reaches 4.5:1 on both `b
 
 **Glow highlight.** "I've been shipping ever since" in a1, weight 500, no background, `text-shadow: 0 0 6px` a1 65% `, 0 0 16px` a1 35% (30% / 18% and a 14px outer blur on light themes). The `.glow` rule in `globals.css` mixes a1 with `color-mix()` and reads its strength from `--glow-near`, `--glow-far` and `--glow-far-blur`. The dark values sit in `@theme`, and the four light themes override them. `GLOW`, `glowVars()` and `isLightTheme()` in `lib/themes.ts` hold the values, and `lib/themes.test.ts` checks the CSS against them. The seven-segment glow and ghost can reuse `isLightTheme()`.
 
-**Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation (wraps around; Home/End jump to the ends; `nextTabIndex()` in `lib/tabs.ts`), 44px tall. The selected tab sits on the panel colour with a 2px a1 top edge; idle tabs keep a transparent 2px edge so the row doesn't shift. Tabs and the closing link show the project's slug, terminal-style. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. `FeaturedProjects` renders the panels on the server and passes them to the small `'use client'` `ProjectTabs`, which only tracks the selected tab. The first tab is the strongest project. No counter; the `next: … →` / `← back` button closes each panel and moves focus to the new tab. Media is required on a featured project: an image, or a demo video on YouTube embedded through `youtube-nocookie.com`, lazy-loaded so a hidden panel's player doesn't load.
+**Project tabs.** Real tabs: `role="tablist"`, `role="tab"` + `aria-selected`, arrow-key navigation (wraps around; Home/End jump to the ends; `nextTabIndex()` in `lib/tabs.ts`), 44px tall. The selected tab sits on the panel colour with a 2px a1 top edge; idle tabs keep a transparent 2px edge so the row doesn't shift. Tabs and the closing link show the project's slug, terminal-style. Every panel renders into the HTML; inactive panels get `hidden`, so parsers read all of them. `FeaturedProjects` renders the panels on the server and passes them to the small `'use client'` `ProjectTabs`, which only tracks the selected tab. The first tab is the strongest project. No counter; the `next: … →` / `← back` button closes each panel and moves focus to the new tab. Media is required on a featured project: an image, or a demo video on YouTube embedded through `youtube-nocookie.com`, lazy-loaded so a hidden panel's player doesn't load. The embed adds `rel=0` (suggested videos only from the uploader's channel; YouTube no longer allows none) and `cc_load_policy=0` (captions start off, since the demos have them burned in).
 
 **Now-playing terminal.** 10px radius, 1px line border, panel background, title bar with #FF5F57 / #FEBC2E / #28C840 dots and centered `rodrigo — zsh`. Body: 72px cover, prompt line, album line with `listen ↗`, theme line with the Easter-egg toggle. The body is a two-column grid: the cover spans the three text lines, and the egg list, once open, spans both columns below. `NowPlayingAlbum` takes `EggPicker` as children for the theme line and list. The box is server-rendered with the fallback album (`NowPlaying`); the small `'use client'` `NowPlayingAlbum` swaps in the gist album on mount. The whole theme line and the egg list are client-only.
 
@@ -313,6 +313,10 @@ Build in this order; each step leaves a working, deployable site.
 - [x] JSON-LD, metadata, OG image, `llms.txt`, favicon
 - [x] Reduced-motion pass; 390px phone pass; contrast check on all 11 themes
 - [x] Lighthouse run, then ship
+
+**v2** ([epic 483](https://app.shortcut.com/personal-projects-15/epic/483))
+
+- [x] Intake Desk in Featured with its demo video (sc-484)
 
 **Placeholders to fill**
 
