@@ -14,21 +14,11 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "700", "800"],
 });
 
-/** The home page's path; canonical and Open Graph URLs resolve it against SITE_URL. */
-const HOME_PATH = "/";
-
-/**
- * The preview image, listed explicitly: Turbopack ignores `opengraph-image.alt.txt`, so the file convention would ship no alt.
- */
-const { path, ...ogImageRest } = content.meta.ogImage;
-const ogImage = { url: path, ...ogImageRest };
-
-/** Title, description, canonical URL and link-preview tags. */
+/** Site-wide metadata: the origin, icons and a fallback title. Each page adds its own via `pageMetadata()`. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: content.meta.title,
   description: content.meta.description,
-  alternates: { canonical: HOME_PATH },
   icons: {
     icon: [
       {
@@ -44,21 +34,6 @@ export const metadata: Metadata = {
         sizes: iconSizes(ICONS.apple.size),
       },
     ],
-  },
-  openGraph: {
-    type: "website",
-    url: HOME_PATH,
-    siteName: content.meta.siteName,
-    title: content.meta.title,
-    description: content.meta.description,
-    locale: content.meta.locale,
-    images: [ogImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: content.meta.title,
-    description: content.meta.description,
-    images: [ogImage],
   },
 };
 

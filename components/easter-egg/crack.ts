@@ -1,4 +1,31 @@
-import type { ThemeKey } from "@/lib/themes";
+import { type ThemeKey, systemTheme } from "@/lib/themes";
+
+/** What resetting does; EggPicker passes the real ones, tests pass fakes. */
+export type ResetEffects = {
+  /** Forgets the saved theme. */
+  clear: () => void;
+  /** Sets the theme on the page. */
+  apply: (key: ThemeKey) => void;
+};
+
+/**
+ * Resets to the system setting: forgets the saved theme, then shows the one the OS maps to.
+ *
+ * @param prefersLight - Whether the OS prefers a light colour scheme.
+ * @param effects - The side effects to run.
+ * @returns The theme now on the page.
+ */
+export function resetTheme(
+  prefersLight: boolean,
+  { clear, apply }: ResetEffects,
+): ThemeKey {
+  const key = systemTheme(prefersLight);
+
+  clear();
+  apply(key);
+
+  return key;
+}
 
 /** What cracking an egg does; EggPicker passes the real ones, tests pass fakes. */
 export type CrackEffects = {

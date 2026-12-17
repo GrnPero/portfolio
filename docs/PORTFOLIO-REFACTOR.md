@@ -11,7 +11,7 @@ Goal: the site should read fast for recruiters and hiring managers: tech stack u
 
 ### Header (every page)
 
-- Left: plain `rodrigo` wordmark, bold, links home. (Removes `~/rodrigo_`.)
+- Left: the `~/rodrigo_` wordmark (`~/` in accent 1, `_` in accent 2), bold, links home. (Kept from v1; the mockup's plain `rodrigo` was dropped.)
 - Right nav: `about / github ↗ / linkedin ↗ / resume ↗`.
   - GitHub and LinkedIn use the full foreground color; `about` and `resume` stay muted.
   - On About, `about` gets `aria-current="page"` and the accent color.

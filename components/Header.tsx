@@ -14,20 +14,23 @@ const STRONG_LINKS = ["github", "linkedin"];
 const LINK_BOX = "inline-flex min-h-11 items-center";
 
 /**
- * Site header: the `rodrigo` wordmark and the slash-separated nav.
+ * Site header: the `~/rodrigo_` wordmark and the slash-separated nav.
  *
  * @param props - `current` marks the page being shown, so its nav link gets `aria-current` and the accent colour.
  * @returns The header.
  */
 export default function Header({ current }: { current?: "about" }) {
   const { about, links } = content.nav;
+  const { prefix, name, cursor } = content.wordmark;
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-3 text-nav">
       {/* Not <Link>: on the same page Next skips the scroll after the first click (PR #13 review) */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href={HOME_HREF} className={`${LINK_BOX} font-bold`}>
-        {content.wordmark}
+        <span className="text-a1">{prefix}</span>
+        {name}
+        <span className="text-a2">{cursor}</span>
       </a>
       <nav aria-label="Main" className="flex flex-wrap items-center gap-x-2.5">
         <a

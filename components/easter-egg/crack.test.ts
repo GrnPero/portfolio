@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { crackEgg } from "@/components/easter-egg/crack";
-import { DEFAULT_THEME, type ThemeKey } from "@/lib/themes";
+import { crackEgg, resetTheme } from "@/components/easter-egg/crack";
+import { DEFAULT_THEME, SYSTEM_THEMES, type ThemeKey } from "@/lib/themes";
 
 /** A theme other than the default, to switch to. */
 const NEXT: ThemeKey = "casio-dad";
@@ -51,5 +51,32 @@ describe("crackEgg", () => {
     expect(fx.apply).not.toHaveBeenCalled();
     expect(fx.save).not.toHaveBeenCalled();
     expect(fx.play).not.toHaveBeenCalled();
+  });
+});
+
+describe("resetTheme", () => {
+  it.each([
+    [false, SYSTEM_THEMES.dark],
+    [true, SYSTEM_THEMES.light],
+  ])(
+    "clears the saved theme and applies the system one (light = %s)",
+    (prefersLight, expected) => {
+      const fx = { clear: vi.fn(), apply: vi.fn() };
+
+      expect(resetTheme(prefersLight, fx)).toBe(expected);
+      expect(fx.clear).toHaveBeenCalledOnce();
+      expect(fx.apply).toHaveBeenCalledExactlyOnceWith(expected);
+    },
+  );
+
+  it("clears before it applies, so the page never shows a stale save", () => {
+    const order: string[] = [];
+
+    resetTheme(false, {
+      clear: () => order.push("clear"),
+      apply: () => order.push("apply"),
+    });
+
+    expect(order).toEqual(["clear", "apply"]);
   });
 });

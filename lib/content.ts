@@ -94,8 +94,8 @@ export type Content = {
     /** The link-preview image in `public/`: a 1200 × 630 screenshot of the hero in Glass Beach. */
     ogImage: { path: string; alt: string; width: number; height: number };
   };
-  /** The header's wordmark, a bold link home. */
-  wordmark: string;
+  /** The header's `~/rodrigo_` link home: prefix in a1, cursor in a2. */
+  wordmark: { prefix: string; name: string; cursor: string };
   /** Letters drawn by the seven-segment name. */
   segmentName: string;
   status: string;
@@ -158,6 +158,21 @@ export type Content = {
     /** Plain link names: the page's labels carry ↗, which reads as noise in Markdown. */
     linkNames: Record<LinkKey, string>;
   };
+  /** The About page: its metadata and copy. */
+  about: {
+    /** The page's `<h1>`. */
+    heading: string;
+    /** The `<title>` and Open Graph title. */
+    title: string;
+    /** The meta and Open Graph description. */
+    description: string;
+    /** The first paragraph, set at lead size. */
+    lead: string;
+    /** The paragraphs after it. */
+    body: string[];
+    /** The closing paragraph, muted; it points at the egg picker. */
+    note: string;
+  };
   featured: FeaturedProject[];
 } & Record<ListSectionKey, Project[]>;
 
@@ -215,6 +230,20 @@ export type EggPickerCopy = {
   ariaLabelPrefix: string;
   /** The squeak's on/off toggle beside the list command. */
   mute: string;
+  /** The command the reset button "runs". */
+  resetCommand: string;
+  /** The reset button; disabled when nothing is saved. */
+  reset: string;
+  /** Starts the status comment while nothing is saved, before the OS scheme. */
+  followingSystem: string;
+  /** Between the OS scheme and the theme it maps to. */
+  arrow: string;
+  /** How each OS colour scheme reads in the status comment. */
+  schemeLabels: { dark: string; light: string };
+  /** Starts the status comment when a theme is saved, before its label. */
+  saved: string;
+  /** Ends the status comment when a theme is saved. */
+  savedNote: string;
 };
 
 /**
@@ -229,6 +258,13 @@ export const eggPickerCopy: EggPickerCopy = {
   listNote: "# pick an egg",
   ariaLabelPrefix: "theme: ",
   mute: "--mute",
+  resetCommand: "theme --reset",
+  reset: "[ reset to system ]",
+  followingSystem: "# following your system:",
+  arrow: "→",
+  schemeLabels: { dark: "dark", light: "light" },
+  saved: "# saved:",
+  savedNote: "(sticks until you reset)",
 };
 
 /** All copy and data for the site, read at build time and baked into the static HTML. */
@@ -248,7 +284,7 @@ export const content: Content = {
       alt: "Rodrigo Alvarez Cobarruvias's portfolio: the name in teal seven-segment digits above the intro, status and stack.",
     },
   },
-  wordmark: "rodrigo",
+  wordmark: { prefix: "~/", name: "rodrigo", cursor: "_" },
   segmentName: "rOdrIGO",
   status: "open to full-time roles",
   hero: {
@@ -274,6 +310,19 @@ export const content: Content = {
     aboutLink: { label: "more about me →", href: "/about" },
     stackLabel: "Core stack",
     stack: ["Laravel", "React", "React Native", "TypeScript", "PostgreSQL"],
+  },
+  about: {
+    heading: "About",
+    title: "About — Rodrigo Alvarez Cobarruvias",
+    description:
+      "Rodrigo Alvarez Cobarruvias studied Computer Systems at CSUSB, learned Laravel at a UPS warehouse and has spent about 3 years building full-stack apps.",
+    lead: "I studied Computer Systems at CSUSB and got into Laravel in 2020 through side projects. I was working at a UPS warehouse at the time, and I learned it by reading the docs during downtime. That turned into my first job as a backend API developer.",
+    body: [
+      "Since then I've spent ~3 years building full-stack Laravel apps: APIs, webhooks, React and Livewire front ends, and a React Native app for surgical staff that ran on kiosk tablets. Along the way I got a little obsessed with ports and migrations.",
+      "I love building, reading documentation and trying new things. I'm a Laravel fanboy at heart. Back in 2021, before my first dev job, I sent a PR to the Laravel docs. Taylor Otwell closed it with \"I'm not sure all this context is necessary.\" Fair. I'm framing it.",
+      "Outside of code, I play guitar, produce in REAPER and I'm working toward my own metalcore EP. I also fish Southern California piers (Long Beach, San Pedro, Santa Monica) with my girlfriend, and I cook what I catch.",
+    ],
+    note: "Every theme on this site except light is one of my favorite albums. Crack an egg below to try one.",
   },
   featured: [intakeDesk],
   past: [ventSpace, myAdventureLog],

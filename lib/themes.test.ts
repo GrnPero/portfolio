@@ -17,6 +17,7 @@ import {
   glowVars,
   isLightTheme,
   isThemeKey,
+  systemTheme,
   tokenVar,
 } from "@/lib/themes";
 
@@ -230,6 +231,13 @@ describe("globals.css", () => {
     const keys = Object.keys(css).filter((k) => k !== "@theme static");
 
     expect(keys.every(isThemeKey)).toBe(true);
+  });
+});
+
+describe("systemTheme", () => {
+  it("maps a light OS to Light and a dark OS to the default", () => {
+    expect(systemTheme(true)).toBe(SYSTEM_THEMES.light);
+    expect(systemTheme(false)).toBe(SYSTEM_THEMES.dark);
   });
 });
 

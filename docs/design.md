@@ -79,7 +79,7 @@ Layout rule: flat components; a folder only for a self-contained feature with it
 
 Both routes share `PageShell`: one centered column, `max-width: 720px`, 24px side padding, Header and Footer. Font sizes and the column width are rem tokens in `globals.css` (`--text-body`, `--text-lead`, `--text-nav`, `--text-meta`, `--text-display`, `--container-page`), so text follows the browser's font-size setting. Section labels: 12px, bold, 0.14em letter-spacing, uppercase, accent 2 (`.section-label`).
 
-**Header (both pages).** Plain bold `rodrigo`, linking home. Nav: `about / github ↗ / linkedin ↗ / resume ↗`; github and linkedin in the full foreground colour, `about` and `resume` muted. On About, `about` gets `aria-current="page"` and the accent colour. The resume is `/resume.pdf`.
+**Header (both pages).** The `~/rodrigo_` wordmark (`~/` in a1, `_` in a2), linking home. Nav: `about / github ↗ / linkedin ↗ / resume ↗`; github and linkedin in the full foreground colour, `about` and `resume` muted. On About, `about` gets `aria-current="page"` and the accent colour. The resume is `/resume.pdf`.
 
 **Footer (both pages).** One row: `email me` (mailto) on the left, `© <year> rodrigo · built with Next.js` on the right. The year is the build year (`new Date().getFullYear()` runs at build time).
 

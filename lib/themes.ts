@@ -214,6 +214,16 @@ export const SYSTEM_THEMES = {
   light: "light",
 } as const satisfies Record<"dark" | "light", ThemeKey>;
 
+/**
+ * Picks the theme the system setting maps to.
+ *
+ * @param prefersLight - Whether the OS prefers a light colour scheme.
+ * @returns The Light theme for a light OS, otherwise the default dark one.
+ */
+export function systemTheme(prefersLight: boolean): ThemeKey {
+  return prefersLight ? SYSTEM_THEMES.light : SYSTEM_THEMES.dark;
+}
+
 /** The media query the head script uses to detect a light OS. */
 export const LIGHT_SCHEME_QUERY = "(prefers-color-scheme: light)";
 
