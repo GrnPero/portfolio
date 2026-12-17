@@ -20,7 +20,7 @@
   --color-a3: #f07ab0;
   --glow-near: 65%;
   --glow-far: 35%;
-  --glow-far-blur: 16px;
+  --glow-far-blur: 1rem;
   --seg-glow: 55%;
   --seg-ghost: 9%;
 }
@@ -98,7 +98,7 @@
 
   /* The hero's "I've been shipping ever since": a1 text with a two-layer glow, softer on light themes. */
   .glow {
-    --glow-near-blur: 6px;
+    --glow-near-blur: 0.375rem;
 
     @apply bg-transparent px-0.5 font-medium text-a1;
 
@@ -215,7 +215,7 @@
   }
 }
 
-/* The other 10 album themes. Unlayered, so they beat the @theme defaults on <html>. */
+/* The other 11 themes (10 albums and Light). Unlayered, so they beat the @theme defaults on <html>. */
 [data-theme="away-with-words"] {
   --color-bg: #fbf6f4;
   --color-fg: #141414;
@@ -228,7 +228,7 @@
   --color-a3: #a8465c;
   --glow-near: 30%;
   --glow-far: 18%;
-  --glow-far-blur: 14px;
+  --glow-far-blur: 0.875rem;
   --seg-glow: 25%;
   --seg-ghost: 12%;
 }
@@ -245,7 +245,7 @@
   --color-a3: #7e3a44;
   --glow-near: 30%;
   --glow-far: 18%;
-  --glow-far-blur: 14px;
+  --glow-far-blur: 0.875rem;
   --seg-glow: 25%;
   --seg-ghost: 12%;
 }
@@ -262,7 +262,7 @@
   --color-a3: #706152;
   --glow-near: 30%;
   --glow-far: 18%;
-  --glow-far-blur: 14px;
+  --glow-far-blur: 0.875rem;
   --seg-glow: 25%;
   --seg-ghost: 12%;
 }
@@ -303,7 +303,7 @@
   --color-a3: #7d6010;
   --glow-near: 30%;
   --glow-far: 18%;
-  --glow-far-blur: 14px;
+  --glow-far-blur: 0.875rem;
   --seg-glow: 25%;
   --seg-ghost: 12%;
 }
@@ -354,4 +354,21 @@
   --color-on-a1: #0c0b0b;
   --color-a2: #5b8bea;
   --color-a3: #cdae7e;
+}
+
+[data-theme="light"] {
+  --color-bg: #f7f7f4;
+  --color-fg: #16161a;
+  --color-muted: #5c6070;
+  --color-line: #deded8;
+  --color-panel: #efefea;
+  --color-a1: #0b766d;
+  --color-on-a1: #ffffff;
+  --color-a2: #b8323d;
+  --color-a3: #9a3a6e;
+  --glow-near: 30%;
+  --glow-far: 18%;
+  --glow-far-blur: 0.875rem;
+  --seg-glow: 25%;
+  --seg-ghost: 12%;
 }

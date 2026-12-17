@@ -1,7 +1,10 @@
 import { THEME_STORAGE_KEY, type ThemeKey, isThemeKey } from "@/lib/themes";
 
 /** The part of the Web Storage API this module uses; tests pass a fake. */
-export type KeyValueStorage = Pick<Storage, "getItem" | "setItem">;
+export type KeyValueStorage = Pick<
+  Storage,
+  "getItem" | "setItem" | "removeItem"
+>;
 
 /** The localStorage key that holds the squeak setting. */
 export const EGG_SOUND_STORAGE_KEY = "egg-sound";
@@ -51,6 +54,19 @@ export function writeTheme(key: ThemeKey, storage?: KeyValueStorage): void {
     resolve(storage)?.setItem(THEME_STORAGE_KEY, key);
   } catch {
     // Blocked or full: the theme still applies for this visit.
+  }
+}
+
+/**
+ * Forgets the saved theme, so the site follows the system setting again; does nothing when storage is blocked.
+ *
+ * @param storage - Where to clear; defaults to localStorage.
+ */
+export function clearTheme(storage?: KeyValueStorage): void {
+  try {
+    resolve(storage)?.removeItem(THEME_STORAGE_KEY);
+  } catch {
+    // Blocked: nothing was saved there anyway.
   }
 }
 

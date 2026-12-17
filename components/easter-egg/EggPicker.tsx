@@ -6,6 +6,7 @@ import EggIcon from "@/components/easter-egg/EggIcon";
 import { eggSound } from "@/components/easter-egg/sound";
 import {
   readMuted,
+  readTheme,
   writeMuted,
   writeTheme,
 } from "@/components/easter-egg/storage";
@@ -153,6 +154,7 @@ export default function EggPicker({
                     onClick={() =>
                       crackEgg(theme, key, {
                         muted: isMuted,
+                        isSaved: readTheme() !== null,
                         apply: applyTheme,
                         save: writeTheme,
                         play: eggSound,

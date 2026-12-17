@@ -128,7 +128,7 @@ describe("llmsTxt", () => {
   it("never names a theme label or theme album", () => {
     for (const theme of Object.values(THEMES)) {
       expect(out).not.toContain(theme.label);
-      expect(out).not.toContain(theme.album);
+      if ("album" in theme) expect(out).not.toContain(theme.album);
     }
   });
 

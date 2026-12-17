@@ -9,10 +9,11 @@ const NEXT: ThemeKey = "casio-dad";
  * Builds fake effects so a test can check what a crack did.
  *
  * @param muted - Whether the squeak is muted.
+ * @param isSaved - Whether a theme is already saved.
  * @returns The fakes, ready to pass to crackEgg.
  */
-function effects(muted = false) {
-  return { muted, apply: vi.fn(), save: vi.fn(), play: vi.fn() };
+function effects(muted = false, isSaved = false) {
+  return { muted, isSaved, apply: vi.fn(), save: vi.fn(), play: vi.fn() };
 }
 
 describe("crackEgg", () => {
@@ -34,8 +35,17 @@ describe("crackEgg", () => {
     expect(fx.play).not.toHaveBeenCalled();
   });
 
-  it("does nothing when the selected egg is clicked again", () => {
-    const fx = effects();
+  it("saves the egg already shown when nothing is saved, so it pins the system theme", () => {
+    const fx = effects(false, false);
+
+    expect(crackEgg(NEXT, NEXT, fx)).toBe(NEXT);
+    expect(fx.save).toHaveBeenCalledExactlyOnceWith(NEXT);
+    expect(fx.apply).not.toHaveBeenCalled();
+    expect(fx.play).not.toHaveBeenCalled();
+  });
+
+  it("does nothing when the selected egg is already saved and clicked again", () => {
+    const fx = effects(false, true);
 
     expect(crackEgg(NEXT, NEXT, fx)).toBe(NEXT);
     expect(fx.apply).not.toHaveBeenCalled();

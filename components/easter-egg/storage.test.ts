@@ -4,6 +4,7 @@ import {
   EGG_SOUND_ON,
   EGG_SOUND_STORAGE_KEY,
   type KeyValueStorage,
+  clearTheme,
   readMuted,
   readTheme,
   writeMuted,
@@ -25,6 +26,9 @@ function memoryStorage(initial: Record<string, string> = {}) {
     setItem: (key, value) => {
       data.set(key, value);
     },
+    removeItem: (key) => {
+      data.delete(key);
+    },
   };
 
   return { storage, data };
@@ -37,6 +41,9 @@ const blocked: KeyValueStorage = {
   },
   setItem: () => {
     throw new Error("QuotaExceededError");
+  },
+  removeItem: () => {
+    throw new Error("SecurityError");
   },
 };
 
@@ -87,6 +94,45 @@ describe("readTheme / writeTheme", () => {
 
     expect(readTheme()).toBeNull();
     expect(() => writeTheme(THEME_KEYS[0])).not.toThrow();
+  });
+});
+
+describe("clearTheme", () => {
+  it("removes the saved theme", () => {
+    const { storage, data } = memoryStorage({
+      [THEME_STORAGE_KEY]: THEME_KEYS[0],
+    });
+
+    clearTheme(storage);
+
+    expect(data.has(THEME_STORAGE_KEY)).toBe(false);
+    expect(readTheme(storage)).toBeNull();
+  });
+
+  it("leaves the squeak setting alone", () => {
+    const { storage, data } = memoryStorage({
+      [THEME_STORAGE_KEY]: THEME_KEYS[0],
+      [EGG_SOUND_STORAGE_KEY]: EGG_SOUND_OFF,
+    });
+
+    clearTheme(storage);
+
+    expect(data.get(EGG_SOUND_STORAGE_KEY)).toBe(EGG_SOUND_OFF);
+  });
+
+  it("survives storage that throws", () => {
+    expect(() => clearTheme(blocked)).not.toThrow();
+  });
+
+  it("falls back to the global localStorage", () => {
+    const { storage, data } = memoryStorage({
+      [THEME_STORAGE_KEY]: THEME_KEYS[0],
+    });
+
+    vi.stubGlobal("localStorage", storage);
+    clearTheme();
+
+    expect(data.has(THEME_STORAGE_KEY)).toBe(false);
   });
 });
 

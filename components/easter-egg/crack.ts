@@ -4,6 +4,8 @@ import type { ThemeKey } from "@/lib/themes";
 export type CrackEffects = {
   /** Whether the squeak is muted. */
   muted: boolean;
+  /** Whether a theme is already saved. */
+  isSaved: boolean;
   /** Sets the theme on the page. */
   apply: (key: ThemeKey) => void;
   /** Saves the theme for the next visit. */
@@ -14,18 +16,23 @@ export type CrackEffects = {
 
 /**
  * Cracks an egg: switches to its theme, saves it and squeaks unless muted.
+ * Picking the egg already shown saves it without a squeak when nothing is saved yet.
  *
  * @param current - The theme now on the page.
  * @param next - The egg's theme.
  * @param effects - The side effects to run.
- * @returns The theme now on the page; unchanged, with nothing run, when the egg is already cracked.
+ * @returns The theme now on the page. Picking the egg already shown only saves it, and only when nothing is saved (it pins the system theme).
  */
 export function crackEgg(
   current: ThemeKey,
   next: ThemeKey,
-  { muted, apply, save, play }: CrackEffects,
+  { muted, isSaved, apply, save, play }: CrackEffects,
 ): ThemeKey {
-  if (next === current) return current;
+  if (next === current) {
+    if (!isSaved) save(next);
+
+    return current;
+  }
 
   apply(next);
   save(next);
